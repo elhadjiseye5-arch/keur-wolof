@@ -89,20 +89,19 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
   max-width: 11ch;
 }
 .hero h1 em { font-style: normal; color: var(--hibiscus); }
-.hero p.lead { font-size: clamp(1rem, 2.2vw, 1.35rem); font-weight: 800; max-width: 26ch; margin: 10px 0 18px; color: var(--ink); }
 .play-btn {
   pointer-events: auto;
   display: inline-flex; align-items: center; gap: 12px;
   background: var(--hibiscus); color: var(--white);
   font-family: var(--font-display); font-weight: 800; font-size: clamp(1.4rem, 3.5vw, 2rem);
-  padding: 12px 30px 10px; border-radius: 999px;
+  padding: 12px 30px 10px; border-radius: 999px; margin-top: 18px;
   box-shadow: 0 8px 0 #b8344f; transition: transform .1s, box-shadow .1s;
   animation: pulse 2.4s ease-in-out infinite;
 }
 .play-btn:active { transform: translateY(6px); box-shadow: 0 2px 0 #b8344f; }
 .play-btn svg { width: 1.2em; height: 1.2em; }
 @keyframes pulse { 50% { transform: scale(1.06); } }
-@media (min-width: 721px) { .hero p.lead { margin-left: 24vw; } }
+@media (min-width: 721px) { .play-btn { margin-left: 24vw; } }
 
 #golo { cursor: pointer; pointer-events: auto; }
 #golo .arm { transform-origin: 452px 412px; animation: wave 1.6s ease-in-out infinite; }
@@ -349,7 +348,6 @@ footer .wrap { padding-block: 22px; display: flex; gap: 12px; flex-wrap: wrap; j
     <div class="hero-copy">
       <div class="wrap">
         <h1 id="heroTitle" data-i18n-html="title">Joue et parle <em>wolof</em> !</h1>
-        <p class="lead" data-i18n="lead">Des petits jeux de 5 minutes pour apprendre les mots de la famille.</p>
         <button class="play-btn" id="playBtn">
           <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#fff"/><path d="M10 7.5l7 4.5-7 4.5z" fill="#f25f7a"/></svg>
           <span data-i18n="play">Jouer !</span>
@@ -474,7 +472,7 @@ footer .wrap { padding-block: 22px; display: flex; gap: 12px; flex-wrap: wrap; j
   const T = {
     fr: {
       parents: "Espace ", bubble: "Je suis Golo. Touche-moi !", title: "Joue et parle <em>wolof</em> !",
-      lead: "Des petits jeux de 5 minutes pour apprendre les mots de la famille.", play: "Jouer !",
+      play: "Jouer !",
       themesTitle: "Choisis ton île", themesSub: "Chaque île cache des mots wolof. Commence par la première !",
       quizTitle: "Le défi de Golo", quizSub: "Lis le mot, puis touche la bonne image pour gagner une étoile.", find: "Trouve…",
       gamesTitle: "Les jeux", gamesSub: "Quatre façons de jouer avec les mots.",
@@ -494,7 +492,7 @@ footer .wrap { padding-block: 22px; display: flex; gap: 12px; flex-wrap: wrap; j
     },
     en: {
       parents: "Parents' ", bubble: "I'm Golo. Tap me!", title: "Play and speak <em>Wolof</em>!",
-      lead: "Little 5-minute games to learn family words.", play: "Play!",
+      play: "Play!",
       themesTitle: "Pick your island", themesSub: "Each island hides Wolof words. Start with the first one!",
       quizTitle: "Golo's challenge", quizSub: "Read the word, then tap the right picture to win a star.", find: "Find…",
       gamesTitle: "Games", gamesSub: "Four ways to play with words.",
