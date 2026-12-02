@@ -78,7 +78,7 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 /* ---------- Héros : la scène ---------- */
 .hero { position: relative; background: var(--sky); overflow: hidden; }
 .stage { position: relative; }
-.scene { display: block; width: 100%; height: auto; max-height: 560px; }
+.scene { display: block; width: 100%; height: auto; max-height: max(560px, 78vh); }
 .hero-copy {
   position: absolute; inset: 0; display: flex; align-items: flex-start;
   pointer-events: none;
@@ -241,7 +241,6 @@ footer .wrap { padding-block: 22px; display: flex; gap: 12px; flex-wrap: wrap; j
   .hero-copy .wrap { padding-block: 18px 26px; }
   .hero { display: flex; flex-direction: column-reverse; }
   .bubble { left: auto; right: 12px; bottom: 52%; max-width: 46vw; padding: 8px 12px; font-size: .8rem; }
-  .scene { min-height: 230px; }
   .quiz { grid-template-columns: 1fr; }
   .parents-btn span { display: none; }
   .logo { font-size: 1.2rem; flex-basis: 100%; }
