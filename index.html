@@ -1,0 +1,693 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Kër Mamadou &amp; Moustapha : des petits jeux pour apprendre le wolof aux enfants de 3 à 10 ans.">
+<style>body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+<title>Kër Mamadou &amp; Moustapha</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@600;800&display=swap">
+<style>
+/* Layout : une scène de village au bord de la mer (héros), puis des "îles" de thèmes, des jeux, un mini-jeu et le coin des parents. Look unique et assumé, clair et ensoleillé. */
+:root {
+  --sky: #8fdcf0;
+  --sky-deep: #4fb8d8;
+  --sun: #ffc93c;
+  --sand: #ffe9b8;
+  --sand-deep: #f4cf86;
+  --baobab: #2e9c6a;
+  --sea: #1b8fa6;
+  --hibiscus: #f25f7a;
+  --ink: #1e2a4a;
+  --ink-soft: #4a5677;
+  --paper: #fffaf0;
+  --white: #ffffff;
+  --font-display: "Baloo 2", "Arial Rounded MT Bold", "Trebuchet MS", system-ui, sans-serif;
+  --font-body: "Nunito", "Segoe UI", system-ui, sans-serif;
+  --radius: 28px;
+  --shadow: 0 6px 0 rgba(30, 42, 74, .18);
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+body {
+  background: var(--sand);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 18px;
+  line-height: 1.5;
+  overflow-x: hidden;
+}
+h1, h2, h3 { font-family: var(--font-display); line-height: 1.05; text-wrap: balance; margin: 0; }
+button { font: inherit; color: inherit; cursor: pointer; border: 0; background: none; }
+button:focus-visible, a:focus-visible { outline: 4px solid var(--ink); outline-offset: 3px; border-radius: 16px; }
+.wrap {
+  max-width: 1100px; margin: 0 auto;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+
+/* ---------- Barre du haut ---------- */
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--sky); }
+.topbar { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 9; background: var(--sky); }
+.topbar .wrap { display: flex; align-items: center; gap: 12px; padding-block: 10px; flex-wrap: wrap; }
+.logo { display: flex; align-items: center; gap: 8px; font-family: var(--font-display); font-weight: 800; font-size: 1.7rem; color: var(--ink); text-decoration: none; }
+.logo .dot { color: var(--hibiscus); }
+.spacer { flex: 1; }
+.stars-pill {
+  display: flex; align-items: center; gap: 6px;
+  background: var(--white); border-radius: 999px; padding: 6px 14px;
+  font-family: var(--font-display); font-weight: 800; font-size: 1.3rem;
+  box-shadow: var(--shadow); font-variant-numeric: tabular-nums;
+}
+.stars-pill svg { width: 26px; height: 26px; }
+.stars-pill.bump { animation: bump .5s; }
+@keyframes bump { 40% { transform: scale(1.25); } }
+.icon-btn {
+  width: 48px; height: 48px; border-radius: 50%;
+  background: var(--white); box-shadow: var(--shadow);
+  display: grid; place-items: center; font-weight: 800; font-size: .95rem;
+}
+.icon-btn svg { width: 26px; height: 26px; }
+.parents-btn {
+  background: var(--ink); color: var(--white); border-radius: 999px;
+  padding: 10px 18px; font-weight: 800; font-size: .95rem; box-shadow: var(--shadow);
+}
+
+/* ---------- Héros : la scène ---------- */
+.hero { position: relative; background: var(--sky); overflow: hidden; }
+.stage { position: relative; }
+.scene { display: block; width: 100%; height: auto; max-height: 560px; }
+.hero-copy {
+  position: absolute; inset: 0; display: flex; align-items: flex-start;
+  pointer-events: none;
+}
+.hero-copy .wrap { width: 100%; padding-block: clamp(16px, 4vw, 48px); }
+.hero h1 {
+  font-size: clamp(2.3rem, 7vw, 5rem); font-weight: 800; color: var(--ink);
+  max-width: 11ch;
+}
+.hero h1 em { font-style: normal; color: var(--hibiscus); }
+.hero p.lead { font-size: clamp(1rem, 2.2vw, 1.35rem); font-weight: 800; max-width: 26ch; margin: 10px 0 18px; color: var(--ink); }
+.play-btn {
+  pointer-events: auto;
+  display: inline-flex; align-items: center; gap: 12px;
+  background: var(--hibiscus); color: var(--white);
+  font-family: var(--font-display); font-weight: 800; font-size: clamp(1.4rem, 3.5vw, 2rem);
+  padding: 12px 30px 10px; border-radius: 999px;
+  box-shadow: 0 8px 0 #b8344f; transition: transform .1s, box-shadow .1s;
+  animation: pulse 2.4s ease-in-out infinite;
+}
+.play-btn:active { transform: translateY(6px); box-shadow: 0 2px 0 #b8344f; }
+.play-btn svg { width: 1.2em; height: 1.2em; }
+@keyframes pulse { 50% { transform: scale(1.06); } }
+
+#golo { cursor: pointer; pointer-events: auto; }
+#golo .arm { transform-origin: 452px 412px; animation: wave 1.6s ease-in-out infinite; }
+#golo.happy { animation: hop .6s; }
+@keyframes wave { 0%,100% { transform: rotate(0deg); } 50% { transform: rotate(-28deg); } }
+@keyframes hop { 30% { transform: translateY(-26px); } 60% { transform: translateY(0); } 80% { transform: translateY(-8px); } }
+.sun-rays { transform-origin: 900px 110px; animation: spin 40s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+.cloud { animation: drift 30s linear infinite; }
+.cloud.c2 { animation-duration: 44s; animation-delay: -20s; }
+@keyframes drift { from { transform: translateX(-260px); } to { transform: translateX(1300px); } }
+.wave-line { animation: waves 4s ease-in-out infinite; }
+@keyframes waves { 50% { transform: translateX(-24px); } }
+
+.bubble {
+  position: absolute; left: 54%; bottom: 50%;
+  background: var(--white); border-radius: 26px; padding: 14px 18px;
+  max-width: min(300px, 40vw); box-shadow: var(--shadow);
+  font-weight: 800; font-size: clamp(.9rem, 2vw, 1.1rem);
+}
+.bubble::after {
+  content: ""; position: absolute; bottom: -16px; left: 30%;
+  border: 10px solid transparent; border-top: 14px solid var(--white);
+}
+.bubble b { font-family: var(--font-display); color: var(--sea); font-size: 1.25em; }
+
+/* ---------- Sections ---------- */
+section.band { padding-block: clamp(36px, 6vw, 64px); }
+.band-sand { background: var(--sand); }
+.band-paper { background: var(--paper); }
+.band-sea { background: var(--sea); color: var(--white); }
+.section-head { display: flex; align-items: center; gap: 14px; margin-bottom: 22px; flex-wrap: wrap; }
+.section-head h2 { font-size: clamp(1.9rem, 4.5vw, 2.8rem); font-weight: 800; }
+.section-head p { margin: 0; color: var(--ink-soft); font-weight: 600; flex-basis: 100%; }
+.band-sea .section-head p { color: #d8f3f8; }
+.say-btn {
+  width: 52px; height: 52px; border-radius: 50%; flex: none;
+  background: var(--sun); box-shadow: var(--shadow); display: grid; place-items: center;
+}
+.say-btn svg { width: 28px; height: 28px; }
+
+/* Thèmes = îles */
+.islands { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 18px; }
+.island {
+  position: relative; text-align: left;
+  border-radius: var(--radius); padding: 18px 18px 16px;
+  background: var(--c, var(--baobab)); color: var(--white);
+  box-shadow: 0 8px 0 rgba(30,42,74,.22);
+  display: flex; flex-direction: column; gap: 6px; min-height: 210px;
+  transition: transform .15s;
+}
+.island:hover { transform: translateY(-4px) rotate(-1deg); }
+.island:active { transform: translateY(3px); }
+.island .pic {
+  width: 78px; height: 78px; border-radius: 50%;
+  background: rgba(255,255,255,.9); display: grid; place-items: center;
+  font-size: 44px; line-height: 1;
+}
+.island h3 { font-size: 1.5rem; font-weight: 800; margin-top: 6px; }
+.island .wo { font-weight: 800; opacity: .92; font-size: .95rem; }
+.island .lock {
+  position: absolute; top: 14px; right: 14px; background: rgba(30,42,74,.35);
+  border-radius: 999px; padding: 3px 10px; font-size: .78rem; font-weight: 800;
+}
+.island .open { background: var(--sun); color: var(--ink); }
+.dots { display: flex; gap: 5px; margin-top: auto; }
+.dots i { width: 14px; height: 14px; border-radius: 50%; background: rgba(255,255,255,.35); }
+.dots i.on { background: var(--sun); }
+
+/* Jeux */
+.games { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 18px; }
+.game {
+  background: var(--white); color: var(--ink); border-radius: var(--radius);
+  padding: 18px; display: grid; grid-template-columns: 70px 1fr; gap: 14px; align-items: center;
+  box-shadow: 0 8px 0 rgba(0,0,0,.18); text-align: left;
+}
+.game .gi { width: 70px; height: 70px; border-radius: 22px; display: grid; place-items: center; font-size: 38px; background: var(--g); }
+.game h3 { font-size: 1.3rem; font-weight: 800; }
+.game p { margin: 2px 0 0; font-size: .95rem; color: var(--ink-soft); }
+.game .tag { display: inline-block; margin-top: 6px; font-size: .78rem; font-weight: 800; border-radius: 999px; padding: 2px 10px; background: var(--sand); }
+
+/* Mini-jeu */
+.quiz { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); gap: 22px; align-items: stretch; }
+.word-card {
+  background: var(--sun); border-radius: var(--radius); padding: 22px;
+  box-shadow: 0 8px 0 #d79e14; display: flex; flex-direction: column; gap: 6px; justify-content: center;
+}
+.word-card .label { font-weight: 800; font-size: .85rem; letter-spacing: .08em; text-transform: uppercase; }
+.word-card .word { font-family: var(--font-display); font-weight: 800; font-size: clamp(2.6rem, 7vw, 4rem); line-height: 1; }
+.word-card .hint { font-weight: 700; }
+.choices { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+.choice {
+  background: var(--white); border-radius: var(--radius); aspect-ratio: 1; max-width: 100%;
+  display: grid; place-items: center; font-size: clamp(48px, 10vw, 84px);
+  box-shadow: 0 8px 0 rgba(30,42,74,.15); border: 5px solid transparent;
+  transition: transform .12s;
+}
+.choice:hover { transform: scale(1.04); }
+.choice.good { border-color: var(--baobab); animation: bump .5s; }
+.choice.bad { animation: shake .4s; border-color: var(--hibiscus); }
+@keyframes shake { 25% { transform: translateX(-10px); } 75% { transform: translateX(10px); } }
+.quiz-msg { grid-column: 1 / -1; min-height: 1.6em; font-weight: 800; font-size: 1.2rem; text-align: center; }
+
+/* Badges */
+.badges { display: flex; gap: 16px; flex-wrap: wrap; }
+.badge {
+  flex: 1 1 150px; background: var(--white); border-radius: var(--radius); padding: 16px;
+  display: flex; align-items: center; gap: 12px; box-shadow: var(--shadow);
+  filter: grayscale(1); opacity: .55; transition: filter .4s, opacity .4s;
+}
+.badge.won { filter: none; opacity: 1; }
+.badge .bi { font-size: 40px; line-height: 1; }
+.badge b { display: block; font-family: var(--font-display); font-size: 1.15rem; }
+.badge small { color: var(--ink-soft); font-weight: 700; }
+
+/* Parents */
+.parents { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 18px; }
+.promise { background: var(--white); border-radius: 22px; padding: 18px; }
+.promise h3 { font-size: 1.2rem; font-weight: 800; color: var(--sea); }
+.promise p { margin: 6px 0 0; font-size: .98rem; color: var(--ink-soft); }
+footer { background: var(--ink); color: #c9d2ea; font-size: .9rem; }
+footer a { color: var(--sun); font-weight: 800; }
+footer .wrap { padding-block: 22px; display: flex; gap: 12px; flex-wrap: wrap; justify-content: space-between; }
+
+/* Fenêtre "bientôt" et confettis */
+.toast {
+  position: fixed; left: 50%; bottom: calc(24px + env(safe-area-inset-bottom, 0px));
+  transform: translate(-50%, 140%); transition: transform .3s;
+  background: var(--ink); color: var(--white); border-radius: 999px;
+  padding: 12px 22px; font-weight: 800; z-index: 20; max-width: calc(100% - 32px); text-align: center;
+}
+.toast.show { transform: translate(-50%, 0); }
+#confetti { position: fixed; inset: 0; pointer-events: none; z-index: 30; }
+
+@media (max-width: 720px) {
+  .hero-copy { position: static; }
+  .hero-copy .wrap { padding-block: 18px 26px; }
+  .hero { display: flex; flex-direction: column-reverse; }
+  .bubble { left: auto; right: 12px; bottom: 52%; max-width: 46vw; padding: 8px 12px; font-size: .8rem; }
+  .scene { min-height: 230px; }
+  .quiz { grid-template-columns: 1fr; }
+  .parents-btn span { display: none; }
+  .logo { font-size: 1.2rem; flex-basis: 100%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="wrap">
+    <a class="logo" href="#accueil" aria-label="Kër Mamadou et Moustapha, accueil">Kër Mamadou <span class="dot">&amp;</span> Moustapha</a>
+    <div class="spacer"></div>
+    <div class="stars-pill" id="starsPill" aria-live="polite">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#ffc93c" stroke="#1e2a4a" stroke-width="1.5" stroke-linejoin="round" d="M12 2.5l2.9 6 6.6.8-4.9 4.6 1.3 6.6L12 17.3 6.1 20.5l1.3-6.6L2.5 9.3l6.6-.8z"/></svg>
+      <span id="starCount">0</span>
+    </div>
+    <button class="icon-btn" id="soundBtn" aria-label="Couper le son" aria-pressed="true">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#1e2a4a" d="M4 9h4l5-4v14l-5-4H4z"/><path id="soundWaves" fill="none" stroke="#1e2a4a" stroke-width="2" stroke-linecap="round" d="M16 9a4 4 0 010 6M18.5 6.5a7.5 7.5 0 010 11"/></svg>
+    </button>
+    <button class="icon-btn" id="langBtn" aria-label="Changer de langue">EN</button>
+    <button class="parents-btn" id="parentsBtn"><span data-i18n="parents">Espace </span>parents</button>
+  </div>
+</header>
+
+<main id="accueil">
+  <section class="hero" aria-labelledby="heroTitle">
+    <div class="stage">
+    <svg class="scene" viewBox="0 0 1100 560" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Un village au bord de la mer avec un baobab, et Golo le petit singe qui fait coucou">
+      <defs>
+        <linearGradient id="skyG" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#8fdcf0"/><stop offset="1" stop-color="#d9f4fa"/>
+        </linearGradient>
+      </defs>
+      <rect width="1100" height="560" fill="url(#skyG)"/>
+      <!-- soleil -->
+      <g class="sun-rays">
+        <g stroke="#ffc93c" stroke-width="10" stroke-linecap="round">
+          <line x1="900" y1="20" x2="900" y2="0"/><line x1="900" y1="200" x2="900" y2="220"/>
+          <line x1="810" y1="110" x2="790" y2="110"/><line x1="990" y1="110" x2="1010" y2="110"/>
+          <line x1="836" y1="46" x2="822" y2="32"/><line x1="964" y1="174" x2="978" y2="188"/>
+          <line x1="964" y1="46" x2="978" y2="32"/><line x1="836" y1="174" x2="822" y2="188"/>
+        </g>
+      </g>
+      <circle cx="900" cy="110" r="66" fill="#ffc93c"/>
+      <circle cx="878" cy="100" r="7" fill="#1e2a4a"/><circle cx="922" cy="100" r="7" fill="#1e2a4a"/>
+      <path d="M876 124 q24 20 48 0" fill="none" stroke="#1e2a4a" stroke-width="6" stroke-linecap="round"/>
+      <!-- nuages -->
+      <g class="cloud" fill="#ffffff"><ellipse cx="120" cy="90" rx="70" ry="28"/><ellipse cx="160" cy="72" rx="44" ry="32"/><ellipse cx="90" cy="76" rx="34" ry="24"/></g>
+      <g class="cloud c2" fill="#ffffff" opacity=".9"><ellipse cx="80" cy="190" rx="56" ry="20"/><ellipse cx="110" cy="176" rx="36" ry="24"/></g>
+      <!-- mer -->
+      <rect y="330" width="1100" height="90" fill="#1b8fa6"/>
+      <g class="wave-line" fill="none" stroke="#8fdcf0" stroke-width="5" stroke-linecap="round">
+        <path d="M40 360 q20 -12 40 0 t40 0"/><path d="M300 390 q20 -12 40 0 t40 0"/><path d="M640 356 q20 -12 40 0 t40 0"/><path d="M900 392 q20 -12 40 0 t40 0"/>
+      </g>
+      <!-- pirogue -->
+      <g transform="translate(700 336)">
+        <path d="M0 18 q90 22 180 0 l-12 16 q-78 14 -156 0z" fill="#f25f7a"/>
+        <path d="M30 22 h120" stroke="#ffc93c" stroke-width="5"/>
+        <path d="M92 18 v-70 l44 56z" fill="#ffffff"/>
+      </g>
+      <!-- sable -->
+      <path d="M0 400 q275 -40 550 0 t550 0 v160 h-1100z" fill="#ffe9b8"/>
+      <path d="M0 470 q300 -30 600 0 t500 0 v90 h-1100z" fill="#f4cf86"/>
+      <!-- cases -->
+      <g transform="translate(40 330)">
+        <rect x="0" y="50" width="110" height="70" fill="#e59a5b"/>
+        <path d="M-14 56 l69 -62 l69 62z" fill="#a8743a"/>
+        <rect x="42" y="78" width="28" height="42" rx="12" fill="#1e2a4a"/>
+      </g>
+      <g transform="translate(170 352)">
+        <rect x="0" y="40" width="84" height="58" fill="#f2b872"/>
+        <path d="M-12 46 l54 -50 l54 50z" fill="#c18842"/>
+      </g>
+      <!-- baobab -->
+      <g transform="translate(600 150)">
+        <path d="M30 330 q-6 -120 8 -200 h48 q14 80 8 200z" fill="#8b5e3c"/>
+        <path d="M38 140 q-30 -40 -70 -50 M86 140 q30 -50 74 -56 M60 132 v-60" stroke="#8b5e3c" stroke-width="16" stroke-linecap="round" fill="none"/>
+        <g fill="#2e9c6a"><circle cx="-40" cy="80" r="44"/><circle cx="62" cy="50" r="56"/><circle cx="166" cy="78" r="46"/><circle cx="14" cy="40" r="36"/><circle cx="116" cy="32" r="38"/></g>
+      </g>
+      <!-- Golo le singe -->
+      <g id="golo" transform="translate(300 0)" tabindex="0" role="button" aria-label="Golo le singe : touche-le !">
+        <path d="M370 470 q-60 10 -60 -40 q0 -30 30 -26" fill="none" stroke="#8a5a2b" stroke-width="12" stroke-linecap="round"/>
+        <ellipse cx="420" cy="452" rx="52" ry="58" fill="#8a5a2b"/>
+        <ellipse cx="420" cy="462" rx="32" ry="40" fill="#e9c08f"/>
+        <ellipse cx="396" cy="508" rx="20" ry="12" fill="#8a5a2b"/><ellipse cx="446" cy="508" rx="20" ry="12" fill="#8a5a2b"/>
+        <path d="M382 430 q-30 30 -10 56" fill="none" stroke="#8a5a2b" stroke-width="16" stroke-linecap="round"/>
+        <g class="arm"><path d="M452 412 q40 -20 50 -70" fill="none" stroke="#8a5a2b" stroke-width="16" stroke-linecap="round"/><circle cx="503" cy="338" r="13" fill="#e9c08f"/></g>
+        <circle cx="362" cy="362" r="22" fill="#8a5a2b"/><circle cx="362" cy="362" r="12" fill="#e9c08f"/>
+        <circle cx="478" cy="362" r="22" fill="#8a5a2b"/><circle cx="478" cy="362" r="12" fill="#e9c08f"/>
+        <circle cx="420" cy="364" r="56" fill="#8a5a2b"/>
+        <path d="M384 372 q0 -36 36 -30 q36 -6 36 30 q0 36 -36 36 q-36 0 -36 -36z" fill="#e9c08f"/>
+        <circle cx="404" cy="362" r="8" fill="#1e2a4a"/><circle cx="436" cy="362" r="8" fill="#1e2a4a"/>
+        <circle cx="406" cy="359" r="3" fill="#fff"/><circle cx="438" cy="359" r="3" fill="#fff"/>
+        <path d="M404 386 q16 14 32 0" fill="none" stroke="#1e2a4a" stroke-width="5" stroke-linecap="round"/>
+        <circle cx="392" cy="384" r="6" fill="#f25f7a" opacity=".6"/><circle cx="448" cy="384" r="6" fill="#f25f7a" opacity=".6"/>
+        <!-- petit bonnet aux couleurs du Sénégal -->
+        <path d="M386 322 q34 -34 68 0z" fill="#2e9c6a"/><path d="M403 314 q17 -14 34 0z" fill="#ffc93c"/><circle cx="420" cy="298" r="7" fill="#f25f7a"/>
+      </g>
+    </svg>
+    <div class="bubble" id="bubble" aria-live="polite"><b>Nanga def !</b><br><span id="bubbleText" data-i18n="bubble">Je suis Golo. Touche-moi !</span></div>
+    </div>
+    <div class="hero-copy">
+      <div class="wrap">
+        <h1 id="heroTitle" data-i18n-html="title">Joue et parle <em>wolof</em> !</h1>
+        <p class="lead" data-i18n="lead">Des petits jeux de 5 minutes pour apprendre les mots de la famille.</p>
+        <button class="play-btn" id="playBtn">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#fff"/><path d="M10 7.5l7 4.5-7 4.5z" fill="#f25f7a"/></svg>
+          <span data-i18n="play">Jouer !</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <section class="band band-sand" aria-labelledby="themesTitle">
+    <div class="wrap">
+      <div class="section-head">
+        <button class="say-btn" data-say="themes" aria-label="Écouter">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#1e2a4a" d="M4 9h4l5-4v14l-5-4H4z"/><path fill="none" stroke="#1e2a4a" stroke-width="2" stroke-linecap="round" d="M16 9a4 4 0 010 6"/></svg>
+        </button>
+        <h2 id="themesTitle" data-i18n="themesTitle">Choisis ton île</h2>
+        <p data-i18n="themesSub">Chaque île cache des mots wolof. Commence par la première !</p>
+      </div>
+      <div class="islands" id="islands"></div>
+    </div>
+  </section>
+
+  <section class="band band-paper" aria-labelledby="quizTitle">
+    <div class="wrap">
+      <div class="section-head">
+        <button class="say-btn" id="quizSay" aria-label="Écouter la question">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#1e2a4a" d="M4 9h4l5-4v14l-5-4H4z"/><path fill="none" stroke="#1e2a4a" stroke-width="2" stroke-linecap="round" d="M16 9a4 4 0 010 6"/></svg>
+        </button>
+        <h2 id="quizTitle" data-i18n="quizTitle">Le défi de Golo</h2>
+        <p data-i18n="quizSub">Lis le mot, puis touche la bonne image pour gagner une étoile.</p>
+      </div>
+      <div class="quiz">
+        <div class="word-card">
+          <span class="label" data-i18n="find">Trouve…</span>
+          <span class="word" id="qWord">Baay</span>
+          <span class="hint" id="qHint">(papa)</span>
+        </div>
+        <div class="choices" id="choices"></div>
+        <div class="quiz-msg" id="quizMsg" aria-live="polite"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band band-sea" aria-labelledby="gamesTitle">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="gamesTitle" data-i18n="gamesTitle">Les jeux</h2>
+        <p data-i18n="gamesSub">Quatre façons de jouer avec les mots.</p>
+      </div>
+      <div class="games" id="games"></div>
+    </div>
+  </section>
+
+  <section class="band band-sand" aria-labelledby="badgesTitle">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="badgesTitle" data-i18n="badgesTitle">Mes badges</h2>
+        <p data-i18n="badgesSub">Gagne des étoiles pour débloquer les badges.</p>
+      </div>
+      <div class="badges" id="badges"></div>
+    </div>
+  </section>
+
+  <section class="band band-paper" id="coin-parents" aria-labelledby="parentsTitle">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="parentsTitle" data-i18n="parentsTitle">Pour les parents</h2>
+        <p data-i18n="parentsSub">Un espace sûr, pensé pour les enfants de 3 à 10 ans de la diaspora.</p>
+      </div>
+      <div class="parents">
+        <div class="promise"><h3 data-i18n="p1t">Des voix natives</h3><p data-i18n="p1">Chaque mot sera enregistré en wolof par un adulte et un enfant sénégalais.</p></div>
+        <div class="promise"><h3 data-i18n="p2t">Zéro publicité</h3><p data-i18n="p2">Aucune pub, aucun pistage, aucune donnée vendue.</p></div>
+        <div class="promise"><h3 data-i18n="p3t">Pas de compte enfant</h3><p data-i18n="p3">Seul le parent crée le compte. Jusqu'à 3 profils d'enfants.</p></div>
+        <div class="promise"><h3 data-i18n="p4t">Suivi des progrès</h3><p data-i18n="p4">Mots appris, étoiles et défi de la semaine à faire en famille.</p></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>Kër Mamadou &amp; Moustapha · <span data-i18n="foot">jeux pour apprendre le wolof en famille fait par</span> Elhadji SEYE · <a href="https://www.linkedin.com/in/elhadji-seye-2bb54867/" target="_blank" rel="noopener">LinkedIn</a></span>
+    <span data-i18n="foot2">Version de démonstration · décembre 2026</span>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status"></div>
+<canvas id="confetti" aria-hidden="true"></canvas>
+
+<script>
+(function () {
+  /* ---------- Données ---------- */
+  const THEMES = [
+    { id: "nuyoo", fr: "Bonjour !", en: "Hello!", wo: "Nuyoo", pic: "👋", c: "#2e9c6a", open: true },
+    { id: "njaboot", fr: "La famille", en: "Family", wo: "Njaboot", pic: "👨‍👩‍👧", c: "#f25f7a" },
+    { id: "lim", fr: "Nombres et couleurs", en: "Numbers & colours", wo: "Lim ak melo", pic: "🔢", c: "#1b8fa6" },
+    { id: "lekk", fr: "À table", en: "Food & home", wo: "Lekk", pic: "🍲", c: "#e58a2e" },
+    { id: "xew", fr: "Fêtes au Sénégal", en: "Festivals", wo: "Xew", pic: "🐑", c: "#6a59c9" }
+  ];
+  const GAMES = [
+    { fr: ["Écoute et touche", "Entends un mot, touche la bonne image."], en: ["Listen & tap", "Hear a word, tap the right picture."], gi: "👂", g: "#ffe9b8", ready: true },
+    { fr: ["Paires", "Retrouve l'image et son mot."], en: ["Pairs", "Match each picture with its word."], gi: "🃏", g: "#d6f1e3" },
+    { fr: ["Répète après moi", "Écoute, parle, réécoute-toi."], en: ["Say it with me", "Listen, speak, play it back."], gi: "🎤", g: "#ffd9e0" },
+    { fr: ["Petite histoire", "Une histoire d'1 minute et 3 questions."], en: ["Little story", "A 1-minute story and 3 questions."], gi: "📖", g: "#d9f4fa" }
+  ];
+  /* Mots à faire valider par l'enseignant(e) de wolof */
+  const ROUNDS = [
+    { wo: "Baay", fr: "papa", en: "dad", good: "👨🏾", others: ["👩🏾", "👴🏾"] },
+    { wo: "Yaay", fr: "maman", en: "mum", good: "👩🏾", others: ["👨🏾", "👶🏾"] },
+    { wo: "Maam", fr: "grand-parent", en: "grandparent", good: "👵🏾", others: ["👦🏾", "👨🏾"] },
+    { wo: "Ceeb", fr: "riz", en: "rice", good: "🍚", others: ["🐟", "🥭"] },
+    { wo: "Jën", fr: "poisson", en: "fish", good: "🐟", others: ["🍚", "🐑"] },
+    { wo: "Golo", fr: "singe", en: "monkey", good: "🐒", others: ["🐟", "🐑"] },
+    { wo: "Ñaar", fr: "deux", en: "two", good: "2️⃣", others: ["1️⃣", "3️⃣"] },
+    { wo: "Xar", fr: "mouton", en: "sheep", good: "🐑", others: ["🐒", "🐟"] }
+  ];
+  const BADGES = [
+    { need: 1, bi: "🌱", fr: ["Petite graine", "1 étoile"], en: ["Little seed", "1 star"] },
+    { need: 5, bi: "🐒", fr: ["Ami de Golo", "5 étoiles"], en: ["Golo's friend", "5 stars"] },
+    { need: 10, bi: "🌳", fr: ["Grand baobab", "10 étoiles"], en: ["Big baobab", "10 stars"] },
+    { need: 20, bi: "👑", fr: ["Champion du wolof", "20 étoiles"], en: ["Wolof champion", "20 stars"] }
+  ];
+  const T = {
+    fr: {
+      parents: "Espace ", bubble: "Je suis Golo. Touche-moi !", title: "Joue et parle <em>wolof</em> !",
+      lead: "Des petits jeux de 5 minutes pour apprendre les mots de la famille.", play: "Jouer !",
+      themesTitle: "Choisis ton île", themesSub: "Chaque île cache des mots wolof. Commence par la première !",
+      quizTitle: "Le défi de Golo", quizSub: "Lis le mot, puis touche la bonne image pour gagner une étoile.", find: "Trouve…",
+      gamesTitle: "Les jeux", gamesSub: "Quatre façons de jouer avec les mots.",
+      badgesTitle: "Mes badges", badgesSub: "Gagne des étoiles pour débloquer les badges.",
+      parentsTitle: "Pour les parents", parentsSub: "Un espace sûr, pensé pour les enfants de 3 à 10 ans de la diaspora.",
+      p1t: "Des voix natives", p1: "Chaque mot sera enregistré en wolof par un adulte et un enfant sénégalais.",
+      p2t: "Zéro publicité", p2: "Aucune pub, aucun pistage, aucune donnée vendue.",
+      p3t: "Pas de compte enfant", p3: "Seul le parent crée le compte. Jusqu'à 3 profils d'enfants.",
+      p4t: "Suivi des progrès", p4: "Mots appris, étoiles et défi de la semaine à faire en famille.",
+      foot: "jeux pour apprendre le wolof en famille fait par", foot2: "Version de démonstration · décembre 2026",
+      open: "Ouverte", soon: "Bientôt", ready: "Prêt à jouer", soonGame: "Bientôt", words: "mots",
+      bravo: ["Bravo ! Jërëjëf !", "Super ! Une étoile pour toi !", "Waaw ! C'est ça !"], retry: "Essaie encore !",
+      soonToast: "Cette partie arrive bientôt !", parentsToast: "L'espace parents arrive bientôt.",
+      golo: ["Nanga def ? Ça veut dire : comment ça va ?", "Jërëjëf ! Ça veut dire merci !", "Moi, c'est Golo. Golo veut dire singe !", "On joue ensemble ? Touche le gros bouton rose !"],
+      sayThemes: "Choisis ton île. Commence par la première !", sayQuiz: w => "Trouve " + w.wo + ". Ça veut dire " + w.fr + ".",
+      lang: "fr-FR", other: "EN", mute: "Couper le son", unmute: "Remettre le son", listen: "Écouter"
+    },
+    en: {
+      parents: "Parents' ", bubble: "I'm Golo. Tap me!", title: "Play and speak <em>Wolof</em>!",
+      lead: "Little 5-minute games to learn family words.", play: "Play!",
+      themesTitle: "Pick your island", themesSub: "Each island hides Wolof words. Start with the first one!",
+      quizTitle: "Golo's challenge", quizSub: "Read the word, then tap the right picture to win a star.", find: "Find…",
+      gamesTitle: "Games", gamesSub: "Four ways to play with words.",
+      badgesTitle: "My badges", badgesSub: "Win stars to unlock badges.",
+      parentsTitle: "For parents", parentsSub: "A safe space made for diaspora children aged 3 to 10.",
+      p1t: "Native voices", p1: "Every word will be recorded in Wolof by a Senegalese adult and child.",
+      p2t: "No ads", p2: "No ads, no tracking, no data sold.",
+      p3t: "No child account", p3: "Only the parent signs up. Up to 3 child profiles.",
+      p4t: "Progress tracking", p4: "Words learned, stars and a weekly family challenge.",
+      foot: "games to learn Wolof as a family, made by", foot2: "Demo version · December 2026",
+      open: "Open", soon: "Soon", ready: "Ready to play", soonGame: "Soon", words: "words",
+      bravo: ["Well done! Jërëjëf!", "Great! A star for you!", "Waaw! That's it!"], retry: "Try again!",
+      soonToast: "This part is coming soon!", parentsToast: "The parents' area is coming soon.",
+      golo: ["Nanga def? It means: how are you?", "Jërëjëf! It means thank you!", "I'm Golo. Golo means monkey!", "Shall we play? Tap the big pink button!"],
+      sayThemes: "Pick your island. Start with the first one!", sayQuiz: w => "Find " + w.wo + ". It means " + w.en + ".",
+      lang: "en-GB", other: "FR", mute: "Mute sound", unmute: "Turn sound on", listen: "Listen"
+    }
+  };
+
+  /* ---------- État (gardé sur cet appareil) ---------- */
+  const store = {
+    get(k, d) { try { const v = localStorage.getItem("kw_" + k); return v === null ? d : JSON.parse(v); } catch (e) { return d; } },
+    set(k, v) { try { localStorage.setItem("kw_" + k, JSON.stringify(v)); } catch (e) {} }
+  };
+  let lang = store.get("lang", "fr");
+  let sound = store.get("sound", true);
+  let stars = store.get("stars", 0);
+  let round = 0, goloLine = 0, locked = false;
+  const t = () => T[lang];
+  const $ = id => document.getElementById(id);
+
+  /* ---------- Sons (synthétisés, aucun fichier) ---------- */
+  let ac;
+  function tone(freqs, dur = .12, type = "sine") {
+    if (!sound) return;
+    try {
+      ac = ac || new (window.AudioContext || window.webkitAudioContext)();
+      freqs.forEach((f, i) => {
+        const o = ac.createOscillator(), g = ac.createGain(), s = ac.currentTime + i * dur;
+        o.type = type; o.frequency.value = f;
+        g.gain.setValueAtTime(.0001, s); g.gain.exponentialRampToValueAtTime(.25, s + .02); g.gain.exponentialRampToValueAtTime(.0001, s + dur);
+        o.connect(g).connect(ac.destination); o.start(s); o.stop(s + dur + .02);
+      });
+    } catch (e) {}
+  }
+  const sfx = {
+    pop: () => tone([660, 880], .08),
+    win: () => tone([523, 659, 784, 1047], .11, "triangle"),
+    oops: () => tone([300, 220], .14, "square")
+  };
+  /* Voix du navigateur pour lire les consignes aux plus petits (les mots wolof auront de vraies voix natives) */
+  function say(text) {
+    if (!sound || !("speechSynthesis" in window)) return;
+    try {
+      speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(text);
+      u.lang = t().lang; u.rate = .95; u.pitch = 1.2;
+      speechSynthesis.speak(u);
+    } catch (e) {}
+  }
+
+  /* ---------- Affichage ---------- */
+  function renderStars(bump) {
+    $("starCount").textContent = stars;
+    if (bump) { const p = $("starsPill"); p.classList.remove("bump"); void p.offsetWidth; p.classList.add("bump"); }
+    renderBadges();
+    renderIslands();
+  }
+  function renderIslands() {
+    const learned = Math.min(5, stars);
+    $("islands").innerHTML = THEMES.map((th, i) => `
+      <button class="island" style="--c:${th.c}" data-island="${i}">
+        <span class="lock ${th.open ? "open" : ""}">${th.open ? t().open : t().soon}</span>
+        <span class="pic" aria-hidden="true">${th.pic}</span>
+        <h3>${th[lang]}</h3>
+        <span class="wo">${th.wo}</span>
+        <span class="dots" aria-label="${th.open ? learned : 0} / 5">${[0,1,2,3,4].map(d => `<i class="${th.open && d < learned ? "on" : ""}"></i>`).join("")}</span>
+      </button>`).join("");
+  }
+  function renderGames() {
+    $("games").innerHTML = GAMES.map(g => `
+      <button class="game" data-game="${g.ready ? "ready" : "soon"}">
+        <span class="gi" style="--g:${g.g}" aria-hidden="true">${g.gi}</span>
+        <span><h3>${g[lang][0]}</h3><p>${g[lang][1]}</p><span class="tag">${g.ready ? t().ready : t().soonGame}</span></span>
+      </button>`).join("");
+  }
+  function renderBadges() {
+    $("badges").innerHTML = BADGES.map(b => `
+      <div class="badge ${stars >= b.need ? "won" : ""}">
+        <span class="bi" aria-hidden="true">${b.bi}</span>
+        <span><b>${b[lang][0]}</b><small>${b[lang][1]}</small></span>
+      </div>`).join("");
+  }
+  function renderQuiz() {
+    const r = ROUNDS[round % ROUNDS.length];
+    $("qWord").textContent = r.wo;
+    $("qHint").textContent = "(" + r[lang] + ")";
+    const opts = [r.good, ...r.others].sort(() => Math.random() - .5);
+    $("choices").innerHTML = opts.map(o => `<button class="choice" data-pick="${o}" aria-label="${o === r.good ? r[lang] : "?"}">${o}</button>`).join("");
+    $("quizMsg").textContent = "";
+    locked = false;
+  }
+  function applyLang() {
+    document.documentElement.lang = lang;
+    document.querySelectorAll("[data-i18n]").forEach(el => { const v = t()[el.dataset.i18n]; if (typeof v === "string") el.textContent = v; });
+    document.querySelectorAll("[data-i18n-html]").forEach(el => { el.innerHTML = t()[el.dataset.i18nHtml]; });
+    $("langBtn").textContent = t().other;
+    $("soundBtn").setAttribute("aria-label", sound ? t().mute : t().unmute);
+    document.querySelectorAll(".say-btn").forEach(b => b.setAttribute("aria-label", t().listen));
+    renderIslands(); renderGames(); renderBadges(); renderQuiz();
+  }
+  function applySound() {
+    $("soundWaves").style.display = sound ? "" : "none";
+    $("soundBtn").setAttribute("aria-pressed", String(sound));
+    $("soundBtn").setAttribute("aria-label", sound ? t().mute : t().unmute);
+  }
+  let toastTimer;
+  function toast(msg) {
+    const el = $("toast"); el.textContent = msg; el.classList.add("show");
+    clearTimeout(toastTimer); toastTimer = setTimeout(() => el.classList.remove("show"), 2200);
+  }
+
+  /* ---------- Confettis ---------- */
+  const cv = $("confetti"), cx = cv.getContext("2d");
+  let bits = [], raf;
+  function confetti() {
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    cv.width = innerWidth; cv.height = innerHeight;
+    const cols = ["#ffc93c", "#f25f7a", "#2e9c6a", "#1b8fa6", "#ffffff"];
+    for (let i = 0; i < 90; i++) bits.push({ x: innerWidth / 2, y: innerHeight * .55, vx: (Math.random() - .5) * 14, vy: -Math.random() * 14 - 4, r: Math.random() * 6 + 4, c: cols[i % cols.length], a: Math.random() * 6 });
+    cancelAnimationFrame(raf);
+    (function step() {
+      cx.clearRect(0, 0, cv.width, cv.height);
+      bits.forEach(b => { b.x += b.vx; b.y += b.vy; b.vy += .45; b.a += .2; cx.save(); cx.translate(b.x, b.y); cx.rotate(b.a); cx.fillStyle = b.c; cx.fillRect(-b.r, -b.r / 2, b.r * 2, b.r); cx.restore(); });
+      bits = bits.filter(b => b.y < cv.height + 20);
+      if (bits.length) raf = requestAnimationFrame(step); else cx.clearRect(0, 0, cv.width, cv.height);
+    })();
+  }
+
+  /* ---------- Interactions ---------- */
+  function goloTalk() {
+    const g = $("golo"); g.classList.remove("happy"); void g.getBBox(); g.classList.add("happy");
+    const line = t().golo[goloLine++ % t().golo.length];
+    $("bubbleText").textContent = line;
+    sfx.pop(); say(line);
+  }
+  $("golo").addEventListener("click", goloTalk);
+  $("golo").addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); goloTalk(); } });
+
+  $("playBtn").addEventListener("click", () => {
+    sfx.pop();
+    document.querySelector("#quizTitle").scrollIntoView({ behavior: "smooth", block: "start" });
+    setTimeout(() => say(t().sayQuiz(ROUNDS[round % ROUNDS.length])), 500);
+  });
+  $("quizSay").addEventListener("click", () => say(t().sayQuiz(ROUNDS[round % ROUNDS.length])));
+  document.querySelector('[data-say="themes"]').addEventListener("click", () => say(t().sayThemes));
+
+  $("choices").addEventListener("click", e => {
+    const btn = e.target.closest(".choice"); if (!btn || locked) return;
+    const r = ROUNDS[round % ROUNDS.length];
+    if (btn.dataset.pick === r.good) {
+      locked = true; btn.classList.add("good");
+      stars++; store.set("stars", stars); renderStars(true);
+      const msg = t().bravo[Math.floor(Math.random() * t().bravo.length)];
+      $("quizMsg").textContent = msg; sfx.win(); say(msg); confetti();
+      setTimeout(() => { round++; renderQuiz(); }, 1500);
+    } else {
+      btn.classList.remove("bad"); void btn.offsetWidth; btn.classList.add("bad");
+      $("quizMsg").textContent = t().retry; sfx.oops();
+    }
+  });
+
+  $("islands").addEventListener("click", e => {
+    const b = e.target.closest(".island"); if (!b) return;
+    const th = THEMES[b.dataset.island];
+    sfx.pop();
+    if (th.open) { document.querySelector("#quizTitle").scrollIntoView({ behavior: "smooth" }); }
+    else toast(t().soonToast);
+  });
+  $("games").addEventListener("click", e => {
+    const b = e.target.closest(".game"); if (!b) return;
+    sfx.pop();
+    if (b.dataset.game === "ready") document.querySelector("#quizTitle").scrollIntoView({ behavior: "smooth" });
+    else toast(t().soonToast);
+  });
+  $("parentsBtn").addEventListener("click", () => { sfx.pop(); toast(t().parentsToast); });
+  $("langBtn").addEventListener("click", () => { lang = lang === "fr" ? "en" : "fr"; store.set("lang", lang); applyLang(); sfx.pop(); });
+  $("soundBtn").addEventListener("click", () => {
+    sound = !sound; store.set("sound", sound); applySound();
+    if (!sound && "speechSynthesis" in window) speechSynthesis.cancel(); else sfx.pop();
+  });
+
+  applyLang(); applySound(); renderStars(false);
+})();
+</script>
+</body>
+</html>
