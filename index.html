@@ -102,6 +102,7 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .play-btn:active { transform: translateY(6px); box-shadow: 0 2px 0 #b8344f; }
 .play-btn svg { width: 1.2em; height: 1.2em; }
 @keyframes pulse { 50% { transform: scale(1.06); } }
+@media (min-width: 721px) { .hero p.lead { margin-left: 24vw; } }
 
 #golo { cursor: pointer; pointer-events: auto; }
 #golo .arm { transform-origin: 452px 412px; animation: wave 1.6s ease-in-out infinite; }
