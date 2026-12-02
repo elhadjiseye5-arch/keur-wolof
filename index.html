@@ -253,6 +253,107 @@ footer .wrap { padding-block: 22px; display: flex; gap: 12px; flex-wrap: wrap; j
 .toast.show { transform: translate(-50%, 0); }
 #confetti { position: fixed; inset: 0; pointer-events: none; z-index: 30; }
 
+/* ---------- Espace parents ---------- */
+.kid-wrap { position: relative; }
+.kid-av-sm { font-size: 1.35rem; line-height: 1; }
+.lang-menu .code.emo { font-size: 1.25rem; background: var(--sand); }
+.open-ps { margin-top: 22px; }
+.ps { position: fixed; inset: 0; z-index: 50; background: var(--paper); display: flex; flex-direction: column; }
+.ps-top {
+  background: var(--ink); color: var(--white); display: flex; align-items: center; gap: 12px;
+  padding: max(12px, env(safe-area-inset-top, 0px)) max(16px, env(safe-area-inset-right, 0px)) 12px max(16px, env(safe-area-inset-left, 0px));
+}
+.ps-top h2 { flex: 1; font-size: 1.6rem; font-weight: 800; }
+.ps-body { flex: 1; overflow-y: auto; -webkit-overflow-scrolling: touch; }
+.gate { max-width: 380px; margin: 8vh auto 0; padding: 0 16px 40px; text-align: center; display: flex; flex-direction: column; gap: 12px; align-items: center; }
+.gate-pic { font-size: 56px; line-height: 1; }
+.gate h3 { font-size: 1.6rem; font-weight: 800; }
+.gate label { font-weight: 800; font-size: 1.3rem; }
+.ps input {
+  font: inherit; font-weight: 800; font-size: 1.4rem; text-align: center; width: 100%; max-width: 220px;
+  padding: 12px; border-radius: 16px; border: 3px solid var(--ink); background: var(--white); color: var(--ink);
+}
+.gate-msg { min-height: 1.5em; color: #b8344f; font-weight: 800; margin: 0; }
+.ps-btn {
+  background: var(--hibiscus); color: var(--white); font-weight: 800; border-radius: 999px;
+  padding: 12px 22px; box-shadow: 0 5px 0 #b8344f; transition: transform .1s;
+}
+.ps-btn:active { transform: translateY(3px); }
+.ps-btn.ghost { background: var(--white); color: var(--ink); box-shadow: inset 0 0 0 3px var(--ink); }
+.ps-btn.danger { color: #b8344f; box-shadow: inset 0 0 0 3px #b8344f; }
+.ps-btn.small { padding: 7px 14px; font-size: .9rem; }
+.ps-btn.done { background: var(--baobab); box-shadow: 0 5px 0 #1f7650; }
+.ps-btn:disabled { background: #d5dae6; color: var(--ink-soft); box-shadow: none; cursor: not-allowed; transform: none; }
+.ps-tabs {
+  position: sticky; top: 0; z-index: 1; background: var(--paper);
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px;
+  max-width: 760px; margin: 0 auto; padding: 14px 16px 10px;
+}
+.ps-tabs button {
+  display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 10px 4px;
+  border-radius: 18px; background: var(--white); box-shadow: var(--shadow);
+  font-weight: 800; font-size: .85rem; line-height: 1.15; text-align: center;
+}
+.ps-tabs .ti { font-size: 1.5rem; line-height: 1.1; }
+.ps-tabs button[aria-selected="true"] { background: var(--sun); }
+.ps-panel { max-width: 760px; margin: 0 auto; padding: 8px 16px calc(40px + env(safe-area-inset-bottom, 0px)); display: flex; flex-direction: column; gap: 16px; }
+.ps-card { background: var(--white); border-radius: 22px; padding: 18px; box-shadow: var(--shadow); }
+.ps-card h3 { font-size: 1.25rem; font-weight: 800; margin-bottom: 10px; }
+.muted { color: var(--ink-soft); font-weight: 600; margin: 0 0 10px; }
+.stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+.stat { background: var(--white); border-radius: 22px; padding: 14px 8px; text-align: center; box-shadow: var(--shadow); }
+.stat b { display: block; font-family: var(--font-display); font-size: 2.2rem; line-height: 1.1; font-variant-numeric: tabular-nums; }
+.stat span { font-size: .85rem; font-weight: 800; color: var(--ink-soft); }
+.bars { display: grid; grid-template-columns: repeat(7, 1fr); gap: 8px; height: 150px; }
+.bar { display: flex; flex-direction: column; align-items: center; gap: 4px; min-width: 0; }
+.bar .col { flex: 1; width: 100%; display: flex; align-items: flex-end; justify-content: center; }
+.bar i { display: block; width: 100%; max-width: 34px; background: var(--sea); border-radius: 10px 10px 4px 4px; min-height: 4px; }
+.bar em { font-style: normal; font-size: .75rem; font-weight: 800; min-height: 1.2em; }
+.bar small { font-size: .75rem; font-weight: 800; color: var(--ink-soft); }
+.word-chips, .kid-chips, .opts { display: flex; flex-wrap: wrap; gap: 8px; }
+.wchip { background: var(--sand); border-radius: 999px; padding: 6px 12px; font-weight: 700; }
+.wchip b { font-family: var(--font-display); }
+.chip { display: flex; align-items: center; gap: 6px; background: var(--white); border-radius: 999px; padding: 6px 14px 6px 8px; font-weight: 800; box-shadow: var(--shadow); }
+.chip span { font-size: 1.4rem; line-height: 1; }
+.chip.on { background: var(--sun); }
+.chal { background: #fff1c7; }
+.chal-text { font-size: 1.15rem; font-weight: 800; margin: 0 0 14px; }
+.kid-list { display: flex; flex-direction: column; gap: 12px; }
+.kid-row { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+.kid-av { width: 64px; height: 64px; border-radius: 50%; background: var(--sky); display: grid; place-items: center; font-size: 36px; flex: none; }
+.kid-info { flex: 1 1 140px; display: flex; flex-direction: column; align-items: flex-start; gap: 2px; }
+.kid-info b { font-family: var(--font-display); font-size: 1.3rem; }
+.kid-info small { font-weight: 700; color: var(--ink-soft); }
+.ptag { background: var(--baobab); color: var(--white); border-radius: 999px; padding: 2px 10px; font-size: .75rem; font-weight: 800; }
+.kid-acts { display: flex; gap: 8px; flex-wrap: wrap; }
+.ps-panel > .add { align-self: flex-start; }
+.kid-form { display: flex; flex-direction: column; gap: 10px; }
+.kid-form input { text-align: left; max-width: none; font-size: 1.15rem; }
+.lbl { font-weight: 800; margin-top: 4px; }
+.opt { min-width: 48px; height: 48px; padding: 0 12px; border-radius: 14px; background: var(--paper); box-shadow: inset 0 0 0 3px #e5dcc6; font-weight: 800; }
+.opt.big { font-size: 1.6rem; }
+.opt.on { background: var(--sun); box-shadow: inset 0 0 0 3px var(--ink); }
+.row { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 6px; }
+.unlock { text-align: center; display: flex; flex-direction: column; align-items: center; gap: 6px; }
+.unlock-pic { font-size: 56px; line-height: 1; }
+.checks { list-style: none; padding: 0; margin: 4px auto 8px; text-align: left; display: flex; flex-direction: column; gap: 8px; }
+.checks li { font-weight: 700; padding-left: 28px; position: relative; }
+.checks li::before { content: "✓"; position: absolute; left: 4px; color: var(--baobab); font-weight: 800; }
+.price { margin: 0 0 8px; }
+.price b { font-family: var(--font-display); font-size: 2.6rem; line-height: 1; }
+.price span { display: block; color: var(--ink-soft); font-weight: 700; }
+.pause { position: fixed; inset: 0; z-index: 40; background: rgba(30, 42, 74, .88); display: grid; place-items: center; padding: 20px; }
+.pause-card { background: var(--paper); border-radius: var(--radius); padding: 28px 24px; text-align: center; max-width: 420px; display: flex; flex-direction: column; gap: 12px; align-items: center; }
+.pause-pic { font-size: 72px; line-height: 1; }
+.pause-card h2 { font-size: 2rem; font-weight: 800; }
+.pause-card p { margin: 0; font-weight: 700; font-size: 1.1rem; }
+@media (max-width: 480px) {
+  .stat b { font-size: 1.7rem; }
+  .ps-tabs { gap: 6px; padding-inline: 10px; }
+  .ps-tabs button { font-size: .72rem; }
+  .ps-top h2 { font-size: 1.3rem; }
+}
+
 @media (max-width: 720px) {
   .hero-copy { position: static; }
   .hero-copy .wrap { padding-block: 18px 26px; }
@@ -273,9 +374,13 @@ footer .wrap { padding-block: 22px; display: flex; gap: 12px; flex-wrap: wrap; j
   <div class="wrap">
     <a class="logo" href="#accueil" aria-label="Kër Mamadou et Moustapha, accueil">Kër Mamadou <span class="dot">&amp;</span> Moustapha</a>
     <div class="spacer"></div>
-    <div class="stars-pill" id="starsPill" aria-live="polite">
+    <div class="kid-wrap">
+    <button class="stars-pill" id="starsPill" aria-haspopup="true" aria-expanded="false" aria-controls="kidMenu">
+      <span class="kid-av-sm" id="kidAv" aria-hidden="true">🐒</span>
       <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#ffc93c" stroke="#1e2a4a" stroke-width="1.5" stroke-linejoin="round" d="M12 2.5l2.9 6 6.6.8-4.9 4.6 1.3 6.6L12 17.3 6.1 20.5l1.3-6.6L2.5 9.3l6.6-.8z"/></svg>
-      <span id="starCount">0</span>
+      <span id="starCount" aria-live="polite">0</span>
+    </button>
+    <ul class="lang-menu" id="kidMenu" role="menu" hidden></ul>
     </div>
     <button class="icon-btn" id="soundBtn" aria-label="Couper le son" aria-pressed="true">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#1e2a4a" d="M4 9h4l5-4v14l-5-4H4z"/><path id="soundWaves" fill="none" stroke="#1e2a4a" stroke-width="2" stroke-linecap="round" d="M16 9a4 4 0 010 6M18.5 6.5a7.5 7.5 0 010 11"/></svg>
@@ -479,6 +584,7 @@ footer .wrap { padding-block: 22px; display: flex; gap: 12px; flex-wrap: wrap; j
         <div class="promise"><h3 data-i18n="p3t">Pas de compte enfant</h3><p data-i18n="p3">Seul le parent crée le compte. Jusqu'à 3 profils d'enfants.</p></div>
         <div class="promise"><h3 data-i18n="p4t">Suivi des progrès</h3><p data-i18n="p4">Mots appris, étoiles et défi de la semaine à faire en famille.</p></div>
       </div>
+      <button class="ps-btn open-ps" id="openPs2" data-i18n="openPs">Ouvrir l'espace parents</button>
     </div>
   </section>
 </main>
@@ -489,6 +595,43 @@ footer .wrap { padding-block: 22px; display: flex; gap: 12px; flex-wrap: wrap; j
     <span data-i18n="foot2">Version de démonstration · décembre 2026</span>
   </div>
 </footer>
+
+<div class="pause" id="pause" role="alertdialog" aria-modal="true" aria-labelledby="pauseTitle" hidden>
+  <div class="pause-card">
+    <div class="pause-pic" aria-hidden="true">🐒💤</div>
+    <h2 id="pauseTitle" data-i18n="pauseTitle">Golo fait la sieste !</h2>
+    <p data-i18n="pauseText">Le temps de jeu est fini pour aujourd'hui. À demain !</p>
+    <button class="ps-btn ghost" id="pauseBtn" data-i18n="pauseBtn">Un adulte peut continuer</button>
+  </div>
+</div>
+
+<div class="ps" id="ps" role="dialog" aria-modal="true" aria-labelledby="psTitle" hidden>
+  <div class="ps-top">
+    <h2 id="psTitle" data-i18n="psTitle">Espace parents</h2>
+    <button class="icon-btn" id="psClose" aria-label="Fermer">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="#1e2a4a" stroke-width="3" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+  <div class="ps-body">
+    <form class="gate" id="gate" autocomplete="off">
+      <div class="gate-pic" aria-hidden="true">🔒</div>
+      <h3 data-i18n="gateTitle">Réservé aux adultes</h3>
+      <label for="gateIn" id="gateQ"></label>
+      <input id="gateIn" inputmode="numeric" pattern="[0-9]*" maxlength="3">
+      <button class="ps-btn" type="submit" data-i18n="gateBtn">Entrer</button>
+      <p class="gate-msg" id="gateMsg" aria-live="polite"></p>
+    </form>
+    <div id="psMain" hidden>
+      <div class="ps-tabs" role="tablist">
+        <button role="tab" data-tab="progress" aria-controls="psPanel"><span class="ti" aria-hidden="true">📈</span><span data-i18n="tabProgress">Progrès</span></button>
+        <button role="tab" data-tab="kids" aria-controls="psPanel"><span class="ti" aria-hidden="true">👧🏾</span><span data-i18n="tabKids">Enfants</span></button>
+        <button role="tab" data-tab="settings" aria-controls="psPanel"><span class="ti" aria-hidden="true">⚙️</span><span data-i18n="tabSettings">Réglages</span></button>
+        <button role="tab" data-tab="unlock" aria-controls="psPanel"><span class="ti" aria-hidden="true">🔓</span><span data-i18n="tabUnlock">Débloquer</span></button>
+      </div>
+      <div class="ps-panel" id="psPanel" role="tabpanel"></div>
+    </div>
+  </div>
+</div>
 
 <div class="toast" id="toast" role="status"></div>
 <canvas id="confetti" aria-hidden="true"></canvas>
@@ -629,16 +772,140 @@ footer .wrap { padding-block: 22px; display: flex; gap: 12px; flex-wrap: wrap; j
     }
   };
 
+  /* ---------- Textes de l'espace parents ---------- */
+  const PS = {
+    fr: {
+      psTitle: "Espace parents", close: "Fermer", gateTitle: "Réservé aux adultes", gateQ: (a, b) => `Combien font ${a} × ${b} ?`,
+      gateBtn: "Entrer", gateWrong: "Ce n'est pas ça. Essayez celle-ci.",
+      tabProgress: "Progrès", tabKids: "Enfants", tabSettings: "Réglages", tabUnlock: "Débloquer",
+      statStars: "étoiles", statWords: "mots appris", statMins: "min cette semaine",
+      weekTitle: "Temps de jeu, 7 derniers jours", wordsTitle: "Mots appris", wordsEmpty: "Pas encore de mot appris. Jouez au défi de Golo ensemble !",
+      chalTitle: "Le défi de la semaine, en famille", chalDone: "On l'a fait !", chalDoneYes: "Fait ! Bravo la famille",
+      challenges: ["Dites « Jërëjëf » (merci) à chaque repas.", "Appelez un grand-parent et demandez-lui « Nanga def ? » (comment ça va ?).", "Toute la journée, appelez papa « Baay » et maman « Yaay ».", "Montrez deux objets et dites ensemble « Ñaar » (deux)."],
+      kidsTitle: "Jusqu'à 3 enfants. Touchez « Choisir » pour dire qui joue.", kidDefault: "Mon enfant", age: n => n + " ans",
+      playing: "Joue en ce moment", makeActive: "Choisir", edit: "Modifier", del: "Supprimer", delSure: "Sûr ? Touchez encore",
+      addKid: "Ajouter un enfant", fName: "Prénom", fAge: "Âge", fAvatar: "Son animal", save: "Enregistrer", cancel: "Annuler",
+      kidsMax: "Vous avez atteint 3 profils.", setLang: "Langue", setSound: "Sons et voix", on: "Activés", off: "Coupés",
+      setLimit: "Temps de jeu par jour", limitHelp: "Quand le temps est écoulé, Golo part faire la sieste jusqu'au lendemain.",
+      noLimit: "Sans limite", min: n => n + " min", privTitle: "Vie privée",
+      priv: "Tout reste sur cet appareil : pas de compte, aucune donnée envoyée, aucune publicité.",
+      reset: "Effacer toutes les données", resetSure: "Sûr ? Touchez encore pour tout effacer",
+      unlockTitle: "Tout débloquer", unlockList: ["Les 4 autres îles : famille, nombres et couleurs, repas, fêtes", "Les 3 autres jeux", "Tous les nouveaux mots, dès leur sortie", "Pour tous les enfants de la famille"],
+      once: "paiement unique, sans abonnement", unlockBtn: "Bientôt disponible", unlockNote: "Le paiement sécurisé arrive très bientôt.",
+      pauseTitle: "Golo fait la sieste !", pauseText: "Le temps de jeu est fini pour aujourd'hui. À demain !", pauseBtn: "Un adulte peut continuer",
+      switchKid: "Changer d'enfant", openPs: "Ouvrir l'espace parents", saved: "Enregistré !"
+    },
+    en: {
+      psTitle: "Parents' area", close: "Close", gateTitle: "Grown-ups only", gateQ: (a, b) => `What is ${a} × ${b}?`,
+      gateBtn: "Enter", gateWrong: "Not quite. Try this one.",
+      tabProgress: "Progress", tabKids: "Children", tabSettings: "Settings", tabUnlock: "Unlock",
+      statStars: "stars", statWords: "words learned", statMins: "min this week",
+      weekTitle: "Play time, last 7 days", wordsTitle: "Words learned", wordsEmpty: "No words yet. Play Golo's challenge together!",
+      chalTitle: "This week's family challenge", chalDone: "We did it!", chalDoneYes: "Done! Well done, family",
+      challenges: ["Say “Jërëjëf” (thank you) at every meal.", "Call a grandparent and ask “Nanga def?” (how are you?).", "All day long, call dad “Baay” and mum “Yaay”.", "Show two things and say “Ñaar” (two) together."],
+      kidsTitle: "Up to 3 children. Tap “Choose” to pick who's playing.", kidDefault: "My child", age: n => "Age " + n,
+      playing: "Playing now", makeActive: "Choose", edit: "Edit", del: "Delete", delSure: "Sure? Tap again",
+      addKid: "Add a child", fName: "First name", fAge: "Age", fAvatar: "Their animal", save: "Save", cancel: "Cancel",
+      kidsMax: "You've reached 3 profiles.", setLang: "Language", setSound: "Sounds and voices", on: "On", off: "Off",
+      setLimit: "Daily play time", limitHelp: "When time is up, Golo takes a nap until tomorrow.",
+      noLimit: "No limit", min: n => n + " min", privTitle: "Privacy",
+      priv: "Everything stays on this device: no account, no data sent, no ads.",
+      reset: "Erase all data", resetSure: "Sure? Tap again to erase everything",
+      unlockTitle: "Unlock everything", unlockList: ["The 4 other islands: family, numbers & colours, food, festivals", "The 3 other games", "Every new word as soon as it's out", "For all the children in the family"],
+      once: "one-time payment, no subscription", unlockBtn: "Coming soon", unlockNote: "Secure payment is coming very soon.",
+      pauseTitle: "Golo is taking a nap!", pauseText: "Play time is over for today. See you tomorrow!", pauseBtn: "A grown-up can continue",
+      switchKid: "Switch child", openPs: "Open the parents' area", saved: "Saved!"
+    },
+    it: {
+      psTitle: "Area genitori", close: "Chiudi", gateTitle: "Solo per adulti", gateQ: (a, b) => `Quanto fa ${a} × ${b}?`,
+      gateBtn: "Entra", gateWrong: "Non è giusto. Prova questa.",
+      tabProgress: "Progressi", tabKids: "Bambini", tabSettings: "Impostazioni", tabUnlock: "Sblocca",
+      statStars: "stelle", statWords: "parole imparate", statMins: "min questa settimana",
+      weekTitle: "Tempo di gioco, ultimi 7 giorni", wordsTitle: "Parole imparate", wordsEmpty: "Ancora nessuna parola. Giocate insieme alla sfida di Golo!",
+      chalTitle: "La sfida della settimana in famiglia", chalDone: "Fatto!", chalDoneYes: "Fatto! Brava famiglia",
+      challenges: ["Dite «Jërëjëf» (grazie) a ogni pasto.", "Chiamate un nonno o una nonna e chiedete «Nanga def?» (come stai?).", "Per tutto il giorno, chiamate papà «Baay» e mamma «Yaay».", "Mostrate due oggetti e dite insieme «Ñaar» (due)."],
+      kidsTitle: "Fino a 3 bambini. Tocca «Scegli» per dire chi gioca.", kidDefault: "Il mio bambino", age: n => n + " anni",
+      playing: "Sta giocando", makeActive: "Scegli", edit: "Modifica", del: "Elimina", delSure: "Sicuro? Tocca ancora",
+      addKid: "Aggiungi un bambino", fName: "Nome", fAge: "Età", fAvatar: "Il suo animale", save: "Salva", cancel: "Annulla",
+      kidsMax: "Hai raggiunto 3 profili.", setLang: "Lingua", setSound: "Suoni e voci", on: "Attivi", off: "Disattivati",
+      setLimit: "Tempo di gioco al giorno", limitHelp: "Quando il tempo è finito, Golo va a fare un pisolino fino a domani.",
+      noLimit: "Nessun limite", min: n => n + " min", privTitle: "Privacy",
+      priv: "Tutto resta su questo dispositivo: nessun account, nessun dato inviato, nessuna pubblicità.",
+      reset: "Cancella tutti i dati", resetSure: "Sicuro? Tocca ancora per cancellare tutto",
+      unlockTitle: "Sblocca tutto", unlockList: ["Le altre 4 isole: famiglia, numeri e colori, cibo, feste", "Gli altri 3 giochi", "Tutte le nuove parole appena escono", "Per tutti i bambini della famiglia"],
+      once: "pagamento unico, senza abbonamento", unlockBtn: "Presto disponibile", unlockNote: "Il pagamento sicuro arriva molto presto.",
+      pauseTitle: "Golo fa un pisolino!", pauseText: "Il tempo di gioco è finito per oggi. A domani!", pauseBtn: "Un adulto può continuare",
+      switchKid: "Cambia bambino", openPs: "Apri l'area genitori", saved: "Salvato!"
+    },
+    es: {
+      psTitle: "Zona de padres", close: "Cerrar", gateTitle: "Solo para adultos", gateQ: (a, b) => `¿Cuánto es ${a} × ${b}?`,
+      gateBtn: "Entrar", gateWrong: "No es correcto. Prueba con esta.",
+      tabProgress: "Progreso", tabKids: "Niños", tabSettings: "Ajustes", tabUnlock: "Desbloquear",
+      statStars: "estrellas", statWords: "palabras aprendidas", statMins: "min esta semana",
+      weekTitle: "Tiempo de juego, últimos 7 días", wordsTitle: "Palabras aprendidas", wordsEmpty: "Todavía no hay palabras. ¡Jueguen juntos al reto de Golo!",
+      chalTitle: "El reto de la semana en familia", chalDone: "¡Lo hicimos!", chalDoneYes: "¡Hecho! Bravo, familia",
+      challenges: ["Digan «Jërëjëf» (gracias) en cada comida.", "Llamen a un abuelo o una abuela y pregúntenle «Nanga def?» (¿cómo estás?).", "Durante todo el día, llamen a papá «Baay» y a mamá «Yaay».", "Muestren dos cosas y digan juntos «Ñaar» (dos)."],
+      kidsTitle: "Hasta 3 niños. Toca «Elegir» para decir quién juega.", kidDefault: "Mi peque", age: n => n + " años",
+      playing: "Jugando ahora", makeActive: "Elegir", edit: "Editar", del: "Borrar", delSure: "¿Seguro? Toca otra vez",
+      addKid: "Añadir un niño", fName: "Nombre", fAge: "Edad", fAvatar: "Su animal", save: "Guardar", cancel: "Cancelar",
+      kidsMax: "Ya tienes 3 perfiles.", setLang: "Idioma", setSound: "Sonidos y voces", on: "Activados", off: "Desactivados",
+      setLimit: "Tiempo de juego al día", limitHelp: "Cuando se acaba el tiempo, Golo se va a dormir la siesta hasta mañana.",
+      noLimit: "Sin límite", min: n => n + " min", privTitle: "Privacidad",
+      priv: "Todo se queda en este dispositivo: sin cuenta, sin envío de datos, sin publicidad.",
+      reset: "Borrar todos los datos", resetSure: "¿Seguro? Toca otra vez para borrarlo todo",
+      unlockTitle: "Desbloquear todo", unlockList: ["Las otras 4 islas: familia, números y colores, comida, fiestas", "Los otros 3 juegos", "Todas las palabras nuevas en cuanto salgan", "Para todos los niños de la familia"],
+      once: "pago único, sin suscripción", unlockBtn: "Disponible pronto", unlockNote: "El pago seguro llega muy pronto.",
+      pauseTitle: "¡Golo está durmiendo la siesta!", pauseText: "Se acabó el tiempo de juego por hoy. ¡Hasta mañana!", pauseBtn: "Un adulto puede continuar",
+      switchKid: "Cambiar de niño", openPs: "Abrir la zona de padres", saved: "¡Guardado!"
+    },
+    pt: {
+      psTitle: "Área dos pais", close: "Fechar", gateTitle: "Só para adultos", gateQ: (a, b) => `Quanto é ${a} × ${b}?`,
+      gateBtn: "Entrar", gateWrong: "Não é isso. Experimenta esta.",
+      tabProgress: "Progresso", tabKids: "Crianças", tabSettings: "Definições", tabUnlock: "Desbloquear",
+      statStars: "estrelas", statWords: "palavras aprendidas", statMins: "min esta semana",
+      weekTitle: "Tempo de jogo, últimos 7 dias", wordsTitle: "Palavras aprendidas", wordsEmpty: "Ainda não há palavras. Joguem juntos o desafio do Golo!",
+      chalTitle: "O desafio da semana em família", chalDone: "Conseguimos!", chalDoneYes: "Feito! Parabéns à família",
+      challenges: ["Digam «Jërëjëf» (obrigado) em cada refeição.", "Liguem a um avô ou a uma avó e perguntem «Nanga def?» (como estás?).", "Durante todo o dia, chamem ao pai «Baay» e à mãe «Yaay».", "Mostrem duas coisas e digam juntos «Ñaar» (dois)."],
+      kidsTitle: "Até 3 crianças. Toca em «Escolher» para dizer quem joga.", kidDefault: "A minha criança", age: n => n + " anos",
+      playing: "A jogar agora", makeActive: "Escolher", edit: "Editar", del: "Apagar", delSure: "Tens a certeza? Toca outra vez",
+      addKid: "Adicionar uma criança", fName: "Nome", fAge: "Idade", fAvatar: "O seu animal", save: "Guardar", cancel: "Cancelar",
+      kidsMax: "Já tens 3 perfis.", setLang: "Língua", setSound: "Sons e vozes", on: "Ligados", off: "Desligados",
+      setLimit: "Tempo de jogo por dia", limitHelp: "Quando o tempo acaba, o Golo vai dormir a sesta até amanhã.",
+      noLimit: "Sem limite", min: n => n + " min", privTitle: "Privacidade",
+      priv: "Tudo fica neste aparelho: sem conta, sem envio de dados, sem publicidade.",
+      reset: "Apagar todos os dados", resetSure: "Tens a certeza? Toca outra vez para apagar tudo",
+      unlockTitle: "Desbloquear tudo", unlockList: ["As outras 4 ilhas: família, números e cores, comida, festas", "Os outros 3 jogos", "Todas as palavras novas assim que saírem", "Para todas as crianças da família"],
+      once: "pagamento único, sem subscrição", unlockBtn: "Disponível em breve", unlockNote: "O pagamento seguro chega muito em breve.",
+      pauseTitle: "O Golo está a dormir a sesta!", pauseText: "O tempo de jogo acabou por hoje. Até amanhã!", pauseBtn: "Um adulto pode continuar",
+      switchKid: "Mudar de criança", openPs: "Abrir a área dos pais", saved: "Guardado!"
+    }
+  };
+  Object.keys(PS).forEach(l => Object.assign(T[l], PS[l]));
+
   /* ---------- État (gardé sur cet appareil) ---------- */
   const store = {
     get(k, d) { try { const v = localStorage.getItem("kw_" + k); return v === null ? d : JSON.parse(v); } catch (e) { return d; } },
     set(k, v) { try { localStorage.setItem("kw_" + k, JSON.stringify(v)); } catch (e) {} }
   };
   const LANGS = ["fr", "en", "it", "es", "pt"];
+  const LANG_NAMES = { fr: "Français", en: "English", it: "Italiano", es: "Español", pt: "Português" };
   let lang = store.get("lang", "fr");
   if (!LANGS.includes(lang)) lang = "fr";
   let sound = store.get("sound", true);
-  let stars = store.get("stars", 0);
+  /* Profils enfants (jusqu'à 3), gardés sur cet appareil */
+  const AVATARS = ["🐒", "🦁", "🐢", "🐘", "🦒", "🐬"];
+  let kids = store.get("kids", null);
+  if (!Array.isArray(kids) || !kids.length) kids = [{ id: "k" + Date.now(), name: "", age: 0, avatar: "🐒", stars: store.get("stars", 0), words: {}, mins: {} }];
+  let kidId = store.get("kid", kids[0].id);
+  const kid = () => kids.find(k => k.id === kidId) || kids[0];
+  function saveKids() { store.set("kids", kids); store.set("kid", kid().id); }
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const kidName = k => k.name || t().kidDefault;
+  const dayKey = (d = new Date()) => d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+  const weekNo = () => { const d = new Date(); return Math.floor((Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 864e5 + 3) / 7); };
+  let limit = store.get("limit", 0);
+  let overrideDay = store.get("override", "");
+  let stars = kid().stars;
   let round = 0, goloLine = 0, locked = false;
   const t = () => T[lang];
   const $ = id => document.getElementById(id);
@@ -679,6 +946,7 @@ footer .wrap { padding-block: 22px; display: flex; gap: 12px; flex-wrap: wrap; j
     if (bump) { const p = $("starsPill"); p.classList.remove("bump"); void p.offsetWidth; p.classList.add("bump"); }
     renderBadges();
     renderIslands();
+    renderKidUI();
   }
   function renderIslands() {
     const learned = Math.min(5, stars);
@@ -723,7 +991,10 @@ footer .wrap { padding-block: 22px; display: flex; gap: 12px; flex-wrap: wrap; j
     document.querySelectorAll("[data-lang]").forEach(b => b.setAttribute("aria-checked", String(b.dataset.lang === lang)));
     $("soundBtn").setAttribute("aria-label", sound ? t().mute : t().unmute);
     document.querySelectorAll(".say-btn").forEach(b => b.setAttribute("aria-label", t().listen));
-    renderIslands(); renderGames(); renderBadges(); renderQuiz();
+    renderIslands(); renderGames(); renderBadges(); renderQuiz(); renderKidUI();
+    $("psClose").setAttribute("aria-label", t().close);
+    if (gateAB) $("gateQ").textContent = t().gateQ(gateAB[0], gateAB[1]);
+    if (!$("ps").hidden && !$("psMain").hidden) renderPs();
   }
   function applySound() {
     $("soundWaves").style.display = sound ? "" : "none";
@@ -776,7 +1047,7 @@ footer .wrap { padding-block: 22px; display: flex; gap: 12px; flex-wrap: wrap; j
     const r = ROUNDS[round % ROUNDS.length];
     if (btn.dataset.pick === r.good) {
       locked = true; btn.classList.add("good");
-      stars++; store.set("stars", stars); renderStars(true);
+      stars++; const k = kid(); k.stars = stars; k.words[r.wo] = (k.words[r.wo] || 0) + 1; saveKids(); renderStars(true);
       const msg = t().bravo[Math.floor(Math.random() * t().bravo.length)];
       $("quizMsg").textContent = msg; sfx.win(); say(msg); confetti();
       setTimeout(() => { round++; renderQuiz(); }, 1500);
@@ -799,7 +1070,6 @@ footer .wrap { padding-block: 22px; display: flex; gap: 12px; flex-wrap: wrap; j
     if (b.dataset.game === "ready") document.querySelector("#quizTitle").scrollIntoView({ behavior: "smooth" });
     else toast(t().soonToast);
   });
-  $("parentsBtn").addEventListener("click", () => { sfx.pop(); toast(t().parentsToast); });
   const langMenu = $("langMenu");
   function toggleLangMenu(open) {
     langMenu.hidden = !open;
@@ -824,7 +1094,213 @@ footer .wrap { padding-block: 22px; display: flex; gap: 12px; flex-wrap: wrap; j
     if (!sound && "speechSynthesis" in window) speechSynthesis.cancel(); else sfx.pop();
   });
 
-  applyLang(); applySound(); renderStars(false);
+
+  /* ---------- Choix de l'enfant (barre du haut) ---------- */
+  const kidMenu = $("kidMenu");
+  function renderKidUI() {
+    $("kidAv").textContent = kid().avatar;
+    $("starsPill").setAttribute("aria-label", `${kidName(kid())}, ${stars} ${t().statStars}. ${t().switchKid}`);
+    kidMenu.innerHTML = kids.map(k => `<li><button role="menuitemradio" aria-checked="${k.id === kid().id}" data-kid="${k.id}"><span class="code emo">${k.avatar}</span>${esc(kidName(k))}</button></li>`).join("")
+      + (kids.length < 3 ? `<li><button role="menuitem" data-kid="add"><span class="code">+</span>${t().addKid}</button></li>` : "");
+  }
+  function setKid(id) {
+    kidId = id; stars = kid().stars; saveKids();
+    renderStars(false); round = 0; renderQuiz(); checkLimit();
+  }
+  function toggleKidMenu(open) {
+    kidMenu.hidden = !open;
+    $("starsPill").setAttribute("aria-expanded", String(open));
+    if (open) (kidMenu.querySelector('[aria-checked="true"]') || kidMenu.querySelector("button")).focus();
+  }
+  $("starsPill").addEventListener("click", e => { e.stopPropagation(); sfx.pop(); toggleKidMenu(kidMenu.hidden); });
+  kidMenu.addEventListener("click", e => {
+    const b = e.target.closest("[data-kid]"); if (!b) return;
+    toggleKidMenu(false); sfx.pop();
+    if (b.dataset.kid === "add") { psTab = "kids"; openPs(); return; }
+    setKid(b.dataset.kid); $("starsPill").focus();
+  });
+  document.addEventListener("click", e => { if (!kidMenu.hidden && !e.target.closest(".kid-wrap")) toggleKidMenu(false); });
+
+  /* ---------- Temps de jeu et pause ---------- */
+  function checkLimit() {
+    const over = limit > 0 && (kid().mins[dayKey()] || 0) >= limit && overrideDay !== dayKey();
+    $("pause").hidden = !over;
+    if (over && "speechSynthesis" in window) speechSynthesis.cancel();
+  }
+  setInterval(() => {
+    if (document.visibilityState !== "visible" || !$("ps").hidden || !$("pause").hidden) return;
+    const k = kid(), d = dayKey(); k.mins[d] = (k.mins[d] || 0) + 1;
+    Object.keys(k.mins).forEach(x => { if (Date.now() - new Date(x).getTime() > 35 * 864e5) delete k.mins[x]; });
+    saveKids(); checkLimit();
+  }, 60000);
+  $("pauseBtn").addEventListener("click", () => openPs());
+
+  /* ---------- Espace parents ---------- */
+  let psTab = "progress", viewKid = null, editKid = null, draft = null, confirmDel = null, confirmReset = false;
+  let gateOK = false, gateAns = 0, gateAB = null, lastFocus = null;
+  const bg = () => [document.querySelector(".topbar"), $("accueil"), document.querySelector("footer")];
+  function newGate() {
+    const a = 3 + Math.floor(Math.random() * 7), b = 3 + Math.floor(Math.random() * 7);
+    gateAB = [a, b]; gateAns = a * b;
+    $("gateQ").textContent = t().gateQ(a, b); $("gateIn").value = "";
+  }
+  function openPs() {
+    lastFocus = document.activeElement;
+    $("ps").hidden = false; document.body.style.overflow = "hidden"; bg().forEach(el => el.inert = true);
+    if (gateOK) showPsMain();
+    else { $("gate").hidden = false; $("psMain").hidden = true; $("gateMsg").textContent = ""; newGate(); setTimeout(() => $("gateIn").focus(), 60); }
+  }
+  function showPsMain() {
+    if (!$("pause").hidden) { overrideDay = dayKey(); store.set("override", overrideDay); checkLimit(); }
+    $("gate").hidden = true; $("psMain").hidden = false; renderPs();
+    const sel = $("ps").querySelector('[role="tab"][aria-selected="true"]'); if (sel) sel.focus();
+  }
+  function closePs() {
+    $("ps").hidden = true; document.body.style.overflow = ""; bg().forEach(el => el.inert = false);
+    editKid = null; confirmDel = null; confirmReset = false; viewKid = null;
+    if (lastFocus && lastFocus.focus) lastFocus.focus();
+  }
+  $("parentsBtn").addEventListener("click", () => { sfx.pop(); psTab = "progress"; openPs(); });
+  $("openPs2").addEventListener("click", () => { sfx.pop(); psTab = "progress"; openPs(); });
+  $("psClose").addEventListener("click", () => { sfx.pop(); closePs(); });
+  $("gate").addEventListener("submit", e => {
+    e.preventDefault();
+    if (Number($("gateIn").value) === gateAns) { gateOK = true; sfx.win(); showPsMain(); }
+    else { sfx.oops(); $("gateMsg").textContent = t().gateWrong; newGate(); $("gateIn").focus(); }
+  });
+  document.querySelector(".ps-tabs").addEventListener("click", e => {
+    const b = e.target.closest("[data-tab]"); if (!b) return;
+    psTab = b.dataset.tab; editKid = null; confirmDel = null; confirmReset = false; sfx.pop(); renderPs();
+  });
+  document.querySelector(".ps-tabs").addEventListener("keydown", e => {
+    if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
+    const tabs = [...document.querySelectorAll("[data-tab]")], i = tabs.findIndex(x => x.dataset.tab === psTab);
+    const n = tabs[(i + (e.key === "ArrowRight" ? 1 : tabs.length - 1)) % tabs.length];
+    psTab = n.dataset.tab; editKid = null; renderPs(); n.focus();
+  });
+
+  function renderPs() {
+    document.querySelectorAll("[data-tab]").forEach(b => { const on = b.dataset.tab === psTab; b.setAttribute("aria-selected", String(on)); b.tabIndex = on ? 0 : -1; });
+    $("psPanel").innerHTML = { progress: psProgress, kids: psKids, settings: psSettings, unlock: psUnlock }[psTab]();
+  }
+  function psProgress() {
+    const L = t(), k = kids.find(x => x.id === viewKid) || kid();
+    const days = [...Array(7)].map((_, i) => { const d = new Date(); d.setDate(d.getDate() - 6 + i); return d; });
+    const mins = days.map(d => k.mins[dayKey(d)] || 0), max = Math.max(10, ...mins), week = mins.reduce((a, b) => a + b, 0);
+    const words = ROUNDS.filter(r => k.words[r.wo]);
+    const wk = weekNo(), done = store.get("chal", -1) === wk;
+    const fmt = new Intl.DateTimeFormat(lang, { weekday: "short" });
+    return `
+      ${kids.length > 1 ? `<div class="kid-chips">${kids.map(x => `<button class="chip ${x.id === k.id ? "on" : ""}" aria-pressed="${x.id === k.id}" data-view="${x.id}"><span aria-hidden="true">${x.avatar}</span>${esc(kidName(x))}</button>`).join("")}</div>` : ""}
+      <div class="stats">
+        <div class="stat"><b>${k.stars}</b><span>⭐ ${L.statStars}</span></div>
+        <div class="stat"><b>${words.length}</b><span>📚 ${L.statWords}</span></div>
+        <div class="stat"><b>${week}</b><span>⏱️ ${L.statMins}</span></div>
+      </div>
+      <div class="ps-card"><h3>${L.weekTitle}</h3>
+        <div class="bars">${days.map((d, i) => `<div class="bar" aria-label="${fmt.format(d)} : ${mins[i]} min"><em aria-hidden="true">${mins[i] || ""}</em><span class="col"><i style="height:${Math.round(mins[i] / max * 100)}%"></i></span><small aria-hidden="true">${fmt.format(d)}</small></div>`).join("")}</div>
+      </div>
+      <div class="ps-card"><h3>${L.wordsTitle}</h3>
+        ${words.length ? `<div class="word-chips">${words.map(r => `<span class="wchip">${r.good} <b>${r.wo}</b> · ${r[lang]}</span>`).join("")}</div>` : `<p class="muted">${L.wordsEmpty}</p>`}
+      </div>
+      <div class="ps-card chal"><h3>🏠 ${L.chalTitle}</h3>
+        <p class="chal-text">${L.challenges[wk % L.challenges.length]}</p>
+        <button class="ps-btn ${done ? "done" : ""}" aria-pressed="${done}" data-act="chal">${done ? "✅ " + L.chalDoneYes : L.chalDone}</button>
+      </div>`;
+  }
+  function psKids() {
+    const L = t();
+    if (editKid) {
+      const k = editKid === "new" ? { name: "" } : kids.find(x => x.id === editKid);
+      return `<form class="ps-card kid-form" id="kidForm" autocomplete="off">
+        <label class="lbl" for="kName">${L.fName}</label>
+        <input id="kName" maxlength="20" value="${esc(k.name)}">
+        <span class="lbl" id="lAge">${L.fAge}</span>
+        <div class="opts" role="radiogroup" aria-labelledby="lAge">${[3, 4, 5, 6, 7, 8, 9, 10].map(a => `<button type="button" role="radio" class="opt ${a === draft.age ? "on" : ""}" aria-checked="${a === draft.age}" data-age="${a}">${a}</button>`).join("")}</div>
+        <span class="lbl" id="lAv">${L.fAvatar}</span>
+        <div class="opts" role="radiogroup" aria-labelledby="lAv">${AVATARS.map(a => `<button type="button" role="radio" class="opt big ${a === draft.avatar ? "on" : ""}" aria-checked="${a === draft.avatar}" data-avatar="${a}">${a}</button>`).join("")}</div>
+        <div class="row"><button class="ps-btn" type="submit">${L.save}</button><button class="ps-btn ghost" type="button" data-act="cancel">${L.cancel}</button></div>
+      </form>`;
+    }
+    return `<p class="muted">${L.kidsTitle}</p>
+      <div class="kid-list">${kids.map(k => `<div class="ps-card kid-row">
+        <span class="kid-av" aria-hidden="true">${k.avatar}</span>
+        <span class="kid-info"><b>${esc(kidName(k))}</b><small>${k.age ? L.age(k.age) + " · " : ""}⭐ ${k.stars}</small>${k.id === kid().id ? `<span class="ptag">${L.playing}</span>` : ""}</span>
+        <span class="kid-acts">
+          ${k.id !== kid().id ? `<button class="ps-btn small" data-act="play" data-id="${k.id}">${L.makeActive}</button>` : ""}
+          <button class="ps-btn small ghost" data-act="edit" data-id="${k.id}">${L.edit}</button>
+          ${kids.length > 1 ? `<button class="ps-btn small ghost danger" data-act="del" data-id="${k.id}">${confirmDel === k.id ? L.delSure : L.del}</button>` : ""}
+        </span>
+      </div>`).join("")}</div>
+      ${kids.length < 3 ? `<button class="ps-btn add" data-act="add">+ ${L.addKid}</button>` : `<p class="muted">${L.kidsMax}</p>`}`;
+  }
+  function psSettings() {
+    const L = t();
+    const opt = (on, attr, label) => `<button class="opt ${on ? "on" : ""}" aria-pressed="${on}" ${attr}>${label}</button>`;
+    return `
+      <div class="ps-card"><h3>${L.setLang}</h3><div class="opts">${LANGS.map(l => opt(l === lang, `data-setlang="${l}" lang="${l}"`, LANG_NAMES[l])).join("")}</div></div>
+      <div class="ps-card"><h3>${L.setSound}</h3><div class="opts">${opt(sound, 'data-sound="1"', "🔊 " + L.on)}${opt(!sound, 'data-sound="0"', "🔇 " + L.off)}</div></div>
+      <div class="ps-card"><h3>${L.setLimit}</h3><p class="muted">${L.limitHelp}</p><div class="opts">${[0, 10, 20, 30].map(m => opt(m === limit, `data-limit="${m}"`, m ? L.min(m) : L.noLimit)).join("")}</div></div>
+      <div class="ps-card"><h3>🔒 ${L.privTitle}</h3><p class="muted">${L.priv}</p><button class="ps-btn ghost danger" data-act="reset">${confirmReset ? L.resetSure : L.reset}</button></div>`;
+  }
+  function psUnlock() {
+    const L = t();
+    return `<div class="ps-card unlock">
+      <div class="unlock-pic" aria-hidden="true">🏝️</div>
+      <h3>${L.unlockTitle}</h3>
+      <ul class="checks">${L.unlockList.map(x => `<li>${x}</li>`).join("")}</ul>
+      <p class="price"><b>10 $</b><span>${L.once}</span></p>
+      <button class="ps-btn" disabled>${L.unlockBtn}</button>
+      <p class="muted">${L.unlockNote}</p>
+    </div>`;
+  }
+
+  $("psPanel").addEventListener("click", e => {
+    const b = e.target.closest("button"); if (!b) return;
+    const d = b.dataset;
+    if (d.age || d.avatar) {
+      if (d.age) draft.age = +d.age; else draft.avatar = d.avatar;
+      b.parentElement.querySelectorAll(".opt").forEach(o => { o.classList.toggle("on", o === b); o.setAttribute("aria-checked", String(o === b)); });
+      sfx.pop(); return;
+    }
+    if (d.view) viewKid = d.view;
+    else if (d.act === "chal") { const wk = weekNo(), was = store.get("chal", -1) === wk; store.set("chal", was ? -1 : wk); if (!was) { sfx.win(); confetti(); } }
+    else if (d.act === "play") { setKid(d.id); toast("✓ " + kidName(kid())); }
+    else if (d.act === "edit") { const k = kids.find(x => x.id === d.id); editKid = d.id; draft = { age: k.age || 5, avatar: k.avatar }; }
+    else if (d.act === "add") { editKid = "new"; draft = { age: 5, avatar: AVATARS.find(a => !kids.some(k => k.avatar === a)) || "🐒" }; }
+    else if (d.act === "cancel") editKid = null;
+    else if (d.act === "del") {
+      if (confirmDel === d.id) { kids = kids.filter(k => k.id !== d.id); confirmDel = null; if (kidId === d.id) setKid(kids[0].id); else { saveKids(); renderKidUI(); } }
+      else confirmDel = d.id;
+    }
+    else if (d.setlang) { lang = d.setlang; store.set("lang", lang); applyLang(); }
+    else if (d.sound) { sound = d.sound === "1"; store.set("sound", sound); applySound(); }
+    else if (d.limit) { limit = +d.limit; store.set("limit", limit); }
+    else if (d.act === "reset") {
+      if (confirmReset) { try { Object.keys(localStorage).filter(k => k.startsWith("kw_")).forEach(k => localStorage.removeItem(k)); } catch (err) {} location.reload(); return; }
+      confirmReset = true;
+    }
+    else return;
+    if (d.act !== "del") confirmDel = null;
+    if (d.act !== "reset") confirmReset = false;
+    if (!d.act || d.act !== "chal") sfx.pop();
+    renderPs();
+    if (d.act === "add" || d.act === "edit") { const n = $("kName"); if (n) n.focus(); }
+  });
+  $("psPanel").addEventListener("submit", e => {
+    e.preventDefault();
+    const name = $("kName").value.trim().slice(0, 20);
+    if (editKid === "new") kids.push({ id: "k" + Date.now(), name, age: draft.age, avatar: draft.avatar, stars: 0, words: {}, mins: {} });
+    else Object.assign(kids.find(k => k.id === editKid), { name, age: draft.age, avatar: draft.avatar });
+    editKid = null; saveKids(); renderKidUI(); sfx.pop(); renderPs(); toast(t().saved);
+  });
+  document.addEventListener("keydown", e => {
+    if (e.key !== "Escape") return;
+    if (!kidMenu.hidden) { toggleKidMenu(false); $("starsPill").focus(); }
+    else if (!$("ps").hidden && $("langMenu").hidden) closePs();
+  });
+
+  applyLang(); applySound(); renderStars(false); checkLimit();
 })();
 </script>
 </body>
