@@ -342,7 +342,7 @@ footer .wrap { padding-block: 22px; display: flex; gap: 12px; flex-wrap: wrap; j
 .price { margin: 0 0 8px; }
 .price b { font-family: var(--font-display); font-size: 2.6rem; line-height: 1; }
 .price span { display: block; color: var(--ink-soft); font-weight: 700; }
-.pause { position: fixed; inset: 0; z-index: 40; background: rgba(30, 42, 74, .88); display: grid; place-items: center; padding: 20px; }
+.pause { position: fixed; inset: 0; z-index: 48; background: rgba(30, 42, 74, .88); display: grid; place-items: center; padding: 20px; }
 .pause-card { background: var(--paper); border-radius: var(--radius); padding: 28px 24px; text-align: center; max-width: 420px; display: flex; flex-direction: column; gap: 12px; align-items: center; }
 .pause-pic { font-size: 72px; line-height: 1; }
 .pause-card h2 { font-size: 2rem; font-weight: 800; }
@@ -352,6 +352,74 @@ footer .wrap { padding-block: 22px; display: flex; gap: 12px; flex-wrap: wrap; j
   .ps-tabs { gap: 6px; padding-inline: 10px; }
   .ps-tabs button { font-size: .72rem; }
   .ps-top h2 { font-size: 1.3rem; }
+}
+
+/* ---------- Île Njaboot : la concession familiale ---------- */
+.island .lock.premium { background: var(--sun); color: var(--ink); }
+.isle { position: fixed; inset: 0; z-index: 45; background: var(--sand); display: flex; flex-direction: column; }
+.isle-top {
+  background: var(--hibiscus); color: var(--white); display: flex; align-items: center; gap: 12px;
+  padding: max(10px, env(safe-area-inset-top, 0px)) max(16px, env(safe-area-inset-right, 0px)) 10px max(16px, env(safe-area-inset-left, 0px));
+  box-shadow: inset 0 -6px 0 #d9466a;
+}
+.isle-top h2 { flex: 1; font-size: 1.8rem; font-weight: 800; display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; min-width: 0; }
+.isle-top h2 small { font-family: var(--font-body); font-size: 1rem; font-weight: 800; opacity: .92; }
+.isle-top .stars-pill { color: var(--ink); }
+.isle-body { flex: 1; overflow-y: auto; -webkit-overflow-scrolling: touch; }
+.court { position: relative; height: clamp(340px, 56vh, 540px); overflow: hidden; }
+.court-bg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.members { position: absolute; inset: 0; }
+.member {
+  --mw: clamp(50px, 9vw, 100px);
+  position: absolute; transform: translateX(-50%); width: var(--mw);
+  display: flex; flex-direction: column; align-items: center; border-radius: 20px;
+}
+.member .head { font-size: calc(var(--mw) * .66); line-height: 1; position: relative; z-index: 1; filter: drop-shadow(0 3px 0 rgba(30, 42, 74, .2)); transition: transform .15s; }
+.member .body {
+  display: block; width: 94%; height: calc(var(--mw) * .62); margin-top: calc(var(--mw) * -.1);
+  clip-path: polygon(24% 0, 76% 0, 100% 100%, 0 100%); border-radius: 0 0 10px 10px;
+  background: radial-gradient(circle, var(--w2) 0 22%, transparent 25%) 0 0 / 14px 14px, linear-gradient(90deg, transparent 46%, var(--w2) 46% 54%, transparent 54%), var(--w1);
+}
+.member .name {
+  margin-top: 4px; background: var(--white); border-radius: 999px; padding: 1px 8px;
+  font-family: var(--font-display); font-weight: 800; font-size: clamp(.75rem, 1.6vw, 1.05rem);
+  box-shadow: 0 3px 0 rgba(30, 42, 74, .18); white-space: nowrap;
+}
+.member:hover .head { transform: scale(1.08); }
+.isle.playing .member .name { visibility: hidden; }
+.isle.playing .member.good .name { visibility: visible; background: var(--sun); }
+.member.hop, .prop.hop { animation: mhop .6s; }
+.member.bad { animation: mshake .4s; }
+@keyframes mhop { 0%, 100% { transform: translateX(-50%); } 30% { transform: translate(-50%, -24px); } 60% { transform: translate(-50%, 0); } 80% { transform: translate(-50%, -7px); } }
+@keyframes mshake { 25% { transform: translateX(calc(-50% - 10px)); } 75% { transform: translateX(calc(-50% + 10px)); } }
+.prop { position: absolute; transform: translateX(-50%); font-size: clamp(34px, 5.4vw, 60px); line-height: 1; filter: drop-shadow(0 3px 0 rgba(30, 42, 74, .2)); border-radius: 16px; }
+.isle.playing .prop { opacity: .5; pointer-events: none; }
+.isle-panel { padding-block: 18px calc(40px + env(safe-area-inset-bottom, 0px)); display: flex; flex-direction: column; gap: 16px; max-width: 900px; }
+.modes { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.mode { background: var(--white); border-radius: 22px; padding: 12px; font-family: var(--font-display); font-weight: 800; font-size: 1.35rem; box-shadow: var(--shadow); }
+.mode.on { background: var(--sun); }
+.isle-card { background: var(--white); border-radius: var(--radius); padding: 18px; box-shadow: var(--shadow); min-height: 112px; display: flex; flex-direction: column; justify-content: center; }
+.isle-hint { margin: 0; font-weight: 800; font-size: 1.15rem; text-align: center; }
+.isle-word { display: flex; align-items: center; gap: 16px; }
+.isle-pic { width: 84px; height: 84px; border-radius: 50%; background: var(--sky); display: grid; place-items: center; font-size: 52px; flex: none; }
+.isle-txt { flex: 1; display: flex; flex-direction: column; min-width: 0; }
+.isle-txt b { font-family: var(--font-display); font-size: clamp(2.1rem, 6vw, 3.2rem); line-height: 1; color: var(--hibiscus); }
+.isle-txt span { font-weight: 800; font-size: 1.15rem; }
+.isle-txt small { font-weight: 800; text-transform: uppercase; letter-spacing: .08em; font-size: .8rem; }
+.fact { margin: 14px 0 0; background: var(--sand); border-radius: 18px; padding: 12px 14px; font-weight: 700; }
+.fact b { color: var(--sea); display: block; }
+.isle .quiz-msg { margin: 8px 0 0; }
+.family-row h3 { font-size: 1.3rem; font-weight: 800; margin-bottom: 10px; }
+.family-row h3 small { font-family: var(--font-body); color: var(--ink-soft); font-size: 1rem; }
+.fam-dots { display: flex; flex-wrap: wrap; gap: 10px; }
+.fam-dot { position: relative; width: 54px; height: 54px; border-radius: 50%; background: var(--white); display: grid; place-items: center; font-size: 30px; box-shadow: var(--shadow); filter: grayscale(1); opacity: .45; }
+.fam-dot.on { filter: none; opacity: 1; }
+.fam-dot i { position: absolute; right: -4px; bottom: -4px; background: var(--baobab); color: var(--white); border-radius: 50%; width: 22px; height: 22px; font-size: .75rem; font-style: normal; display: grid; place-items: center; font-weight: 800; }
+@media (max-width: 480px) {
+  .isle-top h2 { font-size: 1.35rem; }
+  .isle-top h2 small { font-size: .85rem; }
+  .mode { font-size: 1.15rem; }
+  .isle-pic { width: 64px; height: 64px; font-size: 40px; }
 }
 
 @media (max-width: 720px) {
@@ -596,6 +664,27 @@ footer .wrap { padding-block: 22px; display: flex; gap: 12px; flex-wrap: wrap; j
   </div>
 </footer>
 
+<div class="isle" id="isle" role="dialog" aria-modal="true" aria-labelledby="isleTitle" hidden>
+  <div class="isle-top">
+    <button class="icon-btn" id="isleBack" aria-label="Retour">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="#1e2a4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+    <h2 id="isleTitle">Njaboot <small id="isleSub">La famille</small></h2>
+    <div class="stars-pill"><span class="kid-av-sm" id="isleAv" aria-hidden="true">🐒</span><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#ffc93c" stroke="#1e2a4a" stroke-width="1.5" stroke-linejoin="round" d="M12 2.5l2.9 6 6.6.8-4.9 4.6 1.3 6.6L12 17.3 6.1 20.5l1.3-6.6L2.5 9.3l6.6-.8z"/></svg><span id="isleStars">0</span></div>
+  </div>
+  <div class="isle-body">
+    <div class="court" id="court"><div class="members" id="members"></div></div>
+    <div class="wrap isle-panel">
+      <div class="modes">
+        <button class="mode on" data-mode="explore" aria-pressed="true">👀 <span data-i18n="explore">Découvre</span></button>
+        <button class="mode" data-mode="play" aria-pressed="false">🎯 <span data-i18n="playMode">Joue</span></button>
+      </div>
+      <div class="isle-card" id="isleCard"></div>
+      <div class="family-row" id="familyRow"></div>
+    </div>
+  </div>
+</div>
+
 <div class="pause" id="pause" role="alertdialog" aria-modal="true" aria-labelledby="pauseTitle" hidden>
   <div class="pause-card">
     <div class="pause-pic" aria-hidden="true">🐒💤</div>
@@ -641,7 +730,7 @@ footer .wrap { padding-block: 22px; display: flex; gap: 12px; flex-wrap: wrap; j
   /* ---------- Données ---------- */
   const THEMES = [
     { id: "nuyoo", fr: "Bonjour !", en: "Hello!", it: "Ciao!", es: "¡Hola!", pt: "Olá!", wo: "Nuyoo", pic: "👋", c: "#2e9c6a", open: true },
-    { id: "njaboot", fr: "La famille", en: "Family", it: "La famiglia", es: "La familia", pt: "A família", wo: "Njaboot", pic: "👨‍👩‍👧", c: "#f25f7a" },
+    { id: "njaboot", fr: "La famille", en: "Family", it: "La famiglia", es: "La familia", pt: "A família", wo: "Njaboot", pic: "👨‍👩‍👧", c: "#f25f7a", open: true, premium: true },
     { id: "lim", fr: "Nombres et couleurs", en: "Numbers & colours", it: "Numeri e colori", es: "Números y colores", pt: "Números e cores", wo: "Lim ak melo", pic: "🔢", c: "#1b8fa6" },
     { id: "lekk", fr: "À table", en: "Food & home", it: "A tavola", es: "A la mesa", pt: "À mesa", wo: "Lekk", pic: "🍲", c: "#e58a2e" },
     { id: "xew", fr: "Fêtes au Sénégal", en: "Festivals", it: "Feste in Senegal", es: "Fiestas en Senegal", pt: "Festas no Senegal", wo: "Xew", pic: "🐑", c: "#6a59c9" }
@@ -669,6 +758,94 @@ footer .wrap { padding-block: 22px; display: flex; gap: 12px; flex-wrap: wrap; j
     { need: 10, bi: "🌳", fr: ["Grand baobab", "10 étoiles"], en: ["Big baobab", "10 stars"], it: ["Grande baobab", "10 stelle"], es: ["Gran baobab", "10 estrellas"], pt: ["Grande baobá", "10 estrelas"] },
     { need: 20, bi: "👑", fr: ["Champion du wolof", "20 étoiles"], en: ["Wolof champion", "20 stars"], it: ["Campione di wolof", "20 stelle"], es: ["Campeón de wolof", "20 estrellas"], pt: ["Campeão de wolof", "20 estrelas"] }
   ];
+  /* Île Njaboot : une famille sénégalaise dans sa concession (mots à faire valider par un enseignant de wolof) */
+  const PAYWALL = false; /* passera à true quand le paiement sera branché : les îles premium ouvriront alors l'écran "Débloquer" */
+  const FAMILY = [
+    { id: "baay", wo: "Baay", pic: "👨🏾", x: 10, y: 6, wax: ["#1b5fa6", "#7cc4ef"], fr: "papa", en: "dad", it: "papà", es: "papá", pt: "pai" },
+    { id: "yaay", wo: "Yaay", pic: "👩🏾", x: 27, y: 6, wax: ["#e58a2e", "#ffe08a"], fr: "maman", en: "mum", it: "mamma", es: "mamá", pt: "mãe" },
+    { id: "maamg", wo: "Maam", pic: "👴🏾", x: 12, y: 40, wax: ["#f4f1e8", "#c7b98f"], fact: "maam", fr: "grand-père", en: "grandpa", it: "nonno", es: "abuelo", pt: "avô" },
+    { id: "maamj", wo: "Maam", pic: "👵🏾", x: 29, y: 40, wax: ["#6a59c9", "#c3b6ff"], fact: "maam", fr: "grand-mère", en: "grandma", it: "nonna", es: "abuela", pt: "avó" },
+    { id: "bajjan", wo: "Bàjjan", pic: "🧕🏾", x: 71, y: 40, wax: ["#2e9c6a", "#ffd23f"], fr: "tante (sœur de papa)", en: "aunt (dad's sister)", it: "zia (sorella di papà)", es: "tía (hermana de papá)", pt: "tia (irmã do pai)" },
+    { id: "nijaay", wo: "Nijaay", pic: "🧔🏾", x: 88, y: 40, wax: ["#c0392b", "#ffb3a7"], fr: "oncle (frère de maman)", en: "uncle (mum's brother)", it: "zio (fratello di mamma)", es: "tío (hermano de mamá)", pt: "tio (irmão da mãe)" },
+    { id: "mag", wo: "Mag", pic: "👦🏾", x: 73, y: 6, wax: ["#1f8a5b", "#b5f0cf"], fr: "grand frère ou grande sœur", en: "big brother or sister", it: "fratello o sorella grande", es: "hermano o hermana mayor", pt: "irmão ou irmã mais velhos" },
+    { id: "rakk", wo: "Rakk", pic: "👧🏾", x: 90, y: 6, wax: ["#f25f7a", "#ffd0da"], fr: "petit frère ou petite sœur", en: "little brother or sister", it: "fratellino o sorellina", es: "hermanito o hermanita", pt: "irmão ou irmã mais novos" }
+  ];
+  const PROPS = [
+    { id: "ceeb", wo: "Ceebu jën", pic: "🥘", x: 50, y: 8, fr: "riz au poisson", en: "rice and fish", it: "riso col pesce", es: "arroz con pescado", pt: "arroz com peixe" },
+    { id: "ataya", wo: "Ataya", pic: "🫖", x: 41, y: 43, fr: "thé à la menthe", en: "mint tea", it: "tè alla menta", es: "té con menta", pt: "chá de menta" },
+    { id: "xar", wo: "Xar", pic: "🐑", x: 58, y: 43, fr: "mouton", en: "sheep", it: "pecora", es: "oveja", pt: "ovelha" }
+  ];
+  const FACTS = {
+    fr: {
+      baay: "Pour les grandes fêtes, Baay met son plus beau grand boubou brodé.",
+      yaay: "Yaay noue souvent un musoor, un joli foulard sur la tête, assorti à sa tenue en wax.",
+      maam: "Le soir, Maam raconte des contes : « Léebóon ! », et les enfants répondent « Lippóon ! ».",
+      mag: "Au Sénégal, on respecte beaucoup les aînés. Le mag aide et protège son rakk.",
+      rakk: "Le rakk est le plus petit des enfants. Toute la famille veille sur lui.",
+      bajjan: "La bàjjan, la sœur de papa, a une place très spéciale. Elle joue un grand rôle au baptême du bébé (ngénte).",
+      nijaay: "Le nijaay, le frère de maman, est souvent très proche de ses neveux et nièces. Il les gâte !",
+      ceeb: "Le ceebu jën se mange ensemble autour d'un grand plat. Partager, c'est la teranga !",
+      ataya: "L'ataya se sert en trois tournées. On le verse de très haut pour faire de la mousse !",
+      xar: "À la Tabaski, la grande fête, la famille se réunit et les enfants portent leurs plus beaux habits."
+    },
+    en: {
+      baay: "For big celebrations, Baay wears his finest embroidered grand boubou.",
+      yaay: "Yaay often ties a musoor, a pretty headscarf that matches her wax-print outfit.",
+      maam: "In the evening, Maam tells stories: “Léebóon!”, and the children answer “Lippóon!”.",
+      mag: "In Senegal, older siblings are greatly respected. The mag helps and looks after the rakk.",
+      rakk: "The rakk is the youngest child. The whole family watches over them.",
+      bajjan: "The bàjjan, dad's sister, has a very special place. She plays a big part at the baby's naming ceremony (ngénte).",
+      nijaay: "The nijaay, mum's brother, is often very close to his nieces and nephews. He spoils them!",
+      ceeb: "Ceebu jën is eaten together from one big dish. Sharing is teranga!",
+      ataya: "Ataya is served in three rounds. It's poured from very high up to make foam!",
+      xar: "At Tabaski, the big celebration, the family gathers and children wear their finest clothes."
+    },
+    it: {
+      baay: "Per le grandi feste, Baay indossa il suo grand boubou ricamato più bello.",
+      yaay: "Yaay spesso annoda un musoor, un bel foulard sulla testa, abbinato al suo abito in wax.",
+      maam: "La sera, Maam racconta le fiabe: «Léebóon!», e i bambini rispondono «Lippóon!».",
+      mag: "In Senegal si rispettano molto i più grandi. Il mag aiuta e protegge il rakk.",
+      rakk: "Il rakk è il più piccolo dei bambini. Tutta la famiglia si prende cura di lui.",
+      bajjan: "La bàjjan, la sorella di papà, ha un posto molto speciale. Ha un ruolo importante al battesimo del bebè (ngénte).",
+      nijaay: "Il nijaay, il fratello di mamma, è spesso molto vicino ai nipoti. Li vizia!",
+      ceeb: "Il ceebu jën si mangia insieme da un grande piatto. Condividere è la teranga!",
+      ataya: "L'ataya si serve in tre giri. Si versa dall'alto per fare la schiuma!",
+      xar: "A Tabaski, la grande festa, la famiglia si riunisce e i bambini indossano i vestiti più belli."
+    },
+    es: {
+      baay: "En las grandes fiestas, Baay se pone su grand boubou bordado más bonito.",
+      yaay: "Yaay suele atarse un musoor, un bonito pañuelo en la cabeza, a juego con su ropa de wax.",
+      maam: "Por la noche, Maam cuenta cuentos: «¡Léebóon!», y los niños responden «¡Lippóon!».",
+      mag: "En Senegal se respeta mucho a los mayores. El mag ayuda y protege al rakk.",
+      rakk: "El rakk es el más pequeño. Toda la familia lo cuida.",
+      bajjan: "La bàjjan, la hermana de papá, tiene un lugar muy especial. Tiene un gran papel en el bautizo del bebé (ngénte).",
+      nijaay: "El nijaay, el hermano de mamá, suele estar muy unido a sus sobrinos. ¡Los mima mucho!",
+      ceeb: "El ceebu jën se come juntos de un gran plato. ¡Compartir es la teranga!",
+      ataya: "El ataya se sirve en tres rondas. ¡Se vierte desde muy alto para hacer espuma!",
+      xar: "En Tabaski, la gran fiesta, la familia se reúne y los niños se ponen su ropa más bonita."
+    },
+    pt: {
+      baay: "Nas grandes festas, o Baay veste o seu grand boubou bordado mais bonito.",
+      yaay: "A Yaay costuma atar um musoor, um lenço bonito na cabeça, a condizer com a roupa de wax.",
+      maam: "À noite, Maam conta histórias: «Léebóon!», e as crianças respondem «Lippóon!».",
+      mag: "No Senegal, respeitam-se muito os mais velhos. O mag ajuda e protege o rakk.",
+      rakk: "O rakk é o mais novo. Toda a família cuida dele.",
+      bajjan: "A bàjjan, a irmã do pai, tem um lugar muito especial. Tem um grande papel no batizado do bebé (ngénte).",
+      nijaay: "O nijaay, o irmão da mãe, é muitas vezes muito próximo dos sobrinhos. Ele mima-os!",
+      ceeb: "O ceebu jën come-se em conjunto, num grande prato. Partilhar é a teranga!",
+      ataya: "O ataya serve-se em três rodadas. Deita-se de muito alto para fazer espuma!",
+      xar: "Na Tabaski, a grande festa, a família junta-se e as crianças vestem as suas roupas mais bonitas."
+    }
+  };
+  const ISLE_T = {
+    fr: { back: "Retour", explore: "Découvre", playMode: "Joue", exploreHint: "Touche une personne pour découvrir son nom en wolof !", didYouKnow: "Le savais-tu ?", allFound: "Bravo ! Tu connais toute la famille !", premium: "Premium", familyTitle: "Ma famille" },
+    en: { back: "Back", explore: "Explore", playMode: "Play", exploreHint: "Tap someone to discover their name in Wolof!", didYouKnow: "Did you know?", allFound: "Well done! You know the whole family!", premium: "Premium", familyTitle: "My family" },
+    it: { back: "Indietro", explore: "Scopri", playMode: "Gioca", exploreHint: "Tocca una persona per scoprire il suo nome in wolof!", didYouKnow: "Lo sapevi?", allFound: "Bravo! Conosci tutta la famiglia!", premium: "Premium", familyTitle: "La mia famiglia" },
+    es: { back: "Volver", explore: "Descubre", playMode: "Juega", exploreHint: "¡Toca a alguien para descubrir su nombre en wolof!", didYouKnow: "¿Sabías que…?", allFound: "¡Bravo! ¡Conoces a toda la familia!", premium: "Premium", familyTitle: "Mi familia" },
+    pt: { back: "Voltar", explore: "Descobre", playMode: "Joga", exploreHint: "Toca numa pessoa para descobrires o nome dela em wolof!", didYouKnow: "Sabias que…?", allFound: "Boa! Conheces a família toda!", premium: "Premium", familyTitle: "A minha família" }
+  };
+  const seenWords = new Set();
+  const ALLWORDS = [...ROUNDS.map(r => ({ ...r, pic: r.good })), ...FAMILY, ...PROPS].filter(w => !seenWords.has(w.wo) && seenWords.add(w.wo));
   const T = {
     fr: {
       parentsLong: "Espace parents", parentsShort: "Parents", bubble: "Je suis Golo. Touche-moi !", title: "Joue et parle <em>wolof</em> !",
@@ -880,7 +1057,7 @@ footer .wrap { padding-block: 22px; display: flex; gap: 12px; flex-wrap: wrap; j
       switchKid: "Mudar de criança", openPs: "Abrir a área dos pais", saved: "Guardado!"
     }
   };
-  Object.keys(PS).forEach(l => Object.assign(T[l], PS[l]));
+  Object.keys(PS).forEach(l => Object.assign(T[l], PS[l], ISLE_T[l]));
 
   /* ---------- État (gardé sur cet appareil) ---------- */
   const store = {
@@ -949,15 +1126,14 @@ footer .wrap { padding-block: 22px; display: flex; gap: 12px; flex-wrap: wrap; j
     renderKidUI();
   }
   function renderIslands() {
-    const learned = Math.min(5, stars);
-    $("islands").innerHTML = THEMES.map((th, i) => `
+    $("islands").innerHTML = THEMES.map((th, i) => { const learned = th.id === "njaboot" ? Math.round((kid().fam || []).length / FAMILY.length * 5) : Math.min(5, stars); return `
       <button class="island" style="--c:${th.c}" data-island="${i}">
-        <span class="lock ${th.open ? "open" : ""}">${th.open ? t().open : t().soon}</span>
+        <span class="lock ${th.open ? "open" : ""} ${th.premium ? "premium" : ""}">${th.open ? (th.premium ? "⭐ " + t().premium : t().open) : t().soon}</span>
         <span class="pic" aria-hidden="true">${th.pic}</span>
         <h3>${th[lang]}</h3>
         <span class="wo">${th.wo}</span>
         <span class="dots" aria-label="${th.open ? learned : 0} / 5">${[0,1,2,3,4].map(d => `<i class="${th.open && d < learned ? "on" : ""}"></i>`).join("")}</span>
-      </button>`).join("");
+      </button>`; }).join("");
   }
   function renderGames() {
     $("games").innerHTML = GAMES.map(g => `
@@ -995,6 +1171,7 @@ footer .wrap { padding-block: 22px; display: flex; gap: 12px; flex-wrap: wrap; j
     $("psClose").setAttribute("aria-label", t().close);
     if (gateAB) $("gateQ").textContent = t().gateQ(gateAB[0], gateAB[1]);
     if (!$("ps").hidden && !$("psMain").hidden) renderPs();
+    refreshIsleLang();
   }
   function applySound() {
     $("soundWaves").style.display = sound ? "" : "none";
@@ -1061,7 +1238,9 @@ footer .wrap { padding-block: 22px; display: flex; gap: 12px; flex-wrap: wrap; j
     const b = e.target.closest(".island"); if (!b) return;
     const th = THEMES[b.dataset.island];
     sfx.pop();
-    if (th.open) { document.querySelector("#quizTitle").scrollIntoView({ behavior: "smooth" }); }
+    if (th.premium && PAYWALL && !store.get("paid", false)) { psTab = "unlock"; openPs(); }
+    else if (th.id === "njaboot") openIsle();
+    else if (th.open) { document.querySelector("#quizTitle").scrollIntoView({ behavior: "smooth" }); }
     else toast(t().soonToast);
   });
   $("games").addEventListener("click", e => {
@@ -1099,6 +1278,7 @@ footer .wrap { padding-block: 22px; display: flex; gap: 12px; flex-wrap: wrap; j
   const kidMenu = $("kidMenu");
   function renderKidUI() {
     $("kidAv").textContent = kid().avatar;
+    $("isleAv").textContent = kid().avatar; $("isleStars").textContent = stars;
     $("starsPill").setAttribute("aria-label", `${kidName(kid())}, ${stars} ${t().statStars}. ${t().switchKid}`);
     kidMenu.innerHTML = kids.map(k => `<li><button role="menuitemradio" aria-checked="${k.id === kid().id}" data-kid="${k.id}"><span class="code emo">${k.avatar}</span>${esc(kidName(k))}</button></li>`).join("")
       + (kids.length < 3 ? `<li><button role="menuitem" data-kid="add"><span class="code">+</span>${t().addKid}</button></li>` : "");
@@ -1187,7 +1367,7 @@ footer .wrap { padding-block: 22px; display: flex; gap: 12px; flex-wrap: wrap; j
     const L = t(), k = kids.find(x => x.id === viewKid) || kid();
     const days = [...Array(7)].map((_, i) => { const d = new Date(); d.setDate(d.getDate() - 6 + i); return d; });
     const mins = days.map(d => k.mins[dayKey(d)] || 0), max = Math.max(10, ...mins), week = mins.reduce((a, b) => a + b, 0);
-    const words = ROUNDS.filter(r => k.words[r.wo]);
+    const words = ALLWORDS.filter(r => k.words[r.wo]);
     const wk = weekNo(), done = store.get("chal", -1) === wk;
     const fmt = new Intl.DateTimeFormat(lang, { weekday: "short" });
     return `
@@ -1201,7 +1381,7 @@ footer .wrap { padding-block: 22px; display: flex; gap: 12px; flex-wrap: wrap; j
         <div class="bars">${days.map((d, i) => `<div class="bar" aria-label="${fmt.format(d)} : ${mins[i]} min"><em aria-hidden="true">${mins[i] || ""}</em><span class="col"><i style="height:${Math.round(mins[i] / max * 100)}%"></i></span><small aria-hidden="true">${fmt.format(d)}</small></div>`).join("")}</div>
       </div>
       <div class="ps-card"><h3>${L.wordsTitle}</h3>
-        ${words.length ? `<div class="word-chips">${words.map(r => `<span class="wchip">${r.good} <b>${r.wo}</b> · ${r[lang]}</span>`).join("")}</div>` : `<p class="muted">${L.wordsEmpty}</p>`}
+        ${words.length ? `<div class="word-chips">${words.map(r => `<span class="wchip">${r.pic} <b>${r.wo}</b> · ${r[lang]}</span>`).join("")}</div>` : `<p class="muted">${L.wordsEmpty}</p>`}
       </div>
       <div class="ps-card chal"><h3>🏠 ${L.chalTitle}</h3>
         <p class="chal-text">${L.challenges[wk % L.challenges.length]}</p>
@@ -1298,7 +1478,137 @@ footer .wrap { padding-block: 22px; display: flex; gap: 12px; flex-wrap: wrap; j
     if (e.key !== "Escape") return;
     if (!kidMenu.hidden) { toggleKidMenu(false); $("starsPill").focus(); }
     else if (!$("ps").hidden && $("langMenu").hidden) closePs();
+    else if (!$("isle").hidden && $("pause").hidden) closeIsle();
   });
+
+
+  /* ---------- Île Njaboot ---------- */
+  const SPEAKER = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#1e2a4a" d="M4 9h4l5-4v14l-5-4H4z"/><path fill="none" stroke="#1e2a4a" stroke-width="2" stroke-linecap="round" d="M16 9a4 4 0 010 6"/></svg>';
+  let isleMode = "explore", isleTarget = null, isleLock = false, lastShown = null, isleFocus = null;
+  function courtSVG() {
+    const flags = ["#00853f", "#fdef42", "#e31b23"];
+    let bunting = "", zig = "M0 262", mangos = "", bougain = "";
+    for (let i = 0; i < 25; i++) { const x = i * 40 + 6, y = 104 + Math.sin(i / 24 * Math.PI) * 26; bunting += `<path d="M${x} ${y}h28l-14 28z" fill="${flags[i % 3]}"/>`; }
+    for (let x = 0; x <= 1000; x += 20) zig += `L${x + 10} ${x % 40 ? 262 : 248}`;
+    [[60, 170], [120, 118], [170, 196], [28, 140], [140, 222], [95, 75]].forEach(([x, y]) => mangos += `<circle cx="${x}" cy="${y}" r="9" fill="#ffb238"/>`);
+    [[740, 196, 24], [780, 186, 30], [826, 198, 24], [870, 188, 28], [918, 196, 26], [962, 186, 30], [1000, 196, 24]].forEach(([x, y, r]) => bougain += `<circle cx="${x}" cy="${y}" r="${r}" fill="#e0559a"/><circle cx="${x + 8}" cy="${y - 6}" r="${r / 3}" fill="#b83b7d"/>`);
+    return `<svg class="court-bg" viewBox="0 0 1000 560" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+      <rect width="1000" height="560" fill="#8fdcf0"/>
+      <circle cx="880" cy="66" r="44" fill="#ffc93c"/>
+      <path d="M0 104Q500 156 1000 104" stroke="#1e2a4a" stroke-width="2" fill="none"/>
+      ${bunting}
+      <rect x="300" y="64" width="400" height="280" fill="#f6d7a7"/>
+      <rect x="288" y="54" width="424" height="20" rx="5" fill="#e3b77e"/>
+      <rect x="350" y="120" width="70" height="66" rx="10" fill="#1b8fa6"/><path d="M385 120v66M350 153h70" stroke="#f6d7a7" stroke-width="5"/>
+      <rect x="580" y="120" width="70" height="66" rx="10" fill="#1b8fa6"/><path d="M615 120v66M580 153h70" stroke="#f6d7a7" stroke-width="5"/>
+      <path d="M458 344v-96a42 42 0 0 1 84 0v96z" fill="#1b5fa6"/>
+      <path d="M466 272h68M466 298h68M466 324h68" stroke="#7cc4ef" stroke-width="4"/>
+      <circle cx="526" cy="300" r="5" fill="#ffc93c"/>
+      <rect x="0" y="200" width="300" height="144" fill="#e9a86a"/><rect x="700" y="200" width="300" height="144" fill="#e9a86a"/>
+      <rect x="0" y="190" width="300" height="16" fill="#d48a4c"/><rect x="700" y="190" width="300" height="16" fill="#d48a4c"/>
+      <path d="${zig}" stroke="#c46a2f" stroke-width="5" fill="none" stroke-linejoin="round"/>
+      <rect x="300" y="248" width="400" height="18" fill="#f6d7a7"/>
+      <rect x="70" y="150" width="34" height="200" rx="12" fill="#7a5030"/>
+      <circle cx="88" cy="130" r="95" fill="#2e9c6a"/><circle cx="178" cy="176" r="64" fill="#3fb57d"/><circle cx="8" cy="182" r="60" fill="#3fb57d"/>
+      ${mangos}${bougain}
+      <rect x="0" y="340" width="1000" height="220" fill="#f4cf86"/>
+      <ellipse cx="500" cy="344" rx="520" ry="10" fill="#e6b86c"/>
+      <ellipse cx="500" cy="502" rx="300" ry="56" fill="#f0d48a" stroke="#b5832f" stroke-width="4"/>
+      <ellipse cx="500" cy="502" rx="250" ry="44" fill="none" stroke="#c0392b" stroke-width="6"/>
+      <ellipse cx="500" cy="502" rx="200" ry="34" fill="none" stroke="#2e9c6a" stroke-width="6"/>
+      <ellipse cx="500" cy="502" rx="150" ry="24" fill="none" stroke="#1b5fa6" stroke-width="6"/>
+    </svg>`;
+  }
+  $("court").insertAdjacentHTML("afterbegin", courtSVG());
+
+  function renderMembers() {
+    const ex = isleMode === "explore";
+    $("isle").classList.toggle("playing", !ex);
+    document.querySelectorAll("[data-mode]").forEach(b => { const on = b.dataset.mode === isleMode; b.classList.toggle("on", on); b.setAttribute("aria-pressed", String(on)); });
+    $("members").innerHTML = FAMILY.map(m => `<button class="member" data-m="${m.id}" style="left:${m.x}%;bottom:${m.y}%;--w1:${m.wax[0]};--w2:${m.wax[1]}" aria-label="${ex ? m.wo + ", " : ""}${m[lang]}"><span class="head" aria-hidden="true">${m.pic}</span><span class="body" aria-hidden="true"></span><span class="name" aria-hidden="true">${m.wo}</span></button>`).join("")
+      + PROPS.map(p => `<button class="prop" data-p="${p.id}" style="left:${p.x}%;bottom:${p.y}%" aria-label="${p.wo}, ${p[lang]}" ${ex ? "" : 'tabindex="-1"'}><span aria-hidden="true">${p.pic}</span></button>`).join("");
+  }
+  function renderFamRow() {
+    const found = kid().fam || [];
+    $("familyRow").innerHTML = `<h3>${t().familyTitle} <small>${found.length} / ${FAMILY.length}</small></h3>
+      <div class="fam-dots">${FAMILY.map(m => { const on = found.includes(m.id); return `<span class="fam-dot ${on ? "on" : ""}" title="${on ? m.wo + " · " + m[lang] : "?"}"><span aria-hidden="true">${m.pic}</span>${on ? "<i>✓</i>" : ""}</span>`; }).join("")}</div>`;
+  }
+  function isleHint() { lastShown = null; $("isleCard").innerHTML = `<p class="isle-hint">👆 ${t().exploreHint}</p>`; }
+  function showWord(m) {
+    lastShown = m;
+    const L = t(), f = FACTS[lang][m.fact || m.id];
+    $("isleCard").innerHTML = `<div class="isle-word"><span class="isle-pic" aria-hidden="true">${m.pic}</span><span class="isle-txt"><b>${m.wo}</b><span>${m[lang]}</span></span><button class="say-btn" data-sayword aria-label="${L.listen}">${SPEAKER}</button></div>${f ? `<p class="fact"><b>💡 ${L.didYouKnow}</b>${f}</p>` : ""}`;
+  }
+  function renderFindCard() {
+    $("isleCard").innerHTML = `<div class="isle-word"><span class="isle-txt"><small>${t().find}</small><b>${isleTarget.wo}</b></span><button class="say-btn" data-sayfind aria-label="${t().listen}">${SPEAKER}</button></div><p class="quiz-msg" id="famMsg" aria-live="polite"></p>`;
+  }
+  function nextFamRound(speak) {
+    let m;
+    do { m = FAMILY[Math.floor(Math.random() * FAMILY.length)]; } while (isleTarget && m.wo === isleTarget.wo);
+    isleTarget = m; isleLock = false;
+    document.querySelectorAll(".member.good").forEach(x => x.classList.remove("good"));
+    renderFindCard();
+    if (speak) say(t().sayQuiz(m));
+  }
+  function markFound(m) {
+    const k = kid(); k.fam = k.fam || [];
+    if (k.fam.includes(m.id)) return;
+    k.fam.push(m.id); saveKids(); renderFamRow();
+    if (k.fam.length === FAMILY.length) setTimeout(() => { toast("🎉 " + t().allFound); confetti(); sfx.win(); }, 700);
+  }
+  const hop = (b, c = "hop") => { b.classList.remove(c); void b.offsetWidth; b.classList.add(c); };
+  function setIsleMode(mode) {
+    isleMode = mode; renderMembers();
+    if (mode === "explore") { isleHint(); say(t().exploreHint); } else nextFamRound(true);
+  }
+  function openIsle() {
+    isleFocus = document.activeElement;
+    $("isle").hidden = false; document.body.style.overflow = "hidden"; bg().forEach(el => el.inert = true);
+    $("isleSub").textContent = THEMES[1][lang];
+    isleMode = "explore"; renderMembers(); renderFamRow(); isleHint(); renderKidUI();
+    $("isle").querySelector(".isle-body").scrollTop = 0;
+    $("isleBack").focus();
+    setTimeout(() => say(t().exploreHint), 300);
+  }
+  function closeIsle() {
+    $("isle").hidden = true; document.body.style.overflow = ""; bg().forEach(el => el.inert = false);
+    if ("speechSynthesis" in window) speechSynthesis.cancel();
+    renderIslands();
+    if (isleFocus && isleFocus.focus) isleFocus.focus();
+  }
+  $("isleBack").addEventListener("click", () => { sfx.pop(); closeIsle(); });
+  document.querySelector(".modes").addEventListener("click", e => {
+    const b = e.target.closest("[data-mode]"); if (!b || b.dataset.mode === isleMode) return;
+    sfx.pop(); setIsleMode(b.dataset.mode);
+  });
+  $("members").addEventListener("click", e => {
+    const b = e.target.closest("button"); if (!b) return;
+    if (b.dataset.p) {
+      const p = PROPS.find(x => x.id === b.dataset.p);
+      hop(b); sfx.pop(); showWord(p); say(p.wo + ". " + p[lang]); return;
+    }
+    const m = FAMILY.find(x => x.id === b.dataset.m);
+    if (isleMode === "explore") { hop(b); sfx.pop(); showWord(m); say(m.wo + ". " + m[lang]); markFound(m); return; }
+    if (isleLock) return;
+    if (m.wo === isleTarget.wo) {
+      isleLock = true; hop(b); b.classList.add("good"); markFound(m);
+      stars++; const k = kid(); k.stars = stars; k.words[m.wo] = (k.words[m.wo] || 0) + 1; saveKids(); renderStars(true);
+      const msg = t().bravo[Math.floor(Math.random() * t().bravo.length)];
+      $("famMsg").textContent = msg; sfx.win(); say(msg); confetti();
+      setTimeout(() => { if (isleMode === "play" && !$("isle").hidden) nextFamRound(true); }, 1700);
+    } else { hop(b, "bad"); $("famMsg").textContent = t().retry; sfx.oops(); }
+  });
+  $("isleCard").addEventListener("click", e => {
+    if (e.target.closest("[data-sayword]") && lastShown) say(lastShown.wo + ". " + lastShown[lang]);
+    if (e.target.closest("[data-sayfind]") && isleTarget) say(t().sayQuiz(isleTarget));
+  });
+  function refreshIsleLang() {
+    $("isleSub").textContent = THEMES[1][lang];
+    $("isleBack").setAttribute("aria-label", t().back);
+    if ($("isle").hidden) return;
+    renderMembers(); renderFamRow();
+    if (isleMode === "play") renderFindCard(); else if (lastShown) showWord(lastShown); else isleHint();
+  }
 
   applyLang(); applySound(); renderStars(false); checkLimit();
 })();
