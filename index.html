@@ -271,7 +271,7 @@ footer .wrap { padding-block: 22px; display: flex; gap: 12px; flex-wrap: wrap; j
 <main id="accueil">
   <section class="hero" aria-labelledby="heroTitle">
     <div class="stage">
-    <svg class="scene" viewBox="0 0 1100 560" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Un village au bord de la mer avec un baobab, et Golo le petit singe qui fait coucou">
+    <svg class="scene" viewBox="0 0 1100 560" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Dakar au bord de la mer, avec le monument de la Renaissance africaine, un baobab, et Golo le petit singe qui fait coucou">
       <defs>
         <linearGradient id="skyG" x1="0" y1="0" x2="0" y2="1">
           <stop offset="0" stop-color="#8fdcf0"/><stop offset="1" stop-color="#d9f4fa"/>
@@ -307,15 +307,36 @@ footer .wrap { padding-block: 22px; display: flex; gap: 12px; flex-wrap: wrap; j
       <!-- sable -->
       <path d="M0 400 q275 -40 550 0 t550 0 v160 h-1100z" fill="#ffe9b8"/>
       <path d="M0 470 q300 -30 600 0 t500 0 v90 h-1100z" fill="#f4cf86"/>
-      <!-- cases -->
-      <g transform="translate(40 330)">
-        <rect x="0" y="50" width="110" height="70" fill="#e59a5b"/>
-        <path d="M-14 56 l69 -62 l69 62z" fill="#a8743a"/>
-        <rect x="42" y="78" width="28" height="42" rx="12" fill="#1e2a4a"/>
-      </g>
-      <g transform="translate(170 352)">
-        <rect x="0" y="40" width="84" height="58" fill="#f2b872"/>
-        <path d="M-12 46 l54 -50 l54 50z" fill="#c18842"/>
+      <!-- monument de la Renaissance africaine (silhouette stylisee) sur sa colline -->
+      <g id="monument" transform="translate(0 30)">
+        <path d="M-10 452 Q 140 360 300 452 Z" fill="#d9b77a"/>
+        <path d="M60 420 Q 140 380 220 420" fill="none" stroke="#c49a5a" stroke-width="4" stroke-linecap="round"/>
+        <rect x="104" y="386" width="72" height="16" rx="3" fill="#6b4a2f"/>
+        <rect x="114" y="378" width="52" height="10" rx="2" fill="#7d5737"/>
+        <!-- la femme, derriere -->
+        <g fill="#7a5030" stroke="#7a5030" stroke-linecap="round">
+          <path d="M154 342 L148 378 L178 378 L170 342 Z" stroke-width="2"/>
+          <ellipse cx="161" cy="326" rx="10" ry="19" transform="rotate(14 161 326)" stroke-width="0"/>
+          <line x1="166" y1="316" x2="194" y2="296" stroke-width="7" fill="none"/>
+          <circle cx="168" cy="302" r="8" stroke-width="0"/>
+          <path d="M172 297 q14 4 22 16 q-12 -2 -20 -6z" stroke-width="0"/>
+        </g>
+        <!-- l'homme qui porte l'enfant -->
+        <g fill="#5c3b22" stroke="#5c3b22" stroke-linecap="round">
+          <line x1="136" y1="338" x2="127" y2="378" stroke-width="11" fill="none"/>
+          <line x1="148" y1="338" x2="157" y2="378" stroke-width="11" fill="none"/>
+          <ellipse cx="142" cy="318" rx="14" ry="24" stroke-width="0"/>
+          <line x1="152" y1="306" x2="160" y2="330" stroke-width="8" fill="none"/>
+          <line x1="132" y1="304" x2="114" y2="276" stroke-width="8" fill="none"/>
+          <circle cx="143" cy="287" r="9.5" stroke-width="0"/>
+          <!-- l'enfant, bras tendu vers la mer -->
+          <ellipse cx="110" cy="264" rx="6.5" ry="12" transform="rotate(-25 110 264)" stroke-width="0"/>
+          <circle cx="104" cy="248" r="6.5" stroke-width="0"/>
+          <line x1="107" y1="258" x2="88" y2="244" stroke-width="4" fill="none"/>
+        </g>
+        <!-- reflets du bronze -->
+        <path d="M136 302 q-4 14 0 30" fill="none" stroke="#a9744a" stroke-width="3" stroke-linecap="round"/>
+        <path d="M157 316 q-3 10 0 22" fill="none" stroke="#a9744a" stroke-width="2.5" stroke-linecap="round"/>
       </g>
       <!-- baobab -->
       <g transform="translate(600 150)">
