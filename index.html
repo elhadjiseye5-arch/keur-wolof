@@ -478,6 +478,47 @@ footer .wrap { padding-block: 22px; display: flex; gap: 12px; flex-wrap: wrap; j
   .num-btn small { font-size: .68rem; }
 }
 
+/* ---------- Île Lekk : la cuisine dans la cour, le repas sur la natte ---------- */
+.lekk-top { background: #e58a2e; box-shadow: inset 0 -6px 0 #c46f1c; }
+.lekk-court { height: clamp(390px, 60vh, 580px); }
+.food { position: absolute; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; border-radius: 16px; }
+.food .em { font-size: clamp(36px, 5.6vw, 62px); line-height: 1; filter: drop-shadow(0 3px 0 rgba(30, 42, 74, .22)); transition: transform .15s; }
+.food.big .em { font-size: clamp(54px, 8.5vw, 100px); }
+.food .flame { font-size: clamp(20px, 3vw, 34px); line-height: 1; margin-top: -.25em; animation: flick 1.2s ease-in-out infinite; }
+@keyframes flick { 50% { transform: scale(1.15) rotate(-4deg); } }
+.food .potfill { position: absolute; top: -.2em; left: 50%; transform: translateX(-50%); display: flex; gap: 2px; font-size: clamp(18px, 2.8vw, 30px); white-space: nowrap; pointer-events: none; }
+.food .potfill span { animation: popin .35s backwards; }
+.food .name {
+  margin-top: 2px; background: var(--white); border-radius: 999px; padding: 1px 8px;
+  font-family: var(--font-display); font-weight: 800; font-size: clamp(.75rem, 1.6vw, 1.05rem);
+  box-shadow: 0 3px 0 rgba(30, 42, 74, .18); white-space: nowrap;
+}
+.food:hover .em { transform: scale(1.08); }
+.food.hop { animation: mhop .6s; }
+.lekk.cooking .food:not(.big) { pointer-events: none; opacity: .55; }
+.lekk.cooking .food .name { visibility: hidden; }
+.lekk.cooking .food.big { pointer-events: none; }
+.ing-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+.ing {
+  aspect-ratio: 1; background: var(--white); border-radius: 20px; box-shadow: var(--shadow);
+  font-size: clamp(34px, 7vw, 54px); line-height: 1; display: grid; place-items: center; transition: transform .12s;
+}
+.ing:hover { transform: scale(1.05); }
+.ing.used { opacity: .3; pointer-events: none; }
+.ing.bad { animation: shake .4s; background: #ffd9e0; }
+.bring { margin-top: 14px; display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+.bring small { font-weight: 800; text-transform: uppercase; letter-spacing: .08em; font-size: .8rem; }
+.bring b { font-family: var(--font-display); font-size: clamp(1.7rem, 5vw, 2.4rem); line-height: 1; color: #c46f1c; }
+.bring em { font-style: normal; font-weight: 700; color: var(--ink-soft); }
+.steps { display: flex; gap: 8px; margin-top: 12px; flex-wrap: wrap; }
+.step { width: 48px; height: 48px; border-radius: 50%; background: var(--sand); display: grid; place-items: center; font-size: 26px; font-weight: 800; color: var(--ink-soft); }
+.step.on { background: var(--sun); }
+.isle-card .ps-btn { align-self: flex-start; margin-top: 14px; }
+@media (max-width: 480px) {
+  .lekk-court { height: 430px; }
+  .ing-grid { gap: 8px; }
+}
+
 @media (max-width: 720px) {
   .hero-copy { position: static; }
   .hero-copy .wrap { padding-block: 18px 26px; }
@@ -720,6 +761,28 @@ footer .wrap { padding-block: 22px; display: flex; gap: 12px; flex-wrap: wrap; j
   </div>
 </footer>
 
+<div class="isle lekk" id="lekk" role="dialog" aria-modal="true" aria-labelledby="lekkTitle" hidden>
+  <div class="isle-top lekk-top">
+    <button class="icon-btn" id="lekkBack" aria-label="Retour">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="#1e2a4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+    <h2 id="lekkTitle">Lekk <small id="lekkSub">À table</small></h2>
+    <div class="stars-pill"><span class="kid-av-sm" id="lekkAv" aria-hidden="true">🐒</span><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#ffc93c" stroke="#1e2a4a" stroke-width="1.5" stroke-linejoin="round" d="M12 2.5l2.9 6 6.6.8-4.9 4.6 1.3 6.6L12 17.3 6.1 20.5l1.3-6.6L2.5 9.3l6.6-.8z"/></svg><span id="lekkStars">0</span></div>
+  </div>
+  <div class="isle-body">
+    <div class="court lekk-court" id="lekkCourt"><div class="members" id="foods"></div></div>
+    <div class="wrap isle-panel">
+      <div class="modes" id="lekkModes">
+        <button class="mode on" data-kmode="explore" aria-pressed="true">👀 <span data-i18n="explore">Découvre</span></button>
+        <button class="mode" data-kmode="cook" aria-pressed="false">🍲 <span data-i18n="cookMode">Cuisine</span></button>
+      </div>
+      <div class="isle-card" id="lekkCard"></div>
+      <div class="ing-grid" id="ingGrid" hidden></div>
+      <div class="family-row" id="lekkRow"></div>
+    </div>
+  </div>
+</div>
+
 <div class="isle lim" id="lim" role="dialog" aria-modal="true" aria-labelledby="limTitle" hidden>
   <div class="isle-top lim-top">
     <button class="icon-btn" id="limBack" aria-label="Retour">
@@ -814,7 +877,7 @@ footer .wrap { padding-block: 22px; display: flex; gap: 12px; flex-wrap: wrap; j
     { id: "nuyoo", fr: "Bonjour !", en: "Hello!", it: "Ciao!", es: "¡Hola!", pt: "Olá!", wo: "Nuyoo", pic: "👋", c: "#2e9c6a", open: true },
     { id: "njaboot", fr: "La famille", en: "Family", it: "La famiglia", es: "La familia", pt: "A família", wo: "Njaboot", pic: "👨‍👩‍👧", c: "#f25f7a", open: true, premium: true },
     { id: "lim", fr: "Nombres et couleurs", en: "Numbers & colours", it: "Numeri e colori", es: "Números y colores", pt: "Números e cores", wo: "Lim ak melo", pic: "🔢", c: "#1b8fa6", open: true, premium: true },
-    { id: "lekk", fr: "À table", en: "Food & home", it: "A tavola", es: "A la mesa", pt: "À mesa", wo: "Lekk", pic: "🍲", c: "#e58a2e" },
+    { id: "lekk", fr: "À table", en: "Food & home", it: "A tavola", es: "A la mesa", pt: "À mesa", wo: "Lekk", pic: "🍲", c: "#e58a2e", open: true, premium: true },
     { id: "xew", fr: "Fêtes au Sénégal", en: "Festivals", it: "Feste in Senegal", es: "Fiestas en Senegal", pt: "Festas no Senegal", wo: "Xew", pic: "🐑", c: "#6a59c9" }
   ];
   const GAMES = [
@@ -964,8 +1027,100 @@ footer .wrap { padding-block: 22px; display: flex; gap: 12px; flex-wrap: wrap; j
     es: { countMode: "Cuenta", colorMode: "Colores", limHint: "¡Toca un número o una piragua!", howMany: "¿Cuántos hay?", touchBoat: "Toca la piragua…", sayBoat: c => `Toca la piragua ${c.wo}. Quiere decir ${c.es}.`, limRow: "Mis números y colores", allLim: "¡Bravo! ¡Conoces todos los números y colores!" },
     pt: { countMode: "Conta", colorMode: "Cores", limHint: "Toca num número ou numa piroga!", howMany: "Quantos há?", touchBoat: "Toca na piroga…", sayBoat: c => `Toca na piroga ${c.wo}. Quer dizer ${c.pt}.`, limRow: "Os meus números e cores", allLim: "Boa! Conheces todos os números e cores!" }
   };
+  /* Île Lekk : la cuisine et le repas en famille (mots à faire valider par un enseignant de wolof) */
+  const FOODS = [
+    { id: "ceeb", wo: "Ceeb", pic: "🍚", x: 8, y: 3, fact: "ceebujen", fr: "riz", en: "rice", it: "riso", es: "arroz", pt: "arroz" },
+    { id: "soble", wo: "Soble", pic: "🧅", x: 30, y: 3, fact: "yassa", fr: "oignon", en: "onion", it: "cipolla", es: "cebolla", pt: "cebola" },
+    { id: "yapp", wo: "Yàpp", pic: "🥩", x: 54, y: 3, fact: "mafe", fr: "viande", en: "meat", it: "carne", es: "carne", pt: "carne" },
+    { id: "gerte", wo: "Gerte", pic: "🥜", x: 78, y: 3, fact: "mafe", fr: "arachide", en: "peanut", it: "arachidi", es: "cacahuete", pt: "amendoim" },
+    { id: "jen", wo: "Jën", pic: "🐟", x: 19, y: 17, fact: "ceebujen", fr: "poisson", en: "fish", it: "pesce", es: "pescado", pt: "peixe" },
+    { id: "ginaar", wo: "Ginaar", pic: "🍗", x: 42, y: 17, fact: "yassa", fr: "poulet", en: "chicken", it: "pollo", es: "pollo", pt: "frango" },
+    { id: "mburu", wo: "Mburu", pic: "🥖", x: 66, y: 17, fact: "mburu", fr: "pain", en: "bread", it: "pane", es: "pan", pt: "pão" },
+    { id: "kaani", wo: "Kaani", pic: "🌶️", x: 90, y: 17, fact: "kaani", fr: "piment", en: "chilli", it: "peperoncino", es: "chile", pt: "malagueta" },
+    { id: "cin", wo: "Cin", pic: "🍲", x: 14, y: 36, fact: "cin", fr: "marmite", en: "cooking pot", it: "pentola", es: "olla", pt: "panela" },
+    { id: "bissap", wo: "Bissap", pic: "🍹", x: 62, y: 36, fact: "bissap", fr: "jus de bissap", en: "hibiscus juice", it: "succo di ibisco", es: "zumo de hibisco", pt: "sumo de hibisco" },
+    { id: "meew", wo: "Meew", pic: "🥛", x: 76, y: 36, fact: "meew", fr: "lait", en: "milk", it: "latte", es: "leche", pt: "leite" },
+    { id: "ndox", wo: "Ndox", pic: "🏺", x: 90, y: 36, fact: "ndox", fr: "eau", en: "water", it: "acqua", es: "agua", pt: "água" }
+  ];
+  const FOOD = id => FOODS.find(f => f.id === id);
+  const RECIPES = [
+    { id: "ceebujen", wo: "Ceebu jën", pic: "🥘", ing: ["ceeb", "jen", "soble", "kaani"], fact: "ceebujen", fr: "riz au poisson", en: "rice and fish", it: "riso col pesce", es: "arroz con pescado", pt: "arroz com peixe" },
+    { id: "yassa", wo: "Yassa ginaar", pic: "🍛", ing: ["ginaar", "soble", "ceeb"], fact: "yassa", fr: "poulet yassa aux oignons", en: "chicken yassa with onions", it: "pollo yassa con cipolle", es: "pollo yassa con cebolla", pt: "frango yassa com cebola" },
+    { id: "mafe", wo: "Mafe", pic: "🍲", ing: ["yapp", "gerte", "ceeb"], fact: "mafe", fr: "ragoût à l'arachide", en: "peanut stew", it: "stufato di arachidi", es: "guiso de cacahuete", pt: "guisado de amendoim" }
+  ];
+  const INGS = ["ceeb", "jen", "soble", "kaani", "ginaar", "yapp", "gerte", "mburu"];
+  const LEKK_FACTS = {
+    fr: {
+      ceebujen: "Le ceebu jën est le plat national du Sénégal : du riz, du poisson et des légumes. Il est même inscrit au patrimoine de l'UNESCO !",
+      yassa: "Le yassa vient de Casamance, au sud du Sénégal : du poulet mariné avec beaucoup d'oignons et du citron.",
+      mafe: "Le mafé est un ragoût à la sauce d'arachide. Le Sénégal cultive beaucoup d'arachides (gerte) !",
+      cin: "On cuisine souvent dans la cour, dans une grande marmite (cin) posée sur un fourneau à charbon.",
+      bissap: "Le bissap est une boisson rouge faite avec des fleurs d'hibiscus. On le boit bien frais !",
+      ndox: "On garde l'eau bien fraîche dans un canari, une grande jarre en terre cuite.",
+      meew: "Avec le lait caillé et le couscous de mil, on prépare le thiakry, un dessert très aimé.",
+      mburu: "Au petit-déjeuner, on mange souvent du pain (mburu) avec du café Touba, un café aux épices.",
+      kaani: "Le kaani donne du goût aux plats… mais attention, ça pique !",
+      kaay: "Au Sénégal, on mange ensemble autour d'un grand plat, de la main droite. Si quelqu'un passe, on l'invite : « Kaay lekk ! » (viens manger !). C'est la teranga."
+    },
+    en: {
+      ceebujen: "Ceebu jën is Senegal's national dish: rice, fish and vegetables. It's even on UNESCO's heritage list!",
+      yassa: "Yassa comes from Casamance, in the south of Senegal: chicken marinated with lots of onions and lemon.",
+      mafe: "Mafé is a stew in peanut sauce. Senegal grows lots of peanuts (gerte)!",
+      cin: "Cooking often happens in the courtyard, in a big pot (cin) on a charcoal stove.",
+      bissap: "Bissap is a red drink made from hibiscus flowers. It's best served very cold!",
+      ndox: "Water is kept cool in a canari, a big clay jar.",
+      meew: "Curdled milk and millet couscous make thiakry, a much-loved dessert.",
+      mburu: "For breakfast, people often eat bread (mburu) with café Touba, a spiced coffee.",
+      kaani: "Kaani gives dishes flavour… but careful, it's hot!",
+      kaay: "In Senegal, people eat together from one big dish, with the right hand. If someone walks by, you invite them: “Kaay lekk!” (come and eat!). That's teranga."
+    },
+    it: {
+      ceebujen: "Il ceebu jën è il piatto nazionale del Senegal: riso, pesce e verdure. È persino patrimonio dell'UNESCO!",
+      yassa: "Lo yassa viene dalla Casamance, nel sud del Senegal: pollo marinato con tante cipolle e limone.",
+      mafe: "Il mafé è uno stufato con salsa di arachidi. Il Senegal coltiva tantissime arachidi (gerte)!",
+      cin: "Spesso si cucina in cortile, in una grande pentola (cin) sopra un fornello a carbone.",
+      bissap: "Il bissap è una bevanda rossa fatta con i fiori di ibisco. Si beve bello fresco!",
+      ndox: "L'acqua si tiene fresca in un canari, una grande giara di terracotta.",
+      meew: "Con il latte cagliato e il cuscus di miglio si prepara il thiakry, un dolce molto amato.",
+      mburu: "A colazione si mangia spesso il pane (mburu) con il café Touba, un caffè speziato.",
+      kaani: "Il kaani dà sapore ai piatti… ma attenzione, è piccante!",
+      kaay: "In Senegal si mangia insieme da un grande piatto, con la mano destra. Se passa qualcuno, lo si invita: «Kaay lekk!» (vieni a mangiare!). È la teranga."
+    },
+    es: {
+      ceebujen: "El ceebu jën es el plato nacional de Senegal: arroz, pescado y verduras. ¡Incluso es patrimonio de la UNESCO!",
+      yassa: "El yassa viene de Casamance, en el sur de Senegal: pollo marinado con mucha cebolla y limón.",
+      mafe: "El mafé es un guiso con salsa de cacahuete. ¡Senegal cultiva muchísimos cacahuetes (gerte)!",
+      cin: "A menudo se cocina en el patio, en una gran olla (cin) sobre un hornillo de carbón.",
+      bissap: "El bissap es una bebida roja hecha con flores de hibisco. ¡Se bebe muy fresquito!",
+      ndox: "El agua se mantiene fresca en un canari, una gran tinaja de barro.",
+      meew: "Con leche cuajada y cuscús de mijo se prepara el thiakry, un postre muy querido.",
+      mburu: "En el desayuno se come a menudo pan (mburu) con café Touba, un café con especias.",
+      kaani: "El kaani da sabor a los platos… ¡pero cuidado, pica!",
+      kaay: "En Senegal se come juntos de un gran plato, con la mano derecha. Si alguien pasa, se le invita: «¡Kaay lekk!» (¡ven a comer!). Es la teranga."
+    },
+    pt: {
+      ceebujen: "O ceebu jën é o prato nacional do Senegal: arroz, peixe e legumes. É até património da UNESCO!",
+      yassa: "O yassa vem de Casamance, no sul do Senegal: frango marinado com muita cebola e limão.",
+      mafe: "O mafé é um guisado com molho de amendoim. O Senegal cultiva muito amendoim (gerte)!",
+      cin: "Muitas vezes cozinha-se no pátio, numa grande panela (cin) sobre um fogareiro a carvão.",
+      bissap: "O bissap é uma bebida vermelha feita com flores de hibisco. Bebe-se bem fresquinho!",
+      ndox: "A água mantém-se fresca num canari, um grande pote de barro.",
+      meew: "Com leite coalhado e cuscuz de milho-miúdo prepara-se o thiakry, uma sobremesa muito apreciada.",
+      mburu: "Ao pequeno-almoço, come-se muitas vezes pão (mburu) com café Touba, um café com especiarias.",
+      kaani: "O kaani dá sabor aos pratos… mas cuidado, pica!",
+      kaay: "No Senegal, come-se em conjunto num grande prato, com a mão direita. Se alguém passa, convida-se: «Kaay lekk!» (vem comer!). É a teranga."
+    }
+  };
+  Object.keys(LEKK_FACTS).forEach(l => Object.assign(FACTS[l], LEKK_FACTS[l]));
+  const LEKK_T = {
+    fr: { cookMode: "Cuisine", lekkHint: "Touche un aliment pour découvrir son nom en wolof !", cooking: "On cuisine", bring: "Apporte…", indilHelp: "Indil = apporte", sayBring: x => `Indil ${x.wo} ! ${x.wo}, ça veut dire ${x.fr}.`, ready: "Le plat est prêt ! Kaay lekk !", another: "Une autre recette", lekkRow: "Ma cuisine", allLekk: "Bravo ! Tu connais tous les mots de la cuisine !" },
+    en: { cookMode: "Cook", lekkHint: "Tap a food to discover its name in Wolof!", cooking: "Let's cook", bring: "Bring…", indilHelp: "Indil = bring", sayBring: x => `Indil ${x.wo}! ${x.wo} means ${x.en}.`, ready: "The dish is ready! Kaay lekk!", another: "Another recipe", lekkRow: "My kitchen", allLekk: "Well done! You know all the kitchen words!" },
+    it: { cookMode: "Cucina", lekkHint: "Tocca un cibo per scoprire il suo nome in wolof!", cooking: "Cuciniamo", bring: "Porta…", indilHelp: "Indil = porta", sayBring: x => `Indil ${x.wo}! ${x.wo} vuol dire ${x.it}.`, ready: "Il piatto è pronto! Kaay lekk!", another: "Un'altra ricetta", lekkRow: "La mia cucina", allLekk: "Bravo! Conosci tutte le parole della cucina!" },
+    es: { cookMode: "Cocina", lekkHint: "¡Toca un alimento para descubrir su nombre en wolof!", cooking: "Cocinamos", bring: "Trae…", indilHelp: "Indil = trae", sayBring: x => `¡Indil ${x.wo}! ${x.wo} quiere decir ${x.es}.`, ready: "¡El plato está listo! ¡Kaay lekk!", another: "Otra receta", lekkRow: "Mi cocina", allLekk: "¡Bravo! ¡Conoces todas las palabras de la cocina!" },
+    pt: { cookMode: "Cozinha", lekkHint: "Toca num alimento para descobrires o nome dele em wolof!", cooking: "Vamos cozinhar", bring: "Traz…", indilHelp: "Indil = traz", sayBring: x => `Indil ${x.wo}! ${x.wo} quer dizer ${x.pt}.`, ready: "O prato está pronto! Kaay lekk!", another: "Outra receita", lekkRow: "A minha cozinha", allLekk: "Boa! Conheces todas as palavras da cozinha!" }
+  };
   const seenWords = new Set();
-  const ALLWORDS = [...ROUNDS.map(r => ({ ...r, pic: r.good })), ...FAMILY, ...PROPS, ...NUMS, ...COLS].filter(w => !seenWords.has(w.wo) && seenWords.add(w.wo));
+  const ALLWORDS = [...ROUNDS.map(r => ({ ...r, pic: r.good })), ...FAMILY, ...PROPS, ...NUMS, ...COLS, ...FOODS].filter(w => !seenWords.has(w.wo) && seenWords.add(w.wo));
   const T = {
     fr: {
       parentsLong: "Espace parents", parentsShort: "Parents", bubble: "Je suis Golo. Touche-moi !", title: "Joue et parle <em>wolof</em> !",
@@ -1177,7 +1332,7 @@ footer .wrap { padding-block: 22px; display: flex; gap: 12px; flex-wrap: wrap; j
       switchKid: "Mudar de criança", openPs: "Abrir a área dos pais", saved: "Guardado!"
     }
   };
-  Object.keys(PS).forEach(l => Object.assign(T[l], PS[l], ISLE_T[l], LIM_T[l]));
+  Object.keys(PS).forEach(l => Object.assign(T[l], PS[l], ISLE_T[l], LIM_T[l], LEKK_T[l]));
 
   /* ---------- État (gardé sur cet appareil) ---------- */
   const store = {
@@ -1246,7 +1401,7 @@ footer .wrap { padding-block: 22px; display: flex; gap: 12px; flex-wrap: wrap; j
     renderKidUI();
   }
   function renderIslands() {
-    $("islands").innerHTML = THEMES.map((th, i) => { const learned = th.id === "njaboot" ? Math.round((kid().fam || []).length / FAMILY.length * 5) : th.id === "lim" ? Math.round((kid().lim || []).length / (NUMS.length + COLS.length) * 5) : Math.min(5, stars); return `
+    $("islands").innerHTML = THEMES.map((th, i) => { const learned = th.id === "njaboot" ? Math.round((kid().fam || []).length / FAMILY.length * 5) : th.id === "lim" ? Math.round((kid().lim || []).length / (NUMS.length + COLS.length) * 5) : th.id === "lekk" ? Math.round((kid().lekk || []).length / FOODS.length * 5) : Math.min(5, stars); return `
       <button class="island" style="--c:${th.c}" data-island="${i}">
         <span class="lock ${th.open ? "open" : ""} ${th.premium ? "premium" : ""}">${th.open ? (th.premium ? "⭐ " + t().premium : t().open) : t().soon}</span>
         <span class="pic" aria-hidden="true">${th.pic}</span>
@@ -1291,7 +1446,7 @@ footer .wrap { padding-block: 22px; display: flex; gap: 12px; flex-wrap: wrap; j
     $("psClose").setAttribute("aria-label", t().close);
     if (gateAB) $("gateQ").textContent = t().gateQ(gateAB[0], gateAB[1]);
     if (!$("ps").hidden && !$("psMain").hidden) renderPs();
-    refreshIsleLang(); refreshLimLang();
+    refreshIsleLang(); refreshLimLang(); refreshLekkLang();
   }
   function applySound() {
     $("soundWaves").style.display = sound ? "" : "none";
@@ -1361,6 +1516,7 @@ footer .wrap { padding-block: 22px; display: flex; gap: 12px; flex-wrap: wrap; j
     if (th.premium && PAYWALL && !store.get("paid", false)) { psTab = "unlock"; openPs(); }
     else if (th.id === "njaboot") openIsle();
     else if (th.id === "lim") openLim();
+    else if (th.id === "lekk") openLekk();
     else if (th.open) { document.querySelector("#quizTitle").scrollIntoView({ behavior: "smooth" }); }
     else toast(t().soonToast);
   });
@@ -1401,6 +1557,7 @@ footer .wrap { padding-block: 22px; display: flex; gap: 12px; flex-wrap: wrap; j
     $("kidAv").textContent = kid().avatar;
     $("isleAv").textContent = kid().avatar; $("isleStars").textContent = stars;
     $("limAv").textContent = kid().avatar; $("limStars").textContent = stars;
+    $("lekkAv").textContent = kid().avatar; $("lekkStars").textContent = stars;
     $("starsPill").setAttribute("aria-label", `${kidName(kid())}, ${stars} ${t().statStars}. ${t().switchKid}`);
     kidMenu.innerHTML = kids.map(k => `<li><button role="menuitemradio" aria-checked="${k.id === kid().id}" data-kid="${k.id}"><span class="code emo">${k.avatar}</span>${esc(kidName(k))}</button></li>`).join("")
       + (kids.length < 3 ? `<li><button role="menuitem" data-kid="add"><span class="code">+</span>${t().addKid}</button></li>` : "");
@@ -1602,6 +1759,7 @@ footer .wrap { padding-block: 22px; display: flex; gap: 12px; flex-wrap: wrap; j
     else if (!$("ps").hidden && $("langMenu").hidden) closePs();
     else if (!$("isle").hidden && $("pause").hidden) closeIsle();
     else if (!$("lim").hidden && $("pause").hidden) closeLim();
+    else if (!$("lekk").hidden && $("pause").hidden) closeLekk();
   });
 
 
@@ -1886,6 +2044,149 @@ footer .wrap { padding-block: 22px; display: flex; gap: 12px; flex-wrap: wrap; j
     else if (limMode === "color") renderColorCard();
     else if (limShown) (limShown.n ? showNum(limShown) : showCol(limShown));
     else limHint();
+  }
+
+
+  /* ---------- Île Lekk ---------- */
+  let lekkMode = "explore", recipeIdx = 0, cookStep = 0, lekkShown = null, lekkFocus = null;
+  function kitchenSVG() {
+    let tri = "";
+    for (let x = 0; x < 1000; x += 40) tri += `<path d="M${x} 262l20 -18 20 18z" fill="#c46a2f"/>`;
+    return `<svg class="court-bg" viewBox="0 0 1000 560" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+      <defs><linearGradient id="lekkDusk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffb36b"/><stop offset="1" stop-color="#ffe3ad"/></linearGradient></defs>
+      <rect width="1000" height="560" fill="url(#lekkDusk)"/>
+      <circle cx="600" cy="170" r="64" fill="#ff8a4c"/>
+      <path d="M760 90q10 -10 20 0q10 -10 20 0M820 70q8 -8 16 0q8 -8 16 0" stroke="#7a3b1f" stroke-width="3" fill="none" stroke-linecap="round"/>
+      <rect x="0" y="196" width="1000" height="150" fill="#e9a86a"/>
+      <rect x="0" y="186" width="1000" height="16" fill="#d48a4c"/>
+      ${tri}
+      <path d="M392 196v34M452 196v48" stroke="#7a5030" stroke-width="2"/>
+      <circle cx="392" cy="250" r="22" fill="#d9a441"/><path d="M372 250h40" stroke="#a8742a" stroke-width="3"/>
+      <circle cx="452" cy="258" r="16" fill="#c98b4e"/><path d="M438 258h28" stroke="#8a5a2b" stroke-width="3"/>
+      <rect x="10" y="212" width="300" height="134" fill="#c98b4e"/>
+      <path d="M0 226L160 116L320 226Z" fill="#d9a441"/>
+      <path d="M160 116L40 226M160 116L100 226M160 116L160 226M160 116L220 226M160 116L280 226" stroke="#b8862f" stroke-width="4"/>
+      <path d="M100 346v-60a60 60 0 0 1 120 0v60z" fill="#5a341a"/>
+      <path d="M150 110q-14 -26 4 -44q16 -18 0 -40" stroke="#ffffff" stroke-opacity=".6" stroke-width="8" fill="none" stroke-linecap="round"/>
+      <rect x="0" y="342" width="1000" height="218" fill="#f4cf86"/>
+      <rect x="560" y="334" width="440" height="14" rx="4" fill="#8a5a2b"/>
+      <rect x="590" y="348" width="12" height="34" fill="#7a5030"/><rect x="970" y="348" width="12" height="34" fill="#7a5030"/>
+      <ellipse cx="500" cy="504" rx="340" ry="54" fill="#f0d48a" stroke="#b5832f" stroke-width="4"/>
+      <ellipse cx="500" cy="504" rx="280" ry="42" fill="none" stroke="#e58a2e" stroke-width="6"/>
+      <ellipse cx="500" cy="504" rx="220" ry="32" fill="none" stroke="#2e9c6a" stroke-width="6"/>
+    </svg>`;
+  }
+  $("lekkCourt").insertAdjacentHTML("afterbegin", kitchenSVG());
+  function renderFoods() {
+    const cooking = lekkMode === "cook";
+    $("lekk").classList.toggle("cooking", cooking);
+    document.querySelectorAll("[data-kmode]").forEach(b => { const on = b.dataset.kmode === lekkMode; b.classList.toggle("on", on); b.setAttribute("aria-pressed", String(on)); });
+    $("foods").innerHTML = FOODS.map(f => `<button class="food ${f.id === "cin" ? "big" : ""}" data-f="${f.id}" style="left:${f.x}%;bottom:${f.y}%" aria-label="${f.wo}, ${f[lang]}" ${cooking ? 'tabindex="-1"' : ""}><span class="em" aria-hidden="true">${f.pic}</span>${f.id === "cin" ? '<span class="flame" aria-hidden="true">🔥</span><span class="potfill" id="potfill" aria-hidden="true"></span>' : ""}<span class="name" aria-hidden="true">${f.wo}</span></button>`).join("");
+    $("ingGrid").hidden = !cooking;
+  }
+  function renderLekkRow() {
+    const found = kid().lekk || [];
+    $("lekkRow").innerHTML = `<h3>${t().lekkRow} <small>${found.length} / ${FOODS.length}</small></h3>
+      <div class="fam-dots">${FOODS.map(f => { const on = found.includes(f.id); return `<span class="fam-dot ${on ? "on" : ""}" title="${on ? f.wo + " · " + f[lang] : "?"}"><span aria-hidden="true">${f.pic}</span>${on ? "<i>✓</i>" : ""}</span>`; }).join("")}</div>`;
+  }
+  function markLekk(id) {
+    const k = kid(); k.lekk = k.lekk || [];
+    if (k.lekk.includes(id)) return;
+    k.lekk.push(id); saveKids(); renderLekkRow();
+    if (k.lekk.length === FOODS.length) setTimeout(() => { toast("🎉 " + t().allLekk); confetti(); sfx.win(); }, 700);
+  }
+  const lekkFact = key => { const f = key && FACTS[lang][key]; return f ? `<p class="fact"><b>💡 ${t().didYouKnow}</b>${f}</p>` : ""; };
+  function lekkHint() { lekkShown = null; $("lekkCard").innerHTML = `<p class="isle-hint">👆 ${t().lekkHint}</p>${lekkFact("kaay")}`; }
+  function showFood(f) {
+    lekkShown = f;
+    $("lekkCard").innerHTML = `<div class="isle-word"><span class="isle-pic" aria-hidden="true">${f.pic}</span><span class="isle-txt"><b>${f.wo}</b><span>${f[lang]}</span></span><button class="say-btn" data-ksay aria-label="${t().listen}">${SPEAKER}</button></div>${lekkFact(f.fact)}`;
+  }
+  const recipe = () => RECIPES[recipeIdx % RECIPES.length];
+  function renderIngGrid() {
+    const r = recipe(), used = r.ing.slice(0, cookStep);
+    $("ingGrid").innerHTML = ingOrder.map(id => { const f = FOOD(id); return `<button class="ing ${used.includes(id) ? "used" : ""}" data-ing="${id}" aria-label="${f[lang]}">${f.pic}</button>`; }).join("");
+  }
+  let ingOrder = INGS.slice();
+  function renderCookCard() {
+    const L = t(), r = recipe();
+    const head = `<div class="isle-word"><span class="isle-pic" aria-hidden="true">${r.pic}</span><span class="isle-txt"><small>${L.cooking}</small><b>${r.wo}</b><span>${r[lang]}</span></span>${cookStep < r.ing.length ? `<button class="say-btn" data-ksay aria-label="${L.listen}">${SPEAKER}</button>` : ""}</div>`;
+    const steps = `<div class="steps">${r.ing.map((id, i) => `<span class="step ${i < cookStep ? "on" : ""}" aria-hidden="true">${i < cookStep ? FOOD(id).pic : "?"}</span>`).join("")}</div>`;
+    if (cookStep >= r.ing.length) {
+      $("lekkCard").innerHTML = `${head}${steps}<p class="isle-hint" style="margin-top:14px">🎉 ${L.ready}</p>${lekkFact(r.fact)}<button class="ps-btn" data-next>${L.another} →</button>`;
+      return;
+    }
+    const f = FOOD(r.ing[cookStep]);
+    $("lekkCard").innerHTML = `${head}<div class="bring"><small>${L.bring}</small><b>Indil ${f.wo} !</b><em>${L.indilHelp}</em></div>${steps}<p class="quiz-msg" id="lekkMsg" aria-live="polite"></p>`;
+  }
+  function startRecipe(speak) {
+    cookStep = 0; ingOrder = INGS.slice().sort(() => Math.random() - .5);
+    const pf = $("potfill"); if (pf) pf.innerHTML = "";
+    renderIngGrid(); renderCookCard();
+    if (speak) say(recipe().wo + ". " + t().sayBring(FOOD(recipe().ing[0])));
+  }
+  function setLekkMode(mode) {
+    lekkMode = mode; renderFoods();
+    if (mode === "explore") { lekkHint(); say(t().lekkHint); } else startRecipe(true);
+  }
+  function openLekk() {
+    lekkFocus = document.activeElement;
+    $("lekk").hidden = false; document.body.style.overflow = "hidden"; bg().forEach(el => el.inert = true);
+    $("lekkSub").textContent = THEMES[3][lang];
+    lekkMode = "explore"; renderFoods(); renderLekkRow(); lekkHint(); renderKidUI();
+    $("lekk").querySelector(".isle-body").scrollTop = 0;
+    $("lekkBack").focus();
+    setTimeout(() => say(t().lekkHint), 300);
+  }
+  function closeLekk() {
+    $("lekk").hidden = true; document.body.style.overflow = ""; bg().forEach(el => el.inert = false);
+    if ("speechSynthesis" in window) speechSynthesis.cancel();
+    renderIslands();
+    if (lekkFocus && lekkFocus.focus) lekkFocus.focus();
+  }
+  $("lekkBack").addEventListener("click", () => { sfx.pop(); closeLekk(); });
+  $("lekkModes").addEventListener("click", e => {
+    const b = e.target.closest("[data-kmode]"); if (!b || b.dataset.kmode === lekkMode) return;
+    sfx.pop(); setLekkMode(b.dataset.kmode);
+  });
+  $("foods").addEventListener("click", e => {
+    const b = e.target.closest(".food"); if (!b || lekkMode !== "explore") return;
+    const f = FOOD(b.dataset.f);
+    hop(b); sfx.pop(); showFood(f); say(f.wo + ". " + f[lang]); markLekk(f.id);
+  });
+  $("ingGrid").addEventListener("click", e => {
+    const b = e.target.closest("[data-ing]"); if (!b) return;
+    const r = recipe(); if (cookStep >= r.ing.length) return;
+    const id = b.dataset.ing;
+    if (id === r.ing[cookStep]) {
+      const f = FOOD(id);
+      b.classList.add("used"); cookStep++;
+      const pot = document.querySelector('.food[data-f="cin"]'); if (pot) hop(pot);
+      $("potfill").insertAdjacentHTML("beforeend", `<span>${f.pic}</span>`);
+      markLekk(id); const k = kid(); k.words[f.wo] = (k.words[f.wo] || 0) + 1;
+      if (cookStep >= r.ing.length) {
+        stars++; k.stars = stars; saveKids(); renderStars(true);
+        renderCookCard(); sfx.win(); confetti(); say(t().ready);
+      } else {
+        saveKids(); sfx.pop(); renderCookCard();
+        say(t().sayBring(FOOD(r.ing[cookStep])));
+      }
+    } else { hop(b, "bad"); const m = $("lekkMsg"); if (m) m.textContent = t().retry; sfx.oops(); }
+  });
+  $("lekkCard").addEventListener("click", e => {
+    if (e.target.closest("[data-next]")) { sfx.pop(); recipeIdx++; startRecipe(true); return; }
+    if (!e.target.closest("[data-ksay]")) return;
+    if (lekkMode === "cook") { const r = recipe(); if (cookStep < r.ing.length) say(t().sayBring(FOOD(r.ing[cookStep]))); }
+    else if (lekkShown) say(lekkShown.wo + ". " + lekkShown[lang]);
+  });
+  function refreshLekkLang() {
+    $("lekkSub").textContent = THEMES[3][lang];
+    $("lekkBack").setAttribute("aria-label", t().back);
+    if ($("lekk").hidden) return;
+    const pf = $("potfill") ? $("potfill").innerHTML : "";
+    renderFoods(); renderLekkRow();
+    if ($("potfill")) $("potfill").innerHTML = pf;
+    if (lekkMode === "cook") { renderIngGrid(); renderCookCard(); }
+    else if (lekkShown) showFood(lekkShown); else lekkHint();
   }
 
   applyLang(); applySound(); renderStars(false); checkLimit();
