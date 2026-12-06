@@ -519,6 +519,29 @@ footer .wrap { padding-block: 22px; display: flex; gap: 12px; flex-wrap: wrap; j
   .ing-grid { gap: 8px; }
 }
 
+/* ---------- Île Xew : la fête de nuit sur la place du village ---------- */
+.xew-top { background: #6a59c9; box-shadow: inset 0 -6px 0 #5446a8; }
+.xew-court { height: clamp(390px, 60vh, 580px); }
+.xew .food .em { filter: drop-shadow(0 0 10px rgba(255, 214, 120, .55)) drop-shadow(0 3px 0 rgba(0, 0, 0, .3)); }
+.food.bad { animation: mshake .4s; }
+.xew.finding .food .name { visibility: hidden; }
+.xew.finding .food.good .name { visibility: visible; background: var(--sun); }
+.xew.drumming .food { pointer-events: none; opacity: .55; }
+.drum-pad { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+.drum {
+  aspect-ratio: 1; border-radius: 50%;
+  background: radial-gradient(circle at 50% 42%, #fff4dc 0 40%, var(--d) 41% 100%);
+  box-shadow: 0 8px 0 rgba(30, 42, 74, .28), inset 0 0 0 7px rgba(0, 0, 0, .14);
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+  font-family: var(--font-display); font-weight: 800; font-size: clamp(1rem, 3vw, 1.4rem); color: var(--ink);
+  transition: transform .1s, box-shadow .1s;
+}
+.drum span { font-size: clamp(30px, 7vw, 52px); line-height: 1; }
+.drum.lit { transform: scale(1.1); box-shadow: 0 0 0 8px var(--sun), 0 8px 0 rgba(30, 42, 74, .28); }
+.drum:disabled { cursor: default; }
+.rdot { width: 22px; height: 22px; border-radius: 50%; background: var(--sand); }
+.rdot.on { background: var(--baobab); }
+
 @media (max-width: 720px) {
   .hero-copy { position: static; }
   .hero-copy .wrap { padding-block: 18px 26px; }
@@ -761,6 +784,29 @@ footer .wrap { padding-block: 22px; display: flex; gap: 12px; flex-wrap: wrap; j
   </div>
 </footer>
 
+<div class="isle xew" id="xew" role="dialog" aria-modal="true" aria-labelledby="xewTitle" hidden>
+  <div class="isle-top xew-top">
+    <button class="icon-btn" id="xewBack" aria-label="Retour">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="#1e2a4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+    <h2 id="xewTitle">Xew <small id="xewSub">Fêtes au Sénégal</small></h2>
+    <div class="stars-pill"><span class="kid-av-sm" id="xewAv" aria-hidden="true">🐒</span><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#ffc93c" stroke="#1e2a4a" stroke-width="1.5" stroke-linejoin="round" d="M12 2.5l2.9 6 6.6.8-4.9 4.6 1.3 6.6L12 17.3 6.1 20.5l1.3-6.6L2.5 9.3l6.6-.8z"/></svg><span id="xewStars">0</span></div>
+  </div>
+  <div class="isle-body">
+    <div class="court xew-court" id="xewCourt"><div class="members" id="xewItems"></div></div>
+    <div class="wrap isle-panel">
+      <div class="modes three" id="xewModes">
+        <button class="mode on" data-xmode="explore" aria-pressed="true">👀 <span data-i18n="explore">Découvre</span></button>
+        <button class="mode" data-xmode="find" aria-pressed="false">🎯 <span data-i18n="findMode">Trouve</span></button>
+        <button class="mode" data-xmode="rhythm" aria-pressed="false">🥁 <span>Sabar</span></button>
+      </div>
+      <div class="isle-card" id="xewCard"></div>
+      <div class="drum-pad" id="drumPad" hidden></div>
+      <div class="family-row" id="xewRow"></div>
+    </div>
+  </div>
+</div>
+
 <div class="isle lekk" id="lekk" role="dialog" aria-modal="true" aria-labelledby="lekkTitle" hidden>
   <div class="isle-top lekk-top">
     <button class="icon-btn" id="lekkBack" aria-label="Retour">
@@ -878,7 +924,7 @@ footer .wrap { padding-block: 22px; display: flex; gap: 12px; flex-wrap: wrap; j
     { id: "njaboot", fr: "La famille", en: "Family", it: "La famiglia", es: "La familia", pt: "A família", wo: "Njaboot", pic: "👨‍👩‍👧", c: "#f25f7a", open: true, premium: true },
     { id: "lim", fr: "Nombres et couleurs", en: "Numbers & colours", it: "Numeri e colori", es: "Números y colores", pt: "Números e cores", wo: "Lim ak melo", pic: "🔢", c: "#1b8fa6", open: true, premium: true },
     { id: "lekk", fr: "À table", en: "Food & home", it: "A tavola", es: "A la mesa", pt: "À mesa", wo: "Lekk", pic: "🍲", c: "#e58a2e", open: true, premium: true },
-    { id: "xew", fr: "Fêtes au Sénégal", en: "Festivals", it: "Feste in Senegal", es: "Fiestas en Senegal", pt: "Festas no Senegal", wo: "Xew", pic: "🐑", c: "#6a59c9" }
+    { id: "xew", fr: "Fêtes au Sénégal", en: "Festivals", it: "Feste in Senegal", es: "Fiestas en Senegal", pt: "Festas no Senegal", wo: "Xew", pic: "🐑", c: "#6a59c9", open: true, premium: true }
   ];
   const GAMES = [
     { fr: ["Écoute et touche", "Entends un mot, touche la bonne image."], en: ["Listen & tap", "Hear a word, tap the right picture."], it: ["Ascolta e tocca", "Senti una parola, tocca l'immagine giusta."], es: ["Escucha y toca", "Oye una palabra, toca la imagen correcta."], pt: ["Ouve e toca", "Ouve uma palavra, toca na imagem certa."], gi: "👂", g: "#ffe9b8", ready: true },
@@ -1119,8 +1165,113 @@ footer .wrap { padding-block: 22px; display: flex; gap: 12px; flex-wrap: wrap; j
     es: { cookMode: "Cocina", lekkHint: "¡Toca un alimento para descubrir su nombre en wolof!", cooking: "Cocinamos", bring: "Trae…", indilHelp: "Indil = trae", sayBring: x => `¡Indil ${x.wo}! ${x.wo} quiere decir ${x.es}.`, ready: "¡El plato está listo! ¡Kaay lekk!", another: "Otra receta", lekkRow: "Mi cocina", allLekk: "¡Bravo! ¡Conoces todas las palabras de la cocina!" },
     pt: { cookMode: "Cozinha", lekkHint: "Toca num alimento para descobrires o nome dele em wolof!", cooking: "Vamos cozinhar", bring: "Traz…", indilHelp: "Indil = traz", sayBring: x => `Indil ${x.wo}! ${x.wo} quer dizer ${x.pt}.`, ready: "O prato está pronto! Kaay lekk!", another: "Outra receita", lekkRow: "A minha cozinha", allLekk: "Boa! Conheces todas as palavras da cozinha!" }
   };
+  /* Île Xew : les fêtes au Sénégal (mots et coutumes à faire valider par un enseignant de wolof) */
+  const XEW = [
+    { id: "korite", wo: "Korite", pic: "🌙", x: 86, y: 76, fr: "Korité (fin du Ramadan)", en: "Korité (end of Ramadan)", it: "Korité (fine del Ramadan)", es: "Korité (fin del Ramadán)", pt: "Korité (fim do Ramadão)" },
+    { id: "fanal", wo: "Fanal", pic: "🏮", x: 34, y: 64, fr: "lanterne", en: "lantern", it: "lanterna", es: "farol", pt: "lanterna" },
+    { id: "tabaski", wo: "Tabaski", pic: "🐑", x: 10, y: 38, fr: "Tabaski (fête du mouton)", en: "Tabaski (Eid al-Adha)", it: "Tabaski (festa del montone)", es: "Tabaski (fiesta del cordero)", pt: "Tabaski (festa do carneiro)" },
+    { id: "ngente", wo: "Ngénte", pic: "👶🏾", x: 30, y: 38, fr: "baptême", en: "naming ceremony", it: "battesimo", es: "bautizo", pt: "batizado" },
+    { id: "mbubb", wo: "Mbubb", pic: "👘", x: 70, y: 38, fr: "boubou", en: "boubou (robe)", it: "boubou (tunica)", es: "bubú (túnica)", pt: "bubu (túnica)" },
+    { id: "ndewenal", wo: "Ndewenal", pic: "🪙", x: 90, y: 38, fr: "cadeau de fête", en: "festival gift", it: "regalo della festa", es: "regalo de fiesta", pt: "presente de festa" },
+    { id: "tama", wo: "Tama", pic: "🪘", x: 16, y: 18, fr: "tama, le tambour qui parle", en: "tama, the talking drum", it: "tama, il tamburo parlante", es: "tama, el tambor que habla", pt: "tama, o tambor que fala" },
+    { id: "simb", wo: "Simb", pic: "🦁", x: 40, y: 18, fr: "faux lion", en: "pretend lion", it: "falso leone", es: "falso león", pt: "falso leão" },
+    { id: "lamb", wo: "Làmb", pic: "🤼", x: 62, y: 18, fr: "lutte sénégalaise", en: "Senegalese wrestling", it: "lotta senegalese", es: "lucha senegalesa", pt: "luta senegalesa" },
+    { id: "tajaboon", wo: "Tajaboon", pic: "🎭", x: 86, y: 18, fr: "Tajaboon (Tamxarit)", en: "Tajaboon (Tamxarit)", it: "Tajaboon (Tamxarit)", es: "Tajaboon (Tamxarit)", pt: "Tajaboon (Tamxarit)" },
+    { id: "sabar", wo: "Sabar", pic: "🥁", x: 30, y: 2, fr: "tambour sabar", en: "sabar drum", it: "tamburo sabar", es: "tambor sabar", pt: "tambor sabar" },
+    { id: "fecc", wo: "Fecc", pic: "💃🏾", x: 70, y: 2, fr: "danse", en: "dance", it: "danza", es: "baile", pt: "dança" }
+  ];
+  const DRUMS = [
+    { id: "sabar", wo: "Sabar", c: "#e31b23", f: 140 },
+    { id: "tama", wo: "Tama", c: "#1f9d55", f: 300 },
+    { id: "jembe", wo: "Jembe", c: "#fdd835", f: 210 }
+  ];
+  const XEW_FACTS = {
+    fr: {
+      sabar: "Le sabar se joue avec une main et une baguette. Quand les tambours résonnent, tout le monde vient danser dans le géew, le cercle de danse !",
+      tama: "Le tama se serre sous le bras : en appuyant sur ses cordes, le musicien le fait « parler » !",
+      fecc: "Au Sénégal, on danse à toutes les fêtes. Les enfants apprennent les pas en regardant les grands !",
+      simb: "Le simb, c'est un danseur déguisé en lion. Il fait semblant de poursuivre les enfants… qui crient et rient !",
+      lamb: "La lutte (làmb) est le sport préféré du Sénégal. Les lutteurs entrent dans l'arène en dansant, au son des tambours.",
+      tabaski: "À la Tabaski, la famille partage le mouton avec les voisins et ceux qui en ont besoin. On se dit « Dewenati ! » : à l'année prochaine !",
+      korite: "À la Korité, on fête la fin du Ramadan. Les enfants vont dire « Baal ma ! » (pardonne-moi) aux voisins et reçoivent un petit cadeau.",
+      ndewenal: "Le ndewenal, ce sont les petites pièces que les grands offrent aux enfants le jour de la fête. On les compte fièrement !",
+      tajaboon: "Le soir de Tamxarit, les enfants se déguisent, se maquillent et vont de maison en maison en chantant : c'est le tajaboon ! On leur donne du riz ou des pièces.",
+      ngente: "Au ngénte, une semaine après la naissance, on annonce le nom du bébé. La famille et les voisins font la fête !",
+      mbubb: "Pour les fêtes, toute la famille porte ses plus beaux boubous, en bazin brillant ou en wax coloré, cousus par le tailleur du quartier.",
+      fanal: "À Saint-Louis, à Noël, on promène de grands fanals : des lanternes en forme de bateaux ou de maisons, dans les rues illuminées.",
+      share: "Au Sénégal, on partage les fêtes avec les voisins, quelle que soit leur religion : à Pâques, on offre du ngalax, et à la Tabaski, on partage la viande."
+    },
+    en: {
+      sabar: "The sabar is played with one hand and one stick. When the drums ring out, everyone comes to dance in the géew, the dance circle!",
+      tama: "The tama is squeezed under the arm: by pressing its cords, the musician makes it “talk”!",
+      fecc: "In Senegal, people dance at every celebration. Children learn the steps by watching the grown-ups!",
+      simb: "The simb is a dancer dressed up as a lion. He pretends to chase the children… who scream and laugh!",
+      lamb: "Wrestling (làmb) is Senegal's favourite sport. Wrestlers enter the arena dancing to the drums.",
+      tabaski: "At Tabaski, the family shares the sheep with neighbours and people in need. Everyone says “Dewenati!”: see you next year!",
+      korite: "At Korité, people celebrate the end of Ramadan. Children visit neighbours to say “Baal ma!” (forgive me) and get a little gift.",
+      ndewenal: "Ndewenal is the little coins grown-ups give children on festival day. Kids count them proudly!",
+      tajaboon: "On Tamxarit night, children dress up, paint their faces and go from house to house singing: that's tajaboon! They're given rice or coins.",
+      ngente: "At the ngénte, a week after the birth, the baby's name is announced. Family and neighbours celebrate!",
+      mbubb: "For celebrations, the whole family wears its finest boubous, in shiny bazin or colourful wax, sewn by the neighbourhood tailor.",
+      fanal: "In Saint-Louis at Christmas, people parade big fanals: lanterns shaped like boats or houses, through the lit-up streets.",
+      share: "In Senegal, festivals are shared with neighbours of every faith: at Easter people give ngalax, and at Tabaski they share the meat."
+    },
+    it: {
+      sabar: "Il sabar si suona con una mano e una bacchetta. Quando i tamburi risuonano, tutti vengono a ballare nel géew, il cerchio di danza!",
+      tama: "Il tama si stringe sotto il braccio: premendo le corde, il musicista lo fa «parlare»!",
+      fecc: "In Senegal si balla a ogni festa. I bambini imparano i passi guardando i grandi!",
+      simb: "Il simb è un ballerino travestito da leone. Fa finta di inseguire i bambini… che gridano e ridono!",
+      lamb: "La lotta (làmb) è lo sport preferito del Senegal. I lottatori entrano nell'arena ballando al ritmo dei tamburi.",
+      tabaski: "A Tabaski la famiglia condivide il montone con i vicini e con chi ha bisogno. Ci si dice «Dewenati!»: all'anno prossimo!",
+      korite: "A Korité si festeggia la fine del Ramadan. I bambini vanno dai vicini a dire «Baal ma!» (perdonami) e ricevono un piccolo regalo.",
+      ndewenal: "Il ndewenal sono le monetine che i grandi regalano ai bambini il giorno della festa. Si contano con orgoglio!",
+      tajaboon: "La sera di Tamxarit i bambini si travestono, si truccano e vanno di casa in casa cantando: è il tajaboon! Ricevono riso o monetine.",
+      ngente: "Al ngénte, una settimana dopo la nascita, si annuncia il nome del bebè. Famiglia e vicini fanno festa!",
+      mbubb: "Per le feste tutta la famiglia indossa i boubou più belli, in bazin lucido o in wax colorato, cuciti dal sarto del quartiere.",
+      fanal: "A Saint-Louis, a Natale, si portano in giro grandi fanals: lanterne a forma di barche o di case, per le strade illuminate.",
+      share: "In Senegal le feste si condividono con i vicini di ogni religione: a Pasqua si regala il ngalax, a Tabaski si condivide la carne."
+    },
+    es: {
+      sabar: "El sabar se toca con una mano y un palito. ¡Cuando suenan los tambores, todos vienen a bailar al géew, el círculo de baile!",
+      tama: "El tama se aprieta bajo el brazo: ¡al apretar sus cuerdas, el músico lo hace «hablar»!",
+      fecc: "En Senegal se baila en todas las fiestas. ¡Los niños aprenden los pasos mirando a los mayores!",
+      simb: "El simb es un bailarín disfrazado de león. Hace como que persigue a los niños… ¡que gritan y se ríen!",
+      lamb: "La lucha (làmb) es el deporte favorito de Senegal. Los luchadores entran en la arena bailando al son de los tambores.",
+      tabaski: "En Tabaski, la familia comparte el cordero con los vecinos y con quien lo necesita. Todos se dicen «¡Dewenati!»: ¡hasta el año que viene!",
+      korite: "En Korité se celebra el fin del Ramadán. Los niños visitan a los vecinos para decir «¡Baal ma!» (perdóname) y reciben un regalito.",
+      ndewenal: "El ndewenal son las moneditas que los mayores regalan a los niños el día de la fiesta. ¡Se cuentan con orgullo!",
+      tajaboon: "La noche de Tamxarit, los niños se disfrazan, se pintan la cara y van de casa en casa cantando: ¡es el tajaboon! Les dan arroz o monedas.",
+      ngente: "En el ngénte, una semana después del nacimiento, se anuncia el nombre del bebé. ¡La familia y los vecinos lo celebran!",
+      mbubb: "En las fiestas, toda la familia se pone sus bubús más bonitos, de bazin brillante o de wax de colores, cosidos por el sastre del barrio.",
+      fanal: "En Saint-Louis, en Navidad, se pasean grandes fanals: faroles con forma de barcos o de casas, por las calles iluminadas.",
+      share: "En Senegal, las fiestas se comparten con los vecinos de cualquier religión: en Pascua se regala ngalax y en Tabaski se comparte la carne."
+    },
+    pt: {
+      sabar: "O sabar toca-se com uma mão e uma baqueta. Quando os tambores soam, todos vêm dançar no géew, o círculo de dança!",
+      tama: "O tama aperta-se debaixo do braço: ao apertar as cordas, o músico fá-lo «falar»!",
+      fecc: "No Senegal dança-se em todas as festas. As crianças aprendem os passos a ver os mais velhos!",
+      simb: "O simb é um dançarino mascarado de leão. Finge que persegue as crianças… que gritam e riem!",
+      lamb: "A luta (làmb) é o desporto preferido do Senegal. Os lutadores entram na arena a dançar ao som dos tambores.",
+      tabaski: "Na Tabaski, a família partilha o carneiro com os vizinhos e com quem precisa. Diz-se «Dewenati!»: até para o ano!",
+      korite: "Na Korité celebra-se o fim do Ramadão. As crianças visitam os vizinhos para dizer «Baal ma!» (perdoa-me) e recebem um presentinho.",
+      ndewenal: "O ndewenal são as moedinhas que os mais velhos dão às crianças no dia da festa. Contam-se com orgulho!",
+      tajaboon: "Na noite de Tamxarit, as crianças mascaram-se, pintam a cara e vão de casa em casa a cantar: é o tajaboon! Recebem arroz ou moedas.",
+      ngente: "No ngénte, uma semana depois do nascimento, anuncia-se o nome do bebé. A família e os vizinhos fazem a festa!",
+      mbubb: "Nas festas, toda a família veste os bubus mais bonitos, de bazin brilhante ou de wax colorido, cosidos pelo alfaiate do bairro.",
+      fanal: "Em Saint-Louis, no Natal, passeiam-se grandes fanais: lanternas em forma de barcos ou de casas, pelas ruas iluminadas.",
+      share: "No Senegal, as festas partilham-se com os vizinhos de todas as religiões: na Páscoa oferece-se ngalax e na Tabaski partilha-se a carne."
+    }
+  };
+  Object.keys(XEW_FACTS).forEach(l => Object.assign(FACTS[l], XEW_FACTS[l]));
+  const XEW_T = {
+    fr: { findMode: "Trouve", xewHint: "Touche un objet de la fête pour découvrir son nom en wolof !", listenThenPlay: "Écoute les tambours… puis joue la même chose !", yourTurn: "À toi !", level: n => "Niveau " + n, rhythmDone: "Bravo ! Tu joues comme un vrai gewël (griot) !", xewRow: "Mes fêtes", allXew: "Bravo ! Tu connais toutes les fêtes du Sénégal !" },
+    en: { findMode: "Find", xewHint: "Tap something at the party to discover its name in Wolof!", listenThenPlay: "Listen to the drums… then play the same!", yourTurn: "Your turn!", level: n => "Level " + n, rhythmDone: "Well done! You play like a real gewël (griot)!", xewRow: "My festivals", allXew: "Well done! You know all of Senegal's festivals!" },
+    it: { findMode: "Trova", xewHint: "Tocca qualcosa della festa per scoprire il suo nome in wolof!", listenThenPlay: "Ascolta i tamburi… poi suona la stessa cosa!", yourTurn: "Tocca a te!", level: n => "Livello " + n, rhythmDone: "Bravo! Suoni come un vero gewël (griot)!", xewRow: "Le mie feste", allXew: "Bravo! Conosci tutte le feste del Senegal!" },
+    es: { findMode: "Busca", xewHint: "¡Toca algo de la fiesta para descubrir su nombre en wolof!", listenThenPlay: "¡Escucha los tambores… y luego toca lo mismo!", yourTurn: "¡Te toca!", level: n => "Nivel " + n, rhythmDone: "¡Bravo! ¡Tocas como un auténtico gewël (griot)!", xewRow: "Mis fiestas", allXew: "¡Bravo! ¡Conoces todas las fiestas de Senegal!" },
+    pt: { findMode: "Encontra", xewHint: "Toca numa coisa da festa para descobrires o nome em wolof!", listenThenPlay: "Ouve os tambores… e depois toca o mesmo!", yourTurn: "É a tua vez!", level: n => "Nível " + n, rhythmDone: "Boa! Tocas como um verdadeiro gewël (griot)!", xewRow: "As minhas festas", allXew: "Boa! Conheces todas as festas do Senegal!" }
+  };
   const seenWords = new Set();
-  const ALLWORDS = [...ROUNDS.map(r => ({ ...r, pic: r.good })), ...FAMILY, ...PROPS, ...NUMS, ...COLS, ...FOODS].filter(w => !seenWords.has(w.wo) && seenWords.add(w.wo));
+  const ALLWORDS = [...ROUNDS.map(r => ({ ...r, pic: r.good })), ...FAMILY, ...PROPS, ...NUMS, ...COLS, ...FOODS, ...XEW].filter(w => !seenWords.has(w.wo) && seenWords.add(w.wo));
   const T = {
     fr: {
       parentsLong: "Espace parents", parentsShort: "Parents", bubble: "Je suis Golo. Touche-moi !", title: "Joue et parle <em>wolof</em> !",
@@ -1332,7 +1483,7 @@ footer .wrap { padding-block: 22px; display: flex; gap: 12px; flex-wrap: wrap; j
       switchKid: "Mudar de criança", openPs: "Abrir a área dos pais", saved: "Guardado!"
     }
   };
-  Object.keys(PS).forEach(l => Object.assign(T[l], PS[l], ISLE_T[l], LIM_T[l], LEKK_T[l]));
+  Object.keys(PS).forEach(l => Object.assign(T[l], PS[l], ISLE_T[l], LIM_T[l], LEKK_T[l], XEW_T[l]));
 
   /* ---------- État (gardé sur cet appareil) ---------- */
   const store = {
@@ -1401,7 +1552,7 @@ footer .wrap { padding-block: 22px; display: flex; gap: 12px; flex-wrap: wrap; j
     renderKidUI();
   }
   function renderIslands() {
-    $("islands").innerHTML = THEMES.map((th, i) => { const learned = th.id === "njaboot" ? Math.round((kid().fam || []).length / FAMILY.length * 5) : th.id === "lim" ? Math.round((kid().lim || []).length / (NUMS.length + COLS.length) * 5) : th.id === "lekk" ? Math.round((kid().lekk || []).length / FOODS.length * 5) : Math.min(5, stars); return `
+    $("islands").innerHTML = THEMES.map((th, i) => { const learned = th.id === "njaboot" ? Math.round((kid().fam || []).length / FAMILY.length * 5) : th.id === "lim" ? Math.round((kid().lim || []).length / (NUMS.length + COLS.length) * 5) : th.id === "lekk" ? Math.round((kid().lekk || []).length / FOODS.length * 5) : th.id === "xew" ? Math.round((kid().xew || []).length / XEW.length * 5) : Math.min(5, stars); return `
       <button class="island" style="--c:${th.c}" data-island="${i}">
         <span class="lock ${th.open ? "open" : ""} ${th.premium ? "premium" : ""}">${th.open ? (th.premium ? "⭐ " + t().premium : t().open) : t().soon}</span>
         <span class="pic" aria-hidden="true">${th.pic}</span>
@@ -1446,7 +1597,7 @@ footer .wrap { padding-block: 22px; display: flex; gap: 12px; flex-wrap: wrap; j
     $("psClose").setAttribute("aria-label", t().close);
     if (gateAB) $("gateQ").textContent = t().gateQ(gateAB[0], gateAB[1]);
     if (!$("ps").hidden && !$("psMain").hidden) renderPs();
-    refreshIsleLang(); refreshLimLang(); refreshLekkLang();
+    refreshIsleLang(); refreshLimLang(); refreshLekkLang(); refreshXewLang();
   }
   function applySound() {
     $("soundWaves").style.display = sound ? "" : "none";
@@ -1517,6 +1668,7 @@ footer .wrap { padding-block: 22px; display: flex; gap: 12px; flex-wrap: wrap; j
     else if (th.id === "njaboot") openIsle();
     else if (th.id === "lim") openLim();
     else if (th.id === "lekk") openLekk();
+    else if (th.id === "xew") openXew();
     else if (th.open) { document.querySelector("#quizTitle").scrollIntoView({ behavior: "smooth" }); }
     else toast(t().soonToast);
   });
@@ -1558,6 +1710,7 @@ footer .wrap { padding-block: 22px; display: flex; gap: 12px; flex-wrap: wrap; j
     $("isleAv").textContent = kid().avatar; $("isleStars").textContent = stars;
     $("limAv").textContent = kid().avatar; $("limStars").textContent = stars;
     $("lekkAv").textContent = kid().avatar; $("lekkStars").textContent = stars;
+    $("xewAv").textContent = kid().avatar; $("xewStars").textContent = stars;
     $("starsPill").setAttribute("aria-label", `${kidName(kid())}, ${stars} ${t().statStars}. ${t().switchKid}`);
     kidMenu.innerHTML = kids.map(k => `<li><button role="menuitemradio" aria-checked="${k.id === kid().id}" data-kid="${k.id}"><span class="code emo">${k.avatar}</span>${esc(kidName(k))}</button></li>`).join("")
       + (kids.length < 3 ? `<li><button role="menuitem" data-kid="add"><span class="code">+</span>${t().addKid}</button></li>` : "");
@@ -1760,6 +1913,7 @@ footer .wrap { padding-block: 22px; display: flex; gap: 12px; flex-wrap: wrap; j
     else if (!$("isle").hidden && $("pause").hidden) closeIsle();
     else if (!$("lim").hidden && $("pause").hidden) closeLim();
     else if (!$("lekk").hidden && $("pause").hidden) closeLekk();
+    else if (!$("xew").hidden && $("pause").hidden) closeXew();
   });
 
 
@@ -2187,6 +2341,180 @@ footer .wrap { padding-block: 22px; display: flex; gap: 12px; flex-wrap: wrap; j
     if ($("potfill")) $("potfill").innerHTML = pf;
     if (lekkMode === "cook") { renderIngGrid(); renderCookCard(); }
     else if (lekkShown) showFood(lekkShown); else lekkHint();
+  }
+
+
+  /* ---------- Île Xew ---------- */
+  let xewMode = "explore", xewTarget = null, xewLock = false, xewShown = null, xewFocus = null;
+  let seq = [], seqPos = 0, rLevel = 2, rBusy = false, rTimers = [];
+  function nightSVG() {
+    let stars = "", lights = "", houses = "";
+    [[60, 40], [140, 90], [230, 30], [310, 70], [420, 24], [480, 96], [560, 50], [650, 30], [720, 86], [800, 40], [940, 120], [30, 130], [380, 120]].forEach(([x, y], i) => stars += `<circle cx="${x}" cy="${y}" r="${i % 3 ? 2 : 3}" fill="#fff6d6"/>`);
+    const cols = ["#ffd23f", "#ff6b8a", "#7cf0b0", "#7cc4ef", "#ffb36b"];
+    for (let i = 0; i < 21; i++) { const x = i * 50 + 5, y = 150 + Math.sin(i / 20 * Math.PI) * 34; lights += `<circle cx="${x}" cy="${y}" r="16" fill="${cols[i % 5]}" opacity=".25"/><circle cx="${x}" cy="${y}" r="7" fill="${cols[i % 5]}"/>`; }
+    [[0, 250, 150, 100], [170, 270, 120, 80], [690, 262, 130, 88], [840, 244, 170, 106]].forEach(([x, y, w, h]) => houses += `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="#2a2560"/><rect x="${x + w / 2 - 12}" y="${y + h - 44}" width="24" height="44" rx="12" fill="#ffcf6b" opacity=".75"/>`);
+    return `<svg class="court-bg" viewBox="0 0 1000 560" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+      <defs>
+        <linearGradient id="xewSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1d1b4a"/><stop offset="1" stop-color="#4a3b8c"/></linearGradient>
+        <radialGradient id="xewGlow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ffd27a" stop-opacity=".55"/><stop offset="1" stop-color="#ffd27a" stop-opacity="0"/></radialGradient>
+      </defs>
+      <rect width="1000" height="560" fill="url(#xewSky)"/>
+      ${stars}
+      <path d="M0 150Q500 218 1000 150" stroke="#14123a" stroke-width="2" fill="none"/>
+      ${lights}
+      <g fill="#1a1745"><rect x="452" y="150" width="96" height="200" rx="30"/><circle cx="500" cy="140" r="110"/><circle cx="400" cy="190" r="70"/><circle cx="600" cy="190" r="70"/></g>
+      ${houses}
+      <rect x="0" y="340" width="1000" height="220" fill="#d9ad6e"/>
+      <ellipse cx="500" cy="470" rx="520" ry="150" fill="url(#xewGlow)"/>
+      <ellipse cx="500" cy="500" rx="340" ry="56" fill="#e8c287" stroke="#fff3d6" stroke-width="5" stroke-dasharray="14 12"/>
+    </svg>`;
+  }
+  $("xewCourt").insertAdjacentHTML("afterbegin", nightSVG());
+  const XI = id => XEW.find(x => x.id === id);
+  function renderXewItems() {
+    $("xew").classList.toggle("finding", xewMode === "find");
+    $("xew").classList.toggle("drumming", xewMode === "rhythm");
+    document.querySelectorAll("[data-xmode]").forEach(b => { const on = b.dataset.xmode === xewMode; b.classList.toggle("on", on); b.setAttribute("aria-pressed", String(on)); });
+    $("xewItems").innerHTML = XEW.map(x => `<button class="food" data-x="${x.id}" style="left:${x.x}%;bottom:${x.y}%" aria-label="${xewMode === "find" ? "" : x.wo + ", "}${x[lang]}" ${xewMode === "rhythm" ? 'tabindex="-1"' : ""}><span class="em" aria-hidden="true">${x.pic}</span><span class="name" aria-hidden="true">${x.wo}</span></button>`).join("");
+    $("drumPad").hidden = xewMode !== "rhythm";
+  }
+  function renderXewRow() {
+    const found = kid().xew || [];
+    $("xewRow").innerHTML = `<h3>${t().xewRow} <small>${found.length} / ${XEW.length}</small></h3>
+      <div class="fam-dots">${XEW.map(x => { const on = found.includes(x.id); return `<span class="fam-dot ${on ? "on" : ""}" title="${on ? x.wo + " · " + x[lang] : "?"}"><span aria-hidden="true">${x.pic}</span>${on ? "<i>✓</i>" : ""}</span>`; }).join("")}</div>`;
+  }
+  function markXew(id) {
+    const k = kid(); k.xew = k.xew || [];
+    if (k.xew.includes(id)) return;
+    k.xew.push(id); saveKids(); renderXewRow();
+    if (k.xew.length === XEW.length) setTimeout(() => { toast("🎉 " + t().allXew); confetti(); sfx.win(); }, 700);
+  }
+  const xewFact = key => { const f = FACTS[lang][key]; return f ? `<p class="fact"><b>💡 ${t().didYouKnow}</b>${f}</p>` : ""; };
+  function xewHint() { xewShown = null; $("xewCard").innerHTML = `<p class="isle-hint">👆 ${t().xewHint}</p>${xewFact("share")}`; }
+  function showXew(x) {
+    xewShown = x;
+    $("xewCard").innerHTML = `<div class="isle-word"><span class="isle-pic" aria-hidden="true">${x.pic}</span><span class="isle-txt"><b>${x.wo}</b><span>${x[lang]}</span></span><button class="say-btn" data-xsay aria-label="${t().listen}">${SPEAKER}</button></div>${xewFact(x.id)}`;
+  }
+  function renderXewFind() {
+    $("xewCard").innerHTML = `<div class="isle-word"><span class="isle-txt"><small>${t().find}</small><b>${xewTarget.wo}</b></span><button class="say-btn" data-xsay aria-label="${t().listen}">${SPEAKER}</button></div><p class="quiz-msg" id="xewMsg" aria-live="polite"></p>`;
+  }
+  function nextXewRound(speak) {
+    let x; do { x = XEW[rnd(XEW.length)]; } while (xewTarget && x.id === xewTarget.id);
+    xewTarget = x; xewLock = false;
+    document.querySelectorAll("#xewItems .good").forEach(b => b.classList.remove("good"));
+    renderXewFind();
+    if (speak) say(t().sayQuiz(x));
+  }
+  /* --- Le jeu du sabar : écoute le rythme, puis rejoue-le --- */
+  function drumSound(f) {
+    if (!sound) return;
+    try {
+      ac = ac || new (window.AudioContext || window.webkitAudioContext)();
+      const o = ac.createOscillator(), g = ac.createGain(), s = ac.currentTime;
+      o.type = "sine"; o.frequency.setValueAtTime(f * 1.7, s); o.frequency.exponentialRampToValueAtTime(f * .6, s + .18);
+      g.gain.setValueAtTime(.0001, s); g.gain.exponentialRampToValueAtTime(.7, s + .01); g.gain.exponentialRampToValueAtTime(.0001, s + .38);
+      o.connect(g).connect(ac.destination); o.start(s); o.stop(s + .42);
+    } catch (e) {}
+  }
+  function renderDrums() {
+    $("drumPad").innerHTML = DRUMS.map((d, i) => `<button class="drum" data-drum="${i}" style="--d:${d.c}" aria-label="${d.wo}"><span aria-hidden="true">🥁</span>${d.wo}</button>`).join("");
+  }
+  function lightDrum(i) {
+    const b = $("drumPad").querySelector(`[data-drum="${i}"]`); if (!b) return;
+    drumSound(DRUMS[i].f); b.classList.add("lit"); setTimeout(() => b.classList.remove("lit"), 320);
+  }
+  function clearRhythm() { rTimers.forEach(clearTimeout); rTimers = []; rBusy = false; }
+  function renderRhythmCard(state) {
+    const L = t();
+    $("xewCard").innerHTML = `<div class="isle-word"><span class="isle-pic" aria-hidden="true">🥁</span><span class="isle-txt"><small>${L.level(rLevel)}</small><b>${state}</b></span><button class="say-btn" data-xreplay aria-label="${L.listen}">${SPEAKER}</button></div>
+      <p class="muted" style="margin:10px 0 0">${L.listenThenPlay}</p>
+      <div class="steps">${seq.map((_, i) => `<span class="rdot ${i < seqPos ? "on" : ""}"></span>`).join("")}</div>
+      <p class="quiz-msg" id="xewMsg" aria-live="polite"></p>`;
+  }
+  function playSeq() {
+    clearRhythm(); rBusy = true; seqPos = 0; renderRhythmCard("👂 …");
+    $("drumPad").querySelectorAll(".drum").forEach(b => b.disabled = true);
+    seq.forEach((d, i) => rTimers.push(setTimeout(() => lightDrum(d), 500 + i * 650)));
+    rTimers.push(setTimeout(() => {
+      rBusy = false; $("drumPad").querySelectorAll(".drum").forEach(b => b.disabled = false);
+      renderRhythmCard(t().yourTurn);
+    }, 500 + seq.length * 650));
+  }
+  function newSeq() { seq = Array.from({ length: rLevel }, () => rnd(DRUMS.length)); }
+  function startRhythm() { rLevel = 2; newSeq(); renderDrums(); playSeq(); }
+  function setXewMode(mode) {
+    clearRhythm(); xewMode = mode; xewTarget = null; renderXewItems();
+    if (mode === "explore") { xewHint(); say(t().xewHint); }
+    else if (mode === "find") nextXewRound(true);
+    else { say(t().listenThenPlay); rTimers.push(setTimeout(startRhythm, 300)); renderDrums(); seq = []; renderRhythmCard("👂 …"); if (innerWidth <= 720) $("xewModes").scrollIntoView({ block: "start", behavior: "smooth" }); }
+  }
+  function openXew() {
+    xewFocus = document.activeElement;
+    $("xew").hidden = false; document.body.style.overflow = "hidden"; bg().forEach(el => el.inert = true);
+    $("xewSub").textContent = THEMES[4][lang];
+    clearRhythm(); xewMode = "explore"; renderXewItems(); renderXewRow(); xewHint(); renderKidUI();
+    $("xew").querySelector(".isle-body").scrollTop = 0;
+    $("xewBack").focus();
+    setTimeout(() => say(t().xewHint), 300);
+  }
+  function closeXew() {
+    clearRhythm();
+    $("xew").hidden = true; document.body.style.overflow = ""; bg().forEach(el => el.inert = false);
+    if ("speechSynthesis" in window) speechSynthesis.cancel();
+    renderIslands();
+    if (xewFocus && xewFocus.focus) xewFocus.focus();
+  }
+  $("xewBack").addEventListener("click", () => { sfx.pop(); closeXew(); });
+  $("xewModes").addEventListener("click", e => {
+    const b = e.target.closest("[data-xmode]"); if (!b || b.dataset.xmode === xewMode) return;
+    sfx.pop(); setXewMode(b.dataset.xmode);
+  });
+  $("xewItems").addEventListener("click", e => {
+    const b = e.target.closest(".food"); if (!b) return;
+    const x = XI(b.dataset.x);
+    if (xewMode === "explore") { hop(b); sfx.pop(); showXew(x); say(x.wo + ". " + x[lang]); markXew(x.id); return; }
+    if (xewMode !== "find" || xewLock) return;
+    if (x.id === xewTarget.id) {
+      xewLock = true; hop(b); b.classList.add("good"); markXew(x.id);
+      stars++; const k = kid(); k.stars = stars; k.words[x.wo] = (k.words[x.wo] || 0) + 1; saveKids(); renderStars(true);
+      const msg = t().bravo[rnd(t().bravo.length)];
+      $("xewMsg").textContent = msg; sfx.win(); say(msg); confetti();
+      setTimeout(() => { if (xewMode === "find" && !$("xew").hidden) nextXewRound(true); }, 1700);
+    } else { hop(b, "bad"); $("xewMsg").textContent = t().retry; sfx.oops(); }
+  });
+  $("drumPad").addEventListener("click", e => {
+    const b = e.target.closest("[data-drum]"); if (!b || rBusy || !seq.length) return;
+    const i = +b.dataset.drum; lightDrum(i);
+    if (i === seq[seqPos]) {
+      seqPos++;
+      document.querySelectorAll("#xewCard .rdot").forEach((d, j) => d.classList.toggle("on", j < seqPos));
+      if (seqPos === seq.length) {
+        rBusy = true;
+        stars++; const k = kid(); k.stars = stars; saveKids(); renderStars(true);
+        rTimers.push(setTimeout(() => { sfx.win(); confetti(); const m = $("xewMsg"); if (m) m.textContent = t().bravo[rnd(t().bravo.length)]; }, 350));
+        rLevel++;
+        if (rLevel > 6) { rLevel = 2; rTimers.push(setTimeout(() => { toast("🥁 " + t().rhythmDone); say(t().rhythmDone); }, 600)); }
+        rTimers.push(setTimeout(() => { if (xewMode === "rhythm" && !$("xew").hidden) { newSeq(); playSeq(); } }, 2000));
+      }
+    } else {
+      rBusy = true; sfx.oops(); const m = $("xewMsg"); if (m) m.textContent = t().retry;
+      rTimers.push(setTimeout(() => { if (xewMode === "rhythm" && !$("xew").hidden) playSeq(); }, 1100));
+    }
+  });
+  $("xewCard").addEventListener("click", e => {
+    if (e.target.closest("[data-xreplay]")) { if (!rBusy && seq.length) playSeq(); return; }
+    if (!e.target.closest("[data-xsay]")) return;
+    if (xewMode === "find" && xewTarget) say(t().sayQuiz(xewTarget));
+    else if (xewShown) say(xewShown.wo + ". " + xewShown[lang]);
+  });
+  function refreshXewLang() {
+    $("xewSub").textContent = THEMES[4][lang];
+    $("xewBack").setAttribute("aria-label", t().back);
+    if ($("xew").hidden) return;
+    renderXewItems(); renderXewRow();
+    if (xewMode === "find") renderXewFind();
+    else if (xewMode === "rhythm") renderRhythmCard(rBusy ? "👂 …" : t().yourTurn);
+    else if (xewShown) showXew(xewShown); else xewHint();
   }
 
   applyLang(); applySound(); renderStars(false); checkLimit();
