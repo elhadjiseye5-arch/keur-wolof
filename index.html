@@ -422,6 +422,62 @@ footer .wrap { padding-block: 22px; display: flex; gap: 12px; flex-wrap: wrap; j
   .isle-pic { width: 64px; height: 64px; font-size: 40px; }
 }
 
+/* ---------- Île Lim ak melo : la plage-marché de Soumbédioune ---------- */
+.lim-top { background: var(--sea); box-shadow: inset 0 -6px 0 #137285; }
+.lim-court { height: clamp(390px, 62vh, 600px); }
+.modes.three { grid-template-columns: repeat(3, 1fr); }
+.boat {
+  --bw: clamp(54px, 13vw, 140px);
+  position: absolute; transform: translateX(-50%); width: var(--bw);
+  display: flex; flex-direction: column; align-items: center; border-radius: 16px;
+}
+.boat svg { width: 100%; height: auto; display: block; filter: drop-shadow(0 4px 0 rgba(30, 42, 74, .22)); transition: transform .15s; }
+.boat:hover svg { transform: rotate(-4deg); }
+.boat .name, .member .name { margin-top: 2px; }
+.boat .name {
+  background: var(--white); border-radius: 999px; padding: 1px 8px;
+  font-family: var(--font-display); font-weight: 800; font-size: clamp(.75rem, 1.6vw, 1.05rem);
+  box-shadow: 0 3px 0 rgba(30, 42, 74, .18); white-space: nowrap;
+}
+.boat.hop { animation: mhop .6s; }
+.boat.bad { animation: mshake .4s; }
+.lim.playing .boat .name { visibility: hidden; }
+.lim.playing .boat.good .name { visibility: visible; background: var(--sun); }
+.lim.counting .boat { pointer-events: none; opacity: .6; }
+.stall {
+  position: absolute; left: 50%; bottom: 3%; transform: translateX(-50%);
+  width: min(560px, 88%); min-height: 31%;
+  background: repeating-linear-gradient(90deg, #f25f7a 0 18px, #ffc93c 18px 36px, #2e9c6a 36px 54px) top / 100% 14px no-repeat, #c98b4e;
+  border-radius: 18px 18px 8px 8px; box-shadow: 0 8px 0 #8a5a2b;
+  padding: 24px 12px 12px; display: flex; flex-wrap: wrap; justify-content: center; align-content: center; gap: 2px 8px;
+}
+.stall span { font-size: clamp(36px, 7.5vw, 54px); line-height: 1.1; animation: popin .35s backwards; }
+@keyframes popin { from { transform: scale(0); } }
+.num-strip { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; }
+.num-btn, .answers button {
+  background: var(--white); border-radius: 18px; padding: 8px 4px; box-shadow: var(--shadow);
+  display: flex; flex-direction: column; align-items: center; transition: transform .12s;
+}
+.num-btn b, .answers b { font-family: var(--font-display); font-size: 1.9rem; line-height: 1; }
+.num-btn small, .answers small { font-weight: 800; font-size: .8rem; color: var(--ink-soft); }
+.num-btn.on { background: var(--sun); }
+.answers { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 12px; }
+.answers b { font-size: 2.6rem; }
+.answers button.good { background: var(--baobab); color: var(--white); }
+.answers button.good small { color: var(--white); }
+.answers button.bad { animation: shake .4s; background: #ffd9e0; }
+.num-pic { background: var(--sun); font-family: var(--font-display); font-weight: 800; font-size: 3rem; color: var(--ink); }
+.swatch-pic { box-shadow: inset 0 0 0 4px rgba(30, 42, 74, .18); }
+.fam-dot b { font-family: var(--font-display); font-size: 1.4rem; }
+.fam-dot .sw { width: 30px; height: 30px; border-radius: 50%; box-shadow: inset 0 0 0 2px rgba(30, 42, 74, .25); }
+@media (max-width: 480px) {
+  .lim-court { height: 430px; }
+  .stall { width: 92%; min-height: 34%; }
+  .num-strip { gap: 6px; }
+  .num-btn b { font-size: 1.5rem; }
+  .num-btn small { font-size: .68rem; }
+}
+
 @media (max-width: 720px) {
   .hero-copy { position: static; }
   .hero-copy .wrap { padding-block: 18px 26px; }
@@ -664,6 +720,32 @@ footer .wrap { padding-block: 22px; display: flex; gap: 12px; flex-wrap: wrap; j
   </div>
 </footer>
 
+<div class="isle lim" id="lim" role="dialog" aria-modal="true" aria-labelledby="limTitle" hidden>
+  <div class="isle-top lim-top">
+    <button class="icon-btn" id="limBack" aria-label="Retour">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="#1e2a4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+    <h2 id="limTitle">Lim ak melo <small id="limSub">Nombres et couleurs</small></h2>
+    <div class="stars-pill"><span class="kid-av-sm" id="limAv" aria-hidden="true">🐒</span><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#ffc93c" stroke="#1e2a4a" stroke-width="1.5" stroke-linejoin="round" d="M12 2.5l2.9 6 6.6.8-4.9 4.6 1.3 6.6L12 17.3 6.1 20.5l1.3-6.6L2.5 9.3l6.6-.8z"/></svg><span id="limStars">0</span></div>
+  </div>
+  <div class="isle-body">
+    <div class="court lim-court" id="limCourt">
+      <div class="members" id="boats"></div>
+      <div class="stall" id="stall" role="img"></div>
+    </div>
+    <div class="wrap isle-panel">
+      <div class="modes three" id="limModes">
+        <button class="mode on" data-lmode="explore" aria-pressed="true">👀 <span data-i18n="explore">Découvre</span></button>
+        <button class="mode" data-lmode="count" aria-pressed="false">🔢 <span data-i18n="countMode">Compte</span></button>
+        <button class="mode" data-lmode="color" aria-pressed="false">🎨 <span data-i18n="colorMode">Couleurs</span></button>
+      </div>
+      <div class="isle-card" id="limCard"></div>
+      <div class="num-strip" id="numStrip"></div>
+      <div class="family-row" id="limRow"></div>
+    </div>
+  </div>
+</div>
+
 <div class="isle" id="isle" role="dialog" aria-modal="true" aria-labelledby="isleTitle" hidden>
   <div class="isle-top">
     <button class="icon-btn" id="isleBack" aria-label="Retour">
@@ -731,7 +813,7 @@ footer .wrap { padding-block: 22px; display: flex; gap: 12px; flex-wrap: wrap; j
   const THEMES = [
     { id: "nuyoo", fr: "Bonjour !", en: "Hello!", it: "Ciao!", es: "¡Hola!", pt: "Olá!", wo: "Nuyoo", pic: "👋", c: "#2e9c6a", open: true },
     { id: "njaboot", fr: "La famille", en: "Family", it: "La famiglia", es: "La familia", pt: "A família", wo: "Njaboot", pic: "👨‍👩‍👧", c: "#f25f7a", open: true, premium: true },
-    { id: "lim", fr: "Nombres et couleurs", en: "Numbers & colours", it: "Numeri e colori", es: "Números y colores", pt: "Números e cores", wo: "Lim ak melo", pic: "🔢", c: "#1b8fa6" },
+    { id: "lim", fr: "Nombres et couleurs", en: "Numbers & colours", it: "Numeri e colori", es: "Números y colores", pt: "Números e cores", wo: "Lim ak melo", pic: "🔢", c: "#1b8fa6", open: true, premium: true },
     { id: "lekk", fr: "À table", en: "Food & home", it: "A tavola", es: "A la mesa", pt: "À mesa", wo: "Lekk", pic: "🍲", c: "#e58a2e" },
     { id: "xew", fr: "Fêtes au Sénégal", en: "Festivals", it: "Feste in Senegal", es: "Fiestas en Senegal", pt: "Festas no Senegal", wo: "Xew", pic: "🐑", c: "#6a59c9" }
   ];
@@ -844,8 +926,46 @@ footer .wrap { padding-block: 22px; display: flex; gap: 12px; flex-wrap: wrap; j
     es: { back: "Volver", explore: "Descubre", playMode: "Juega", exploreHint: "¡Toca a alguien para descubrir su nombre en wolof!", didYouKnow: "¿Sabías que…?", allFound: "¡Bravo! ¡Conoces a toda la familia!", premium: "Premium", familyTitle: "Mi familia" },
     pt: { back: "Voltar", explore: "Descobre", playMode: "Joga", exploreHint: "Toca numa pessoa para descobrires o nome dela em wolof!", didYouKnow: "Sabias que…?", allFound: "Boa! Conheces a família toda!", premium: "Premium", familyTitle: "A minha família" }
   };
+  /* Île Lim ak melo : compter au marché et reconnaître les couleurs des pirogues (mots à faire valider par un enseignant de wolof) */
+  const NUMS = [
+    { n: 1, wo: "Benn", pic: "1️⃣", fr: "un", en: "one", it: "uno", es: "uno", pt: "um" },
+    { n: 2, wo: "Ñaar", pic: "2️⃣", fr: "deux", en: "two", it: "due", es: "dos", pt: "dois" },
+    { n: 3, wo: "Ñett", pic: "3️⃣", fr: "trois", en: "three", it: "tre", es: "tres", pt: "três" },
+    { n: 4, wo: "Ñeent", pic: "4️⃣", fr: "quatre", en: "four", it: "quattro", es: "cuatro", pt: "quatro" },
+    { n: 5, wo: "Juróom", pic: "5️⃣", fr: "cinq", en: "five", it: "cinque", es: "cinco", pt: "cinco" },
+    { n: 6, wo: "Juróom benn", pic: "6️⃣", fr: "six", en: "six", it: "sei", es: "seis", pt: "seis" },
+    { n: 7, wo: "Juróom ñaar", pic: "7️⃣", fr: "sept", en: "seven", it: "sette", es: "siete", pt: "sete" },
+    { n: 8, wo: "Juróom ñett", pic: "8️⃣", fr: "huit", en: "eight", it: "otto", es: "ocho", pt: "oito" },
+    { n: 9, wo: "Juróom ñeent", pic: "9️⃣", fr: "neuf", en: "nine", it: "nove", es: "nueve", pt: "nove" },
+    { n: 10, wo: "Fukk", pic: "🔟", fr: "dix", en: "ten", it: "dieci", es: "diez", pt: "dez" }
+  ];
+  NUMS.forEach(x => { x.id = "n" + x.n; x.fact = x.n === 5 ? "five" : x.n === 10 ? "fukk" : x.n > 5 ? "juroom" : null; });
+  const COLS = [
+    { id: "xonq", wo: "Xonq", pic: "🔴", c: "#e31b23", c2: "#ffd23f", x: 9, fact: "flag", fr: "rouge", en: "red", it: "rosso", es: "rojo", pt: "vermelho" },
+    { id: "mboq", wo: "Mboq", pic: "🟡", c: "#fdd835", c2: "#e31b23", x: 25, fact: "flag", fr: "jaune", en: "yellow", it: "giallo", es: "amarillo", pt: "amarelo" },
+    { id: "wert", wo: "Wert", pic: "🟢", c: "#1f9d55", c2: "#fdd835", x: 41, fact: "flag", fr: "vert", en: "green", it: "verde", es: "verde", pt: "verde" },
+    { id: "bulo", wo: "Bulo", pic: "🔵", c: "#1e6fd9", c2: "#ffffff", x: 59, fact: "pirogue", fr: "bleu", en: "blue", it: "blu", es: "azul", pt: "azul" },
+    { id: "weex", wo: "Weex", pic: "⚪", c: "#ffffff", c2: "#1e6fd9", x: 75, fact: "pirogue", fr: "blanc", en: "white", it: "bianco", es: "blanco", pt: "branco" },
+    { id: "nuul", wo: "Ñuul", pic: "⚫", c: "#2b2b2b", c2: "#fdd835", x: 91, fact: "pirogue", fr: "noir", en: "black", it: "nero", es: "negro", pt: "preto" }
+  ];
+  const ITEMS = ["🥭", "🐟", "🥜", "🍌", "🐐", "🥥"];
+  const LIM_FACTS = {
+    fr: { five: "Juróom, c'est 5, comme les 5 doigts de ta main !", juroom: "En wolof, après 5 on continue avec la main : 6 = juróom benn (5 + 1), 7 = juróom ñaar (5 + 2)…", fukk: "Fukk, c'est 10, comme les 10 doigts de tes deux mains !", flag: "Le drapeau du Sénégal est wert (vert), mboq (jaune) et xonq (rouge), avec une étoile verte au milieu.", pirogue: "À Dakar, les pêcheurs peignent leurs pirogues de couleurs vives, avec des motifs et des drapeaux. Chaque pirogue a un nom !" },
+    en: { five: "Juróom is 5, like the 5 fingers on your hand!", juroom: "In Wolof, after 5 you keep counting on the hand: 6 = juróom benn (5 + 1), 7 = juróom ñaar (5 + 2)…", fukk: "Fukk is 10, like the 10 fingers on both your hands!", flag: "Senegal's flag is wert (green), mboq (yellow) and xonq (red), with a green star in the middle.", pirogue: "In Dakar, fishermen paint their pirogues in bright colours, with patterns and flags. Every pirogue has a name!" },
+    it: { five: "Juróom è 5, come le 5 dita della tua mano!", juroom: "In wolof, dopo il 5 si continua con la mano: 6 = juróom benn (5 + 1), 7 = juróom ñaar (5 + 2)…", fukk: "Fukk è 10, come le 10 dita delle tue due mani!", flag: "La bandiera del Senegal è wert (verde), mboq (giallo) e xonq (rosso), con una stella verde al centro.", pirogue: "A Dakar i pescatori dipingono le piroghe con colori vivaci, disegni e bandierine. Ogni piroga ha un nome!" },
+    es: { five: "Juróom es 5, ¡como los 5 dedos de tu mano!", juroom: "En wolof, después del 5 se sigue con la mano: 6 = juróom benn (5 + 1), 7 = juróom ñaar (5 + 2)…", fukk: "Fukk es 10, ¡como los 10 dedos de tus dos manos!", flag: "La bandera de Senegal es wert (verde), mboq (amarillo) y xonq (rojo), con una estrella verde en el centro.", pirogue: "En Dakar, los pescadores pintan sus piraguas de colores vivos, con dibujos y banderas. ¡Cada piragua tiene un nombre!" },
+    pt: { five: "Juróom é 5, como os 5 dedos da tua mão!", juroom: "Em wolof, depois do 5 continua-se com a mão: 6 = juróom benn (5 + 1), 7 = juróom ñaar (5 + 2)…", fukk: "Fukk é 10, como os 10 dedos das tuas duas mãos!", flag: "A bandeira do Senegal é wert (verde), mboq (amarelo) e xonq (vermelho), com uma estrela verde no meio.", pirogue: "Em Dakar, os pescadores pintam as pirogas com cores vivas, desenhos e bandeiras. Cada piroga tem um nome!" }
+  };
+  Object.keys(LIM_FACTS).forEach(l => Object.assign(FACTS[l], LIM_FACTS[l]));
+  const LIM_T = {
+    fr: { countMode: "Compte", colorMode: "Couleurs", limHint: "Touche un nombre ou une pirogue !", howMany: "Combien y en a-t-il ?", touchBoat: "Touche la pirogue…", sayBoat: c => `Touche la pirogue ${c.wo}. Ça veut dire ${c.fr}.`, limRow: "Mes nombres et couleurs", allLim: "Bravo ! Tu connais tous les nombres et toutes les couleurs !" },
+    en: { countMode: "Count", colorMode: "Colours", limHint: "Tap a number or a pirogue!", howMany: "How many are there?", touchBoat: "Tap the pirogue…", sayBoat: c => `Tap the ${c.wo} pirogue. It means ${c.en}.`, limRow: "My numbers and colours", allLim: "Well done! You know all the numbers and colours!" },
+    it: { countMode: "Conta", colorMode: "Colori", limHint: "Tocca un numero o una piroga!", howMany: "Quanti sono?", touchBoat: "Tocca la piroga…", sayBoat: c => `Tocca la piroga ${c.wo}. Vuol dire ${c.it}.`, limRow: "I miei numeri e colori", allLim: "Bravo! Conosci tutti i numeri e i colori!" },
+    es: { countMode: "Cuenta", colorMode: "Colores", limHint: "¡Toca un número o una piragua!", howMany: "¿Cuántos hay?", touchBoat: "Toca la piragua…", sayBoat: c => `Toca la piragua ${c.wo}. Quiere decir ${c.es}.`, limRow: "Mis números y colores", allLim: "¡Bravo! ¡Conoces todos los números y colores!" },
+    pt: { countMode: "Conta", colorMode: "Cores", limHint: "Toca num número ou numa piroga!", howMany: "Quantos há?", touchBoat: "Toca na piroga…", sayBoat: c => `Toca na piroga ${c.wo}. Quer dizer ${c.pt}.`, limRow: "Os meus números e cores", allLim: "Boa! Conheces todos os números e cores!" }
+  };
   const seenWords = new Set();
-  const ALLWORDS = [...ROUNDS.map(r => ({ ...r, pic: r.good })), ...FAMILY, ...PROPS].filter(w => !seenWords.has(w.wo) && seenWords.add(w.wo));
+  const ALLWORDS = [...ROUNDS.map(r => ({ ...r, pic: r.good })), ...FAMILY, ...PROPS, ...NUMS, ...COLS].filter(w => !seenWords.has(w.wo) && seenWords.add(w.wo));
   const T = {
     fr: {
       parentsLong: "Espace parents", parentsShort: "Parents", bubble: "Je suis Golo. Touche-moi !", title: "Joue et parle <em>wolof</em> !",
@@ -1057,7 +1177,7 @@ footer .wrap { padding-block: 22px; display: flex; gap: 12px; flex-wrap: wrap; j
       switchKid: "Mudar de criança", openPs: "Abrir a área dos pais", saved: "Guardado!"
     }
   };
-  Object.keys(PS).forEach(l => Object.assign(T[l], PS[l], ISLE_T[l]));
+  Object.keys(PS).forEach(l => Object.assign(T[l], PS[l], ISLE_T[l], LIM_T[l]));
 
   /* ---------- État (gardé sur cet appareil) ---------- */
   const store = {
@@ -1126,7 +1246,7 @@ footer .wrap { padding-block: 22px; display: flex; gap: 12px; flex-wrap: wrap; j
     renderKidUI();
   }
   function renderIslands() {
-    $("islands").innerHTML = THEMES.map((th, i) => { const learned = th.id === "njaboot" ? Math.round((kid().fam || []).length / FAMILY.length * 5) : Math.min(5, stars); return `
+    $("islands").innerHTML = THEMES.map((th, i) => { const learned = th.id === "njaboot" ? Math.round((kid().fam || []).length / FAMILY.length * 5) : th.id === "lim" ? Math.round((kid().lim || []).length / (NUMS.length + COLS.length) * 5) : Math.min(5, stars); return `
       <button class="island" style="--c:${th.c}" data-island="${i}">
         <span class="lock ${th.open ? "open" : ""} ${th.premium ? "premium" : ""}">${th.open ? (th.premium ? "⭐ " + t().premium : t().open) : t().soon}</span>
         <span class="pic" aria-hidden="true">${th.pic}</span>
@@ -1171,7 +1291,7 @@ footer .wrap { padding-block: 22px; display: flex; gap: 12px; flex-wrap: wrap; j
     $("psClose").setAttribute("aria-label", t().close);
     if (gateAB) $("gateQ").textContent = t().gateQ(gateAB[0], gateAB[1]);
     if (!$("ps").hidden && !$("psMain").hidden) renderPs();
-    refreshIsleLang();
+    refreshIsleLang(); refreshLimLang();
   }
   function applySound() {
     $("soundWaves").style.display = sound ? "" : "none";
@@ -1240,6 +1360,7 @@ footer .wrap { padding-block: 22px; display: flex; gap: 12px; flex-wrap: wrap; j
     sfx.pop();
     if (th.premium && PAYWALL && !store.get("paid", false)) { psTab = "unlock"; openPs(); }
     else if (th.id === "njaboot") openIsle();
+    else if (th.id === "lim") openLim();
     else if (th.open) { document.querySelector("#quizTitle").scrollIntoView({ behavior: "smooth" }); }
     else toast(t().soonToast);
   });
@@ -1279,6 +1400,7 @@ footer .wrap { padding-block: 22px; display: flex; gap: 12px; flex-wrap: wrap; j
   function renderKidUI() {
     $("kidAv").textContent = kid().avatar;
     $("isleAv").textContent = kid().avatar; $("isleStars").textContent = stars;
+    $("limAv").textContent = kid().avatar; $("limStars").textContent = stars;
     $("starsPill").setAttribute("aria-label", `${kidName(kid())}, ${stars} ${t().statStars}. ${t().switchKid}`);
     kidMenu.innerHTML = kids.map(k => `<li><button role="menuitemradio" aria-checked="${k.id === kid().id}" data-kid="${k.id}"><span class="code emo">${k.avatar}</span>${esc(kidName(k))}</button></li>`).join("")
       + (kids.length < 3 ? `<li><button role="menuitem" data-kid="add"><span class="code">+</span>${t().addKid}</button></li>` : "");
@@ -1479,6 +1601,7 @@ footer .wrap { padding-block: 22px; display: flex; gap: 12px; flex-wrap: wrap; j
     if (!kidMenu.hidden) { toggleKidMenu(false); $("starsPill").focus(); }
     else if (!$("ps").hidden && $("langMenu").hidden) closePs();
     else if (!$("isle").hidden && $("pause").hidden) closeIsle();
+    else if (!$("lim").hidden && $("pause").hidden) closeLim();
   });
 
 
@@ -1608,6 +1731,161 @@ footer .wrap { padding-block: 22px; display: flex; gap: 12px; flex-wrap: wrap; j
     if ($("isle").hidden) return;
     renderMembers(); renderFamRow();
     if (isleMode === "play") renderFindCard(); else if (lastShown) showWord(lastShown); else isleHint();
+  }
+
+
+  /* ---------- Île Lim ak melo ---------- */
+  let limMode = "explore", limTarget = null, limLock = false, limShown = null, limFocus = null, limItem = 0;
+  const LIM_TOTAL = NUMS.length + COLS.length;
+  const rnd = n => Math.floor(Math.random() * n);
+  function beachSVG() {
+    let waves = "", gulls = "";
+    for (let i = 0; i < 9; i++) waves += `<path class="wave-line" d="M${i * 120 - 20} ${190 + (i % 3) * 30}q15 -8 30 0t30 0" stroke="#e8f7fb" stroke-width="4" fill="none" stroke-linecap="round"/>`;
+    [[200, 70], [250, 90], [640, 60]].forEach(([x, y]) => gulls += `<path d="M${x} ${y}q10 -10 20 0q10 -10 20 0" stroke="#1e2a4a" stroke-width="3" fill="none" stroke-linecap="round"/>`);
+    return `<svg class="court-bg" viewBox="0 0 1000 560" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+      <rect width="1000" height="560" fill="#8fdcf0"/>
+      <circle cx="860" cy="70" r="44" fill="#ffc93c"/>
+      ${gulls}
+      <path d="M560 150q40 -34 90 -20q30 -20 70 0q30 4 40 20z" fill="#5a8f6a"/>
+      <rect x="640" y="112" width="40" height="24" fill="#c96f3b"/><rect x="646" y="104" width="10" height="10" fill="#c96f3b"/><rect x="664" y="104" width="10" height="10" fill="#c96f3b"/>
+      <rect x="0" y="150" width="1000" height="170" fill="#1b8fa6"/>
+      ${waves}
+      <path d="M0 300q250 -24 500 0t500 0v260H0z" fill="#ffe9b8"/>
+      <path d="M0 330q250 -18 500 0t500 0" stroke="#fff6dc" stroke-width="6" fill="none"/>
+      <g transform="translate(70 250)"><rect x="-8" y="0" width="16" height="120" rx="6" fill="#7a5030"/><path d="M0 4q-50 -10 -80 20M0 4q-40 -40 -90 -30M0 4q40 -40 90 -30M0 4q50 -10 80 20M0 4q-6 -50 -30 -70M0 4q10 -50 34 -70" stroke="#2e9c6a" stroke-width="14" fill="none" stroke-linecap="round"/></g>
+      <g transform="translate(935 260)"><rect x="-8" y="0" width="16" height="110" rx="6" fill="#7a5030"/><path d="M0 4q-50 -10 -80 20M0 4q-40 -40 -90 -30M0 4q40 -40 90 -30M0 4q50 -10 80 20M0 4q-6 -50 -30 -70M0 4q10 -50 34 -70" stroke="#3fb57d" stroke-width="14" fill="none" stroke-linecap="round"/></g>
+    </svg>`;
+  }
+  $("limCourt").insertAdjacentHTML("afterbegin", beachSVG());
+  function boatSVG(c, c2) {
+    return `<svg viewBox="0 0 140 72" aria-hidden="true"><path d="M70 6v30" stroke="#7a5030" stroke-width="3"/><path d="M71 7l22 7-22 7z" fill="${c2 === "#ffffff" ? "#e31b23" : c2}" stroke="#1e2a4a" stroke-width="1.5"/><path d="M2 24Q12 60 38 64H102Q128 60 138 24Q104 40 70 40T2 24Z" fill="${c}" stroke="#1e2a4a" stroke-width="2.5" stroke-linejoin="round"/><path d="M10 36Q40 50 70 50T130 36" fill="none" stroke="${c2}" stroke-width="5"/><path d="M40 57l6-5 6 5 6-5 6 5 6-5 6 5 6-5 6 5" fill="none" stroke="${c2}" stroke-width="3" stroke-linejoin="round"/></svg>`;
+  }
+  function renderBoats() {
+    $("lim").classList.toggle("playing", limMode === "color");
+    $("lim").classList.toggle("counting", limMode === "count");
+    document.querySelectorAll("[data-lmode]").forEach(b => { const on = b.dataset.lmode === limMode; b.classList.toggle("on", on); b.setAttribute("aria-pressed", String(on)); });
+    $("boats").innerHTML = COLS.map(c => `<button class="boat" data-c="${c.id}" style="left:${c.x}%;bottom:44%" aria-label="${limMode === "color" ? "" : c.wo + ", "}${c[lang]}" ${limMode === "count" ? 'tabindex="-1"' : ""}>${boatSVG(c.c, c.c2)}<span class="name" aria-hidden="true">${c.wo}</span></button>`).join("");
+    $("numStrip").hidden = limMode !== "explore";
+  }
+  function renderNumStrip(active) {
+    $("numStrip").innerHTML = NUMS.map(x => `<button class="num-btn ${x.n === active ? "on" : ""}" data-n="${x.n}" aria-label="${x.n}, ${x.wo}"><b>${x.n}</b><small>${x.wo}</small></button>`).join("");
+  }
+  function fillStall(n) {
+    const pic = ITEMS[limItem % ITEMS.length];
+    $("stall").innerHTML = Array.from({ length: n }, (_, i) => `<span style="animation-delay:${i * 60}ms">${pic}</span>`).join("");
+    $("stall").setAttribute("aria-label", n + " " + pic);
+  }
+  function renderLimRow() {
+    const found = kid().lim || [];
+    $("limRow").innerHTML = `<h3>${t().limRow} <small>${found.length} / ${LIM_TOTAL}</small></h3>
+      <div class="fam-dots">${NUMS.map(x => { const on = found.includes(x.id); return `<span class="fam-dot ${on ? "on" : ""}" title="${on ? x.wo : "?"}"><b aria-hidden="true">${x.n}</b>${on ? "<i>✓</i>" : ""}</span>`; }).join("")}${COLS.map(c => { const on = found.includes(c.id); return `<span class="fam-dot ${on ? "on" : ""}" title="${on ? c.wo + " · " + c[lang] : "?"}"><span class="sw" style="background:${c.c}"></span>${on ? "<i>✓</i>" : ""}</span>`; }).join("")}</div>`;
+  }
+  function markLim(id) {
+    const k = kid(); k.lim = k.lim || [];
+    if (k.lim.includes(id)) return;
+    k.lim.push(id); saveKids(); renderLimRow();
+    if (k.lim.length === LIM_TOTAL) setTimeout(() => { toast("🎉 " + t().allLim); confetti(); sfx.win(); }, 700);
+  }
+  function limFact(x) { const f = x.fact && FACTS[lang][x.fact]; return f ? `<p class="fact"><b>💡 ${t().didYouKnow}</b>${f}</p>` : ""; }
+  function limHint() { limShown = null; $("limCard").innerHTML = `<p class="isle-hint">👆 ${t().limHint}</p>`; }
+  function showNum(x) {
+    limShown = x;
+    $("limCard").innerHTML = `<div class="isle-word"><span class="isle-pic num-pic" aria-hidden="true">${x.n}</span><span class="isle-txt"><b>${x.wo}</b><span>${x.n} · ${x[lang]}</span></span><button class="say-btn" data-limsay aria-label="${t().listen}">${SPEAKER}</button></div>${limFact(x)}`;
+  }
+  function showCol(c) {
+    limShown = c;
+    $("limCard").innerHTML = `<div class="isle-word"><span class="isle-pic swatch-pic" style="background:${c.c}" aria-hidden="true"></span><span class="isle-txt"><b>${c.wo}</b><span>${c[lang]}</span></span><button class="say-btn" data-limsay aria-label="${t().listen}">${SPEAKER}</button></div>${limFact(c)}`;
+  }
+  function renderCountCard() {
+    const x = limTarget, opts = [x.n];
+    while (opts.length < 3) { const o = Math.min(10, Math.max(1, x.n + rnd(7) - 3)); if (!opts.includes(o)) opts.push(o); }
+    opts.sort(() => Math.random() - .5);
+    $("limCard").innerHTML = `<div class="isle-word"><span class="isle-txt"><small>${t().howMany}</small><b>Ñaata ?</b></span><button class="say-btn" data-limsay aria-label="${t().listen}">${SPEAKER}</button></div>
+      <div class="answers">${opts.map(n => `<button data-ans="${n}"><b>${n}</b><small>${NUMS[n - 1].wo}</small></button>`).join("")}</div>
+      <p class="quiz-msg" id="limMsg" aria-live="polite"></p>`;
+  }
+  function renderColorCard() {
+    $("limCard").innerHTML = `<div class="isle-word"><span class="isle-txt"><small>${t().touchBoat}</small><b>${limTarget.wo}</b></span><button class="say-btn" data-limsay aria-label="${t().listen}">${SPEAKER}</button></div><p class="quiz-msg" id="limMsg" aria-live="polite"></p>`;
+  }
+  function nextLimRound(speak) {
+    limLock = false;
+    if (limMode === "count") {
+      let x; do { x = NUMS[rnd(NUMS.length)]; } while (limTarget && limTarget.n === x.n);
+      limTarget = x; limItem = rnd(ITEMS.length); fillStall(x.n); renderCountCard();
+      if (speak) say(t().howMany);
+    } else {
+      let c; do { c = COLS[rnd(COLS.length)]; } while (limTarget && limTarget.id === c.id);
+      limTarget = c; document.querySelectorAll(".boat.good").forEach(b => b.classList.remove("good"));
+      renderColorCard();
+      if (speak) say(t().sayBoat(c));
+    }
+  }
+  function limWin(id, wo) {
+    limLock = true; markLim(id);
+    stars++; const k = kid(); k.stars = stars; k.words[wo] = (k.words[wo] || 0) + 1; saveKids(); renderStars(true);
+    const msg = t().bravo[rnd(t().bravo.length)];
+    $("limMsg").textContent = msg; sfx.win(); say(msg); confetti();
+    const mode = limMode;
+    setTimeout(() => { if (limMode === mode && !$("lim").hidden) nextLimRound(true); }, 1700);
+  }
+  function setLimMode(mode) {
+    limMode = mode; limTarget = null; renderBoats();
+    if (mode === "explore") { limItem = 0; fillStall(3); renderNumStrip(0); limHint(); say(t().limHint); }
+    else nextLimRound(true);
+  }
+  function openLim() {
+    limFocus = document.activeElement;
+    $("lim").hidden = false; document.body.style.overflow = "hidden"; bg().forEach(el => el.inert = true);
+    $("limSub").textContent = THEMES[2][lang];
+    limMode = "explore"; limTarget = null; renderBoats(); renderNumStrip(0); limItem = 0; fillStall(3); renderLimRow(); limHint(); renderKidUI();
+    $("lim").querySelector(".isle-body").scrollTop = 0;
+    $("limBack").focus();
+    setTimeout(() => say(t().limHint), 300);
+  }
+  function closeLim() {
+    $("lim").hidden = true; document.body.style.overflow = ""; bg().forEach(el => el.inert = false);
+    if ("speechSynthesis" in window) speechSynthesis.cancel();
+    renderIslands();
+    if (limFocus && limFocus.focus) limFocus.focus();
+  }
+  $("limBack").addEventListener("click", () => { sfx.pop(); closeLim(); });
+  $("limModes").addEventListener("click", e => {
+    const b = e.target.closest("[data-lmode]"); if (!b || b.dataset.lmode === limMode) return;
+    sfx.pop(); setLimMode(b.dataset.lmode);
+  });
+  $("numStrip").addEventListener("click", e => {
+    const b = e.target.closest("[data-n]"); if (!b) return;
+    const x = NUMS[+b.dataset.n - 1];
+    limItem++; fillStall(x.n); renderNumStrip(x.n); showNum(x); sfx.pop(); say(x.wo + ". " + x[lang]); markLim(x.id);
+  });
+  $("boats").addEventListener("click", e => {
+    const b = e.target.closest(".boat"); if (!b) return;
+    const c = COLS.find(x => x.id === b.dataset.c);
+    if (limMode === "explore") { hop(b); sfx.pop(); showCol(c); say(c.wo + ". " + c[lang]); markLim(c.id); return; }
+    if (limMode !== "color" || limLock) return;
+    if (c.id === limTarget.id) { hop(b); b.classList.add("good"); limWin(c.id, c.wo); }
+    else { hop(b, "bad"); $("limMsg").textContent = t().retry; sfx.oops(); }
+  });
+  $("limCard").addEventListener("click", e => {
+    if (e.target.closest("[data-limsay]")) {
+      if (limMode === "count" && limTarget) say(t().howMany);
+      else if (limMode === "color" && limTarget) say(t().sayBoat(limTarget));
+      else if (limShown) say(limShown.wo + ". " + limShown[lang]);
+      return;
+    }
+    const a = e.target.closest("[data-ans]"); if (!a || limLock || limMode !== "count") return;
+    if (+a.dataset.ans === limTarget.n) { a.classList.add("good"); limWin(limTarget.id, limTarget.wo); }
+    else { hop(a, "bad"); $("limMsg").textContent = t().retry; sfx.oops(); }
+  });
+  function refreshLimLang() {
+    $("limSub").textContent = THEMES[2][lang];
+    $("limBack").setAttribute("aria-label", t().back);
+    if ($("lim").hidden) return;
+    renderBoats(); renderLimRow();
+    if (limMode === "count") renderCountCard();
+    else if (limMode === "color") renderColorCard();
+    else if (limShown) (limShown.n ? showNum(limShown) : showCol(limShown));
+    else limHint();
   }
 
   applyLang(); applySound(); renderStars(false); checkLimit();
